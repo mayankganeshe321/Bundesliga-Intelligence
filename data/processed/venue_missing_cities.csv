@@ -1,0 +1,40 @@
+venue_id,city,stadium,city_key,stadium_key,canonical_stadium,city_cleaned,city_standardized,city_standardization_status
+52,,,,,,,,MISSING_OR_INVALID
+421,Stadt,Stadion,stadt,stadion,Stadion,,,MISSING_OR_INVALID
+514,,ESPRIT arena,,espritarena,ESPRIT arena,,,MISSING_OR_INVALID
+515,,Trolli ARENA,,trolliarena,Trolli ARENA,,,MISSING_OR_INVALID
+517,,Wirsol Rhein-Neckar-Arena,,wirsolrheinneckararena,Wirsol Rhein-Neckar-Arena,,,MISSING_OR_INVALID
+643,,Mercedes-Benz-Arena,,mercedesbenzarena,Mercedes-Benz-Arena,,,MISSING_OR_INVALID
+644,,AWD-Arena,,awdarena,AWD-Arena,,,MISSING_OR_INVALID
+645,,Stadion im Borussia-Park,,stadionimborussiapark,Stadion im Borussia-Park,,,MISSING_OR_INVALID
+646,,MAGE SOLAR Stadion,,magesolarstadion,MAGE SOLAR Stadion,,,MISSING_OR_INVALID
+648,,SGL-Arena,,sglarena,SGL-Arena,,,MISSING_OR_INVALID
+649,Stadt,Stadion im Borussia-Park,stadt,stadionimborussiapark,Stadion im Borussia-Park,,,MISSING_OR_INVALID
+650,,Ruhrstadion,,ruhrstadion,Ruhrstadion,,,MISSING_OR_INVALID
+653,,Allianz Arena,,allianzarena,Allianz Arena,,,MISSING_OR_INVALID
+654,Stadt,Mercedes-Benz-Arena,stadt,mercedesbenzarena,Mercedes-Benz Arena,,,MISSING_OR_INVALID
+655,,Easy-Credit-Stadion,,easycreditstadion,Easy-Credit-Stadion,,,MISSING_OR_INVALID
+656,Stadt,Imtech-Arena,stadt,imtecharena,Imtech-Arena,,,MISSING_OR_INVALID
+659,,Veltins-Arena,,veltinsarena,Veltins-Arena,,,MISSING_OR_INVALID
+660,,Coface-Arena,,cofacearena,Coface-Arena,,,MISSING_OR_INVALID
+661,,Trolli-Arena,,trolliarena,Trolli-Arena,,,MISSING_OR_INVALID
+662,,Esprit-Arena,,espritarena,Esprit-Arena,,,MISSING_OR_INVALID
+664,Stadt,MAGE SOLAR Stadion,stadt,magesolarstadion,MAGE SOLAR Stadion,,,MISSING_OR_INVALID
+667,,Weserstadion,,weserstadion,Weserstadion,,,MISSING_OR_INVALID
+669,,Allianz-Arena,,allianzarena,Allianz-Arena,,,MISSING_OR_INVALID
+670,Stadt,Volkswagen-Arena,stadt,volkswagenarena,Volkswagen-Arena,,,MISSING_OR_INVALID
+671,,Commerzbank-Arena,,commerzbankarena,Commerzbank-Arena,,,MISSING_OR_INVALID
+672,,Signal-Iduna-Park,,signalidunapark,Signal-Iduna-Park,,,MISSING_OR_INVALID
+673,,Stadion Nürnberg,,stadionnrnberg,Stadion Nürnberg,,,MISSING_OR_INVALID
+674,,Imtech-Arena,,imtecharena,Imtech-Arena,,,MISSING_OR_INVALID
+676,,Westfalenstadion,,westfalenstadion,Westfalenstadion,,,MISSING_OR_INVALID
+765,,Eintracht-Stadion,,eintrachtstadion,Eintracht-Stadion,,,MISSING_OR_INVALID
+766,,Sparkassen-Erzgebirgestadion,,sparkassenerzgebirgestadion,Sparkassen-Erzgebirgestadion,,,MISSING_OR_INVALID
+767,,Fritz-Walter-Stadion,,fritzwalterstadion,Fritz-Walter-Stadion,,,MISSING_OR_INVALID
+1091,,,,,,,,MISSING_OR_INVALID
+1279,,Schauinsland-Reisen-Arena,,schauinslandreisenarena,Schauinsland-Reisen-Arena,,,MISSING_OR_INVALID
+1296,sorry,,sorry,,,,,MISSING_OR_INVALID
+1362,,,,,,,,MISSING_OR_INVALID
+1461,,,,,,,,MISSING_OR_INVALID
+1474,,,,,,,,MISSING_OR_INVALID
+1475,,,,,,,,MISSING_OR_INVALID

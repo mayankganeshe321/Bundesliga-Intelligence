@@ -1,0 +1,114 @@
+canonical_stadium,venue_id,city,original_stadium,mapping_status,seasons_used,match_count,overlapping_venue_ids
+AWD-Arena,425,Hannover,AWD-Arena,UNVERIFIED,"2011, 2012",14,644: [2012]
+AWD-Arena,644,,AWD-Arena,UNVERIFIED,2012,6,425: [2012]
+Allianz Arena,34,München,Allianz Arena,UNVERIFIED,"2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019, 2020, 2022",112,"491: [2011, 2014, 2015, 2019] | 653: [2012] | 665: [2012, 2014, 2015]"
+Allianz Arena,491,München,Allianz Arena,UNVERIFIED,"2011, 2014, 2015, 2019",7,"34: [2011, 2014, 2015, 2019] | 665: [2014, 2015]"
+Allianz Arena,653,,Allianz Arena,UNVERIFIED,2012,1,34: [2012] | 665: [2012]
+Allianz Arena,665,München,Allianz Arena,UNVERIFIED,"2012, 2014, 2015",5,"34: [2012, 2014, 2015] | 491: [2014, 2015] | 653: [2012]"
+Allianz-Arena,178,München,Allianz-Arena,UNVERIFIED,"2010, 2011, 2012, 2013, 2014, 2015, 2016, 2020",22,669: [2012]
+Allianz-Arena,669,,Allianz-Arena,UNVERIFIED,2012,1,178: [2012]
+BayArena,28,Leverkusen,BayArena,UNVERIFIED,"2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019, 2020, 2022",97,1096: [2016]
+BayArena,1096,Leverkusen,BayArena,UNVERIFIED,2016,1,28: [2016]
+Borussia Park,32,Mönchengladbach,Borussia Park,UNVERIFIED,"2010, 2015, 2016, 2018, 2020, 2022, 2024",18,NONE
+Borussia Park,982,Mönchengladbach,Borussia Park,UNVERIFIED,2014,4,985: [2014]
+Borussia Park,985,Mönchengladbach,Borussia Park,UNVERIFIED,2014,1,982: [2014]
+Coface Arena,465,Mainz,Coface Arena,MANUALLY_MAPPED,"2011, 2012, 2013, 2014",25,785: [2014]
+Coface Arena,785,Mainz,Coface Arena,MANUALLY_MAPPED,2014,2,465: [2014]
+Coface-Arena,429,Mainz,Coface-Arena,UNVERIFIED,"2011, 2012, 2014, 2015, 2018, 2020",25,660: [2012]
+Coface-Arena,660,,Coface-Arena,UNVERIFIED,2012,2,429: [2012]
+Commerzbank-Arena,183,Frankfurt,Commerzbank-Arena,UNVERIFIED,"2011, 2012, 2013, 2016, 2017, 2018, 2019, 2022",64,671: [2012]
+Commerzbank-Arena,442,Frankfurt,Commerzbank-Arena,UNVERIFIED,2020,1,NONE
+Commerzbank-Arena,671,,Commerzbank-Arena,UNVERIFIED,2012,2,183: [2012]
+Commerzbank-Arena,887,Frankfurt,Commerzbank-Arena,UNVERIFIED,2015,1,NONE
+Eintracht-Stadion,61,Braunschweig,Eintrachtstadion,MANUALLY_MAPPED,2014,1,350: [2014] | 942: [2014]
+Eintracht-Stadion,350,Braunschweig,Eintracht-Stadion,MANUALLY_MAPPED,"2011, 2012, 2013, 2014, 2015, 2016, 2017, 2020, 2022, 2025",60,"61: [2014] | 765: [2012] | 942: [2014, 2015]"
+Eintracht-Stadion,765,,Eintracht-Stadion,UNVERIFIED,2012,1,350: [2012]
+Eintracht-Stadion,942,Braunschweig,Eintracht-Stadion,MANUALLY_MAPPED,"2014, 2015",2,"61: [2014] | 350: [2014, 2015]"
+Erzgebirgsstadion,10,Aue,Erzgebirgsstadion,MANUALLY_MAPPED,"2010, 2011, 2012, 2014",6,847: [2014] | 906: [2014]
+Erzgebirgsstadion,847,Aue,Erzgebirgstadion,MANUALLY_MAPPED,2014,1,10: [2014] | 906: [2014]
+Erzgebirgsstadion,906,Aue,Erzgebirg-Stadion,MANUALLY_MAPPED,"2013, 2014",2,10: [2014] | 847: [2014]
+Erzgebirgsstadion,1344,Aue,Erzgebirgsstadion,MANUALLY_MAPPED,2020,1,NONE
+Esprit-Arena,167,Düsseldorf,Esprit-Arena,UNVERIFIED,"2010, 2011, 2012, 2013, 2014, 2016",32,662: [2012]
+Esprit-Arena,662,,Esprit-Arena,UNVERIFIED,2012,3,167: [2012]
+Frankfurter Volksbank Stadion,498,Frankfurt,Frankfurter Volksbank Stadion,UNVERIFIED,"2011, 2014, 2015",4,629: [2015] | 943: [2014]
+Frankfurter Volksbank Stadion,629,Frankfurt,Frankfurter Volksbank Stadion,UNVERIFIED,"2012, 2015",3,498: [2015]
+Frankfurter Volksbank Stadion,943,Frankfurt,Frankfurter Volksbank Stadion,UNVERIFIED,2014,1,498: [2014]
+Fritz-Walter-Stadion,437,Kaiserslautern,Fritz-Walter-Stadion,UNVERIFIED,"2011, 2012, 2013, 2014, 2015, 2016, 2017, 2022, 2023, 2025",67,767: [2012]
+Fritz-Walter-Stadion,767,,Fritz-Walter-Stadion,UNVERIFIED,2012,1,437: [2012]
+Imtech-Arena,362,Hamburg,Imtech-Arena,UNVERIFIED,"2010, 2011, 2012, 2013, 2014",11,656: [2012] | 674: [2012]
+Imtech-Arena,656,,Imtech-Arena,UNVERIFIED,2012,1,362: [2012] | 674: [2012]
+Imtech-Arena,674,,Imtech-Arena,UNVERIFIED,2012,3,362: [2012] | 656: [2012]
+Jonathan-Heimes-Stadion am Böllenfalltor,1080,Darmstadt,Jonathan-Heimes-Stadion am Böllenfalltor,UNVERIFIED,2016,12,1084: [2016]
+Jonathan-Heimes-Stadion am Böllenfalltor,1084,Darmstadt,Jonathan-Heimes-Stadion am Böllenfalltor,UNVERIFIED,2016,1,1080: [2016]
+MAGE SOLAR Stadion,516,Freiburg,MAGE SOLAR Stadion,UNVERIFIED,"2011, 2012, 2013, 2014, 2022",32,646: [2012] | 664: [2012]
+MAGE SOLAR Stadion,646,,MAGE SOLAR Stadion,UNVERIFIED,2012,2,516: [2012] | 664: [2012]
+MAGE SOLAR Stadion,664,,MAGE SOLAR Stadion,UNVERIFIED,2012,1,516: [2012] | 646: [2012]
+Max-Morlock-Stadion,432,Nürnberg,Easy-Credit-Stadion,MANUALLY_MAPPED,"2011, 2012",6,486: [2011]
+Max-Morlock-Stadion,486,Nürnberg,easyCredit-Stadion,MANUALLY_MAPPED,2011,4,432: [2011]
+Max-Morlock-Stadion,1111,Nürnberg,Max-Morlock-Stadion,MANUALLY_MAPPED,"2017, 2018, 2020, 2022, 2025",43,NONE
+Mercedes-Benz Arena,426,Stuttgart,Mercedes-Benz-Arena,MANUALLY_MAPPED,"2011, 2012, 2013, 2014, 2016",14,"493: [2011, 2012, 2013, 2014] | 654: [2012] | 709: [2012, 2014]"
+Mercedes-Benz Arena,493,Stuttgart,Mercedes-Benz Arena,MANUALLY_MAPPED,"2011, 2012, 2013, 2014, 2017, 2020, 2022",44,"426: [2011, 2012, 2013, 2014] | 654: [2012] | 709: [2012, 2014]"
+Mercedes-Benz Arena,654,,Mercedes-Benz-Arena,MANUALLY_MAPPED,2012,2,426: [2012] | 493: [2012] | 709: [2012]
+Mercedes-Benz Arena,709,Stuttgart,Mercedes-Benz Arena,MANUALLY_MAPPED,"2012, 2014, 2015",3,"426: [2012, 2014] | 493: [2012, 2014] | 654: [2012]"
+Merkur Spiel-Arena,1295,Düsseldorf,Merkur Spielarena,MANUALLY_MAPPED,"2018, 2022, 2025",3,1315: [2025]
+Merkur Spiel-Arena,1315,Düsseldorf,Merkur Spiel-Arena,MANUALLY_MAPPED,"2019, 2020, 2021, 2025",13,1295: [2025]
+Millerntor-Stadion,73,Hamburg,Millerntor-Stadion,MANUALLY_MAPPED,"2010, 2012, 2013, 2014, 2015, 2017, 2020, 2022",51,"723: [2012] | 777: [2012, 2014, 2015] | 1151: [2017]"
+Millerntor-Stadion,723,Hamburg,Millerntorstadion,MANUALLY_MAPPED,"2012, 2016",3,73: [2012] | 777: [2012] | 1106: [2016]
+Millerntor-Stadion,777,Hamburg,Millerntor Stadion,MANUALLY_MAPPED,"2012, 2014, 2015",4,"73: [2012, 2014, 2015] | 723: [2012]"
+Millerntor-Stadion,1106,Hamburg,Millerntor-Stadion,MANUALLY_MAPPED,2016,1,723: [2016]
+Millerntor-Stadion,1151,Hamburg,Millerntor-Stadion,MANUALLY_MAPPED,2017,1,73: [2017]
+Olympiastadion Berlin,22,Berlin,Olympiastadion,MANUALLY_MAPPED,"2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019, 2020, 2022, 2025",99,934: [2013] | 977: [2014]
+Olympiastadion Berlin,934,Berlin,Olympiastadion Berlin,MANUALLY_MAPPED,2013,1,22: [2013]
+Olympiastadion Berlin,977,Berlin,Olympiastadion,MANUALLY_MAPPED,2014,1,22: [2014]
+Red Bull Arena,478,Leipzig,Red Bull Arena,UNVERIFIED,"2014, 2015, 2016, 2017, 2018, 2019, 2020, 2022",49,1086: [2016]
+Red Bull Arena,1086,Leipzig,Red Bull Arena,UNVERIFIED,2016,1,478: [2016]
+Rhein-Neckar-Arena,185,Sinsheim,Rhein-Neckar-Arena,UNVERIFIED,"2010, 2012, 2020",4,"188: [2010, 2020]"
+Rhein-Neckar-Arena,188,Sinsheim,Rhein-Neckar-Arena,UNVERIFIED,"2010, 2014, 2015, 2020",12,"185: [2010, 2020]"
+RheinEnergieStadion,31,Köln,Rhein Energie Stadion,MANUALLY_MAPPED,"2010, 2014, 2020",9,"427: [2014, 2020] | 509: [2020] | 978: [2014]"
+RheinEnergieStadion,427,Köln,Rhein-Energie-Stadion,MANUALLY_MAPPED,"2011, 2012, 2013, 2014, 2015, 2016, 2020",16,"31: [2014, 2020] | 509: [2011, 2012, 2013, 2016, 2020] | 978: [2014]"
+RheinEnergieStadion,509,Köln,RheinEnergieStadion,MANUALLY_MAPPED,"2011, 2012, 2013, 2016, 2017, 2019, 2020, 2022",46,"31: [2020] | 427: [2011, 2012, 2013, 2016, 2020]"
+RheinEnergieStadion,978,Köln,Rhein Energie Stadion,MANUALLY_MAPPED,2014,1,31: [2014] | 427: [2014]
+Ruhrstadion,405,Bochum,Ruhrstadion,UNVERIFIED,"2010, 2016",3,NONE
+Ruhrstadion,650,,Ruhrstadion,UNVERIFIED,2012,1,NONE
+SGL-Arena,428,Augsburg,SGL-Arena,UNVERIFIED,"2011, 2012, 2013, 2018",11,648: [2012]
+SGL-Arena,648,,SGL-Arena,UNVERIFIED,2012,3,428: [2012]
+Schauinsland-Reisen-Arena,412,Duisburg,Schauinsland-Reisen-Arena,UNVERIFIED,"2011, 2012, 2017",29,NONE
+Schauinsland-Reisen-Arena,1279,,Schauinsland-Reisen-Arena,UNVERIFIED,2018,1,NONE
+Schwarzwald-Stadion,966,Freiburg,Schwarzwald-Stadion,MANUALLY_MAPPED,"2015, 2016, 2017, 2018, 2019, 2020, 2022",43,970: [2018] | 1085: [2016]
+Schwarzwald-Stadion,970,Freiburg,Schwarzwaldstadion,MANUALLY_MAPPED,2018,1,966: [2018]
+Schwarzwald-Stadion,1085,Freiburg,Schwarzwald-Stadion,MANUALLY_MAPPED,2016,1,966: [2016]
+Signal Iduna Park,35,Dortmund,Signal Iduna Park,MANUALLY_MAPPED,"2010, 2011, 2012, 2014, 2015, 2016, 2017, 2018, 2019, 2020, 2022",56,974: [2014]
+Signal Iduna Park,974,Dortmund,Signal Iduna Park,MANUALLY_MAPPED,2014,2,35: [2014]
+Signal-Iduna-Park,184,Dortmund,Signal-Iduna-Park,UNVERIFIED,"2011, 2012, 2013, 2014, 2016, 2018, 2020",37,672: [2012]
+Signal-Iduna-Park,672,,Signal-Iduna-Park,UNVERIFIED,2012,1,184: [2012]
+Stadion Nürnberg,673,,Stadion Nürnberg,UNVERIFIED,2012,1,710: [2012]
+Stadion Nürnberg,710,Nürnberg,Stadion Nürnberg,UNVERIFIED,"2012, 2016",7,673: [2012]
+Stadion der Freundschaft,84,Cottbus,Stadion der Freundschaft,UNVERIFIED,"2010, 2011, 2012, 2013",30,658: [2012]
+Stadion der Freundschaft,658,Cottbus,Stadion der Freundschaft,UNVERIFIED,2012,1,84: [2012]
+Stadion im Borussia-Park,436,Mönchengladbach,Stadion im Borussia-Park,UNVERIFIED,"2011, 2014",2,445: [2011]
+Stadion im Borussia-Park,445,Mönchengladbach,Stadion im Borussia-Park,UNVERIFIED,"2011, 2013",19,436: [2011]
+Stadion im Borussia-Park,645,,Stadion im Borussia-Park,UNVERIFIED,2012,2,649: [2012]
+Stadion im Borussia-Park,649,,Stadion im Borussia-Park,UNVERIFIED,2012,2,645: [2012]
+Trolli-Arena,366,Fürth,Trolli-Arena,UNVERIFIED,"2010, 2011, 2012, 2013, 2014",14,661: [2012]
+Trolli-Arena,661,,Trolli-Arena,UNVERIFIED,2012,3,366: [2012]
+Veltins Arena,33,Gelsenkirchen,Veltins Arena,UNVERIFIED,"2010, 2011, 2013, 2017, 2019, 2020, 2021, 2022, 2025",24,1316: [2019]
+Veltins Arena,983,Gelsenkirchen,Veltins Arena,UNVERIFIED,"2014, 2015, 2018",9,984: [2014]
+Veltins Arena,984,Gelsenkirchen,Veltins Arena,UNVERIFIED,2014,4,983: [2014]
+Veltins Arena,1316,Gelsenkirchen,Veltins Arena,UNVERIFIED,2019,1,33: [2019]
+Veltins-Arena,403,Gelsenkirchen,Veltins-Arena,UNVERIFIED,"2011, 2012, 2013, 2015, 2016, 2017, 2019, 2025",64,659: [2012]
+Veltins-Arena,659,,Veltins-Arena,UNVERIFIED,2012,2,403: [2012]
+Volkswagen Arena,20,Wolfsburg,Volkswagen Arena,MANUALLY_MAPPED,"2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019, 2020, 2022",74,"435: [2011, 2012, 2014, 2016, 2017] | 652: [2012, 2020]"
+Volkswagen Arena,435,Wolfsburg,Volkswagen-Arena,MANUALLY_MAPPED,"2011, 2012, 2014, 2016, 2017",18,"20: [2011, 2012, 2014, 2016, 2017] | 652: [2012]"
+Volkswagen Arena,652,Wolfsburg,Volkswagenarena,MANUALLY_MAPPED,"2012, 2020",2,"20: [2012, 2020] | 435: [2012]"
+Weserstadion,36,Bremen,Weserstadion,MANUALLY_MAPPED,"2010, 2011, 2012, 2013, 2014, 2015, 2018, 2019, 2020, 2022",57,"492: [2011, 2012, 2013, 2018] | 667: [2012]"
+Weserstadion,492,Bremen,Weser-Stadion,MANUALLY_MAPPED,"2011, 2012, 2013, 2016, 2017, 2018",38,"36: [2011, 2012, 2013, 2018] | 667: [2012]"
+Weserstadion,667,,Weserstadion,UNVERIFIED,2012,1,36: [2012] | 492: [2012]
+Wildparkstadion,74,Karlsruhe,Wildparkstadion,MANUALLY_MAPPED,"2010, 2011, 2013, 2014, 2015, 2016, 2020, 2022, 2025",41,616: [2014] | 905: [2013]
+Wildparkstadion,616,Karlsruhe,Wildparkstadion,MANUALLY_MAPPED,2014,1,74: [2014]
+Wildparkstadion,905,Karlsruhe,Wildpark-Stadion,MANUALLY_MAPPED,2013,1,74: [2013]
+Wirsol Rhein-Neckar-Arena,434,Sinsheim,Wirsol Rhein-Neckar-Arena,UNVERIFIED,"2011, 2012, 2013",6,"517: [2011, 2012]"
+Wirsol Rhein-Neckar-Arena,517,,Wirsol Rhein-Neckar-Arena,UNVERIFIED,"2011, 2012",3,"434: [2011, 2012]"
+rewirpowerSTADION,190,Bochum,Rewirpower-Stadion,MANUALLY_MAPPED,"2010, 2011, 2012",7,"409: [2010, 2011, 2012] | 774: [2012]"
+rewirpowerSTADION,409,Bochum,rewirpowerSTADION,MANUALLY_MAPPED,"2010, 2011, 2012, 2013, 2015, 2022, 2025",34,"190: [2010, 2011, 2012] | 774: [2012, 2015]"
+rewirpowerSTADION,773,Bochum,rewirpowerSTADION,MANUALLY_MAPPED,2014,3,NONE
+rewirpowerSTADION,774,Bochum,rewirpowerSTADION,MANUALLY_MAPPED,"2012, 2015",3,"190: [2012] | 409: [2012, 2015]"

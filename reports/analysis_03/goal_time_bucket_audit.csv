@@ -1,0 +1,3 @@
+total_events,regular_events,extra_minute_events,missing_events,anomalous_events,overtime_flagged_events,bucket_01_15,bucket_16_30,bucket_31_45,bucket_46_60,bucket_61_75,bucket_76_90,six_bucket_total,classified_total,audit_status
+27983,23890,731,3361,1,1061,3190,3584,3967,4182,4128,4839,23890,27983,PASS
+(1 row)

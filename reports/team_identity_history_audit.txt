@@ -1,0 +1,19 @@
+ team_id           team_name league_shortcut  season_start_year  matches
+     123 TSG 1899 Hoffenheim             bl1               2011       34
+     123 TSG 1899 Hoffenheim             bl1               2013       34
+     175      TSG Hoffenheim             bl1               2010       34
+     175      TSG Hoffenheim             bl1               2012       34
+     175      TSG Hoffenheim             bl1               2014       34
+     175      TSG Hoffenheim             bl1               2015       34
+     175      TSG Hoffenheim             bl1               2016       34
+     175      TSG Hoffenheim             bl1               2017       34
+     175      TSG Hoffenheim             bl1               2018       34
+     175      TSG Hoffenheim             bl1               2019       34
+     175      TSG Hoffenheim             bl1               2020       34
+     175      TSG Hoffenheim             bl1               2021       34
+     175      TSG Hoffenheim             bl1               2022       34
+     175      TSG Hoffenheim             bl1               2023       34
+     175      TSG Hoffenheim             bl1               2024       34
+     175      TSG Hoffenheim             bl1               2025       34
+     398  Würzburger Kickers             bl2               2016       34
+    4437  Würzburger Kickers             bl2               2020       34

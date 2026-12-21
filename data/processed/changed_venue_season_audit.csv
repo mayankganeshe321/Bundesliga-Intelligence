@@ -1,0 +1,18 @@
+venue_id,city,stadium,canonical_stadium,canonical_city,mapping_status,review_type,verification_status,verification_source,seasons_used,leagues_used,match_count
+22,Berlin,Olympiastadion,Olympiastadion Berlin,Berlin,MANUALLY_MAPPED,SPELLING_OR_NAMING_CHANGE_REVIEW,PENDING,,"2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019, 2020, 2022, 2025","bl1, bl2",99
+31,Köln,Rhein Energie Stadion,RheinEnergieStadion,Köln,MANUALLY_MAPPED,SPELLING_OR_NAMING_CHANGE_REVIEW,PENDING,,"2010, 2014, 2020",bl1,9
+61,Braunschweig,Eintrachtstadion,Eintracht-Stadion,Braunschweig,MANUALLY_MAPPED,SPELLING_OR_NAMING_CHANGE_REVIEW,PENDING,,2014,bl2,1
+190,Bochum,Rewirpower-Stadion,rewirpowerSTADION,Bochum,MANUALLY_MAPPED,SPELLING_OR_NAMING_CHANGE_REVIEW,PENDING,,"2010, 2011, 2012",bl2,7
+427,Köln,Rhein-Energie-Stadion,RheinEnergieStadion,Köln,MANUALLY_MAPPED,SPELLING_OR_NAMING_CHANGE_REVIEW,PENDING,,"2011, 2012, 2013, 2014, 2015, 2016, 2020","bl1, bl2",16
+432,Nürnberg,Easy-Credit-Stadion,Max-Morlock-Stadion,Nürnberg,MANUALLY_MAPPED,POSSIBLE_HISTORICAL_RENAME,PENDING,,"2011, 2012",bl1,6
+486,Nürnberg,easyCredit-Stadion,Max-Morlock-Stadion,Nürnberg,MANUALLY_MAPPED,POSSIBLE_HISTORICAL_RENAME,PENDING,,2011,bl1,4
+492,Bremen,Weser-Stadion,Weserstadion,Bremen,MANUALLY_MAPPED,SPELLING_OR_NAMING_CHANGE_REVIEW,PENDING,,"2011, 2012, 2013, 2016, 2017, 2018",bl1,38
+652,Wolfsburg,Volkswagenarena,Volkswagen Arena,Wolfsburg,MANUALLY_MAPPED,SPELLING_OR_NAMING_CHANGE_REVIEW,PENDING,,"2012, 2020",bl1,2
+723,Hamburg,Millerntorstadion,Millerntor-Stadion,Hamburg,MANUALLY_MAPPED,SPELLING_OR_NAMING_CHANGE_REVIEW,PENDING,,"2012, 2016",bl2,3
+847,Aue,Erzgebirgstadion,Erzgebirgsstadion,Aue,MANUALLY_MAPPED,SPELLING_OR_NAMING_CHANGE_REVIEW,PENDING,,2014,bl2,1
+905,Karlsruhe,Wildpark-Stadion,Wildparkstadion,Karlsruhe,MANUALLY_MAPPED,SPELLING_OR_NAMING_CHANGE_REVIEW,PENDING,,2013,bl2,1
+906,Aue,Erzgebirg-Stadion,Erzgebirgsstadion,Aue,MANUALLY_MAPPED,SPELLING_OR_NAMING_CHANGE_REVIEW,PENDING,,"2013, 2014",bl2,2
+970,Freiburg,Schwarzwaldstadion,Schwarzwald-Stadion,Freiburg,MANUALLY_MAPPED,SPELLING_OR_NAMING_CHANGE_REVIEW,PENDING,,2018,bl1,1
+977,Berlin,Olympiastadion,Olympiastadion Berlin,Berlin,MANUALLY_MAPPED,SPELLING_OR_NAMING_CHANGE_REVIEW,PENDING,,2014,bl1,1
+978,Köln,Rhein Energie Stadion,RheinEnergieStadion,Köln,MANUALLY_MAPPED,SPELLING_OR_NAMING_CHANGE_REVIEW,PENDING,,2014,bl1,1
+1295,Düsseldorf,Merkur Spielarena,Merkur Spiel-Arena,Düsseldorf,MANUALLY_MAPPED,SPELLING_OR_NAMING_CHANGE_REVIEW,PENDING,,"2018, 2022, 2025","bl1, bl2",3

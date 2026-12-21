@@ -1,0 +1,7 @@
+metric,model,season_wins,total_seasons
+log_loss,RAW_ELO,1,5
+log_loss,CALIBRATED_ELO,3,5
+log_loss,BASELINE,1,5
+brier_score,RAW_ELO,4,5
+brier_score,CALIBRATED_ELO,1,5
+brier_score,BASELINE,0,5

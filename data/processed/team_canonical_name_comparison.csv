@@ -1,0 +1,56 @@
+team_id,canonical_name,historical_names,canonical_name_seen_in_history,historical_name_variant_count,canonical_name_status
+100,Hamburger SV,Hamburger SV,True,1,CANONICAL_NAME_PRESENT
+102,Hansa Rostock,Hansa Rostock,True,1,CANONICAL_NAME_PRESENT
+104,Holstein Kiel,Holstein Kiel,True,1,CANONICAL_NAME_PRESENT
+105,Karlsruher SC,Karlsruher SC,True,1,CANONICAL_NAME_PRESENT
+1067,FC Erzgebirge Aue,FC Erzgebirge Aue,True,1,CANONICAL_NAME_PRESENT
+107,MSV Duisburg,MSV Duisburg,True,1,CANONICAL_NAME_PRESENT
+112,SC Freiburg,SC Freiburg,True,1,CANONICAL_NAME_PRESENT
+115,SpVgg Greuther Fürth,SpVgg Greuther Fürth,True,1,CANONICAL_NAME_PRESENT
+118,SV Darmstadt 98,SV Darmstadt 98,True,1,CANONICAL_NAME_PRESENT
+119,SV Sandhausen,SV Sandhausen,True,1,CANONICAL_NAME_PRESENT
+123,TSG 1899 Hoffenheim,TSG 1899 Hoffenheim,True,1,CANONICAL_NAME_PRESENT
+125,TSV 1860 München,TSV 1860 München,True,1,CANONICAL_NAME_PRESENT
+129,VfL Bochum,VfL Bochum,True,1,CANONICAL_NAME_PRESENT
+131,VfL Wolfsburg,VfL Wolfsburg,True,1,CANONICAL_NAME_PRESENT
+134,SV Werder Bremen,SV Werder Bremen,True,1,CANONICAL_NAME_PRESENT
+16,VfB Stuttgart,VfB Stuttgart,True,1,CANONICAL_NAME_PRESENT
+1635,RB Leipzig,RB Leipzig,True,1,CANONICAL_NAME_PRESENT
+171,FC Ingolstadt 04,FC Ingolstadt 04,True,1,CANONICAL_NAME_PRESENT
+172,FSV Frankfurt,FSV Frankfurt,True,1,CANONICAL_NAME_PRESENT
+173,Rot-Weiss Oberhausen,Rot-Weiss Oberhausen,True,1,CANONICAL_NAME_PRESENT
+174,SV Wehen Wiesbaden,SV Wehen Wiesbaden,True,1,CANONICAL_NAME_PRESENT
+175,TSG Hoffenheim,TSG Hoffenheim,True,1,CANONICAL_NAME_PRESENT
+177,Dynamo Dresden,Dynamo Dresden,True,1,CANONICAL_NAME_PRESENT
+181,Jahn Regensburg,Jahn Regensburg,True,1,CANONICAL_NAME_PRESENT
+183,VfR Aalen,VfR Aalen,True,1,CANONICAL_NAME_PRESENT
+185,Fortuna Düsseldorf,Fortuna Düsseldorf,True,1,CANONICAL_NAME_PRESENT
+188,Preußen Münster,Preußen Münster,True,1,CANONICAL_NAME_PRESENT
+198,SV 07 Elversberg,SV 07 Elversberg,True,1,CANONICAL_NAME_PRESENT
+199,1. FC Heidenheim 1846,1. FC Heidenheim 1846,True,1,CANONICAL_NAME_PRESENT
+23,Alemannia Aachen,Alemannia Aachen,True,1,CANONICAL_NAME_PRESENT
+31,SC Paderborn 07,SC Paderborn 07,True,1,CANONICAL_NAME_PRESENT
+36,VfL Osnabrück,VfL Osnabrück,True,1,CANONICAL_NAME_PRESENT
+398,Würzburger Kickers,Würzburger Kickers,True,1,CANONICAL_NAME_PRESENT
+40,FC Bayern München,FC Bayern München,True,1,CANONICAL_NAME_PRESENT
+4437,Würzburger Kickers,Würzburger Kickers,True,1,CANONICAL_NAME_PRESENT
+54,Hertha BSC,Hertha BSC,True,1,CANONICAL_NAME_PRESENT
+55,Hannover 96,Hannover 96,True,1,CANONICAL_NAME_PRESENT
+564,SSV Ulm 1846,SSV Ulm 1846,True,1,CANONICAL_NAME_PRESENT
+6,Bayer 04 Leverkusen,Bayer 04 Leverkusen,True,1,CANONICAL_NAME_PRESENT
+65,1. FC Köln,1. FC Köln,True,1,CANONICAL_NAME_PRESENT
+66,Erzgebirge Aue,Erzgebirge Aue,True,1,CANONICAL_NAME_PRESENT
+7,Borussia Dortmund,Borussia Dortmund,True,1,CANONICAL_NAME_PRESENT
+74,Eintracht Braunschweig,Eintracht Braunschweig,True,1,CANONICAL_NAME_PRESENT
+76,1. FC Kaiserslautern,1. FC Kaiserslautern,True,1,CANONICAL_NAME_PRESENT
+78,1. FC Magdeburg,1. FC Magdeburg,True,1,CANONICAL_NAME_PRESENT
+79,1. FC Nürnberg,1. FC Nürnberg,True,1,CANONICAL_NAME_PRESENT
+80,1. FC Union Berlin,1. FC Union Berlin,True,1,CANONICAL_NAME_PRESENT
+81,1. FSV Mainz 05,1. FSV Mainz 05,True,1,CANONICAL_NAME_PRESENT
+83,DSC Arminia Bielefeld,DSC Arminia Bielefeld,True,1,CANONICAL_NAME_PRESENT
+87,Borussia Mönchengladbach,Borussia Mönchengladbach,True,1,CANONICAL_NAME_PRESENT
+9,FC Schalke 04,FC Schalke 04,True,1,CANONICAL_NAME_PRESENT
+91,Eintracht Frankfurt,Eintracht Frankfurt,True,1,CANONICAL_NAME_PRESENT
+93,Energie Cottbus,Energie Cottbus,True,1,CANONICAL_NAME_PRESENT
+95,FC Augsburg,FC Augsburg,True,1,CANONICAL_NAME_PRESENT
+98,FC St. Pauli,FC St. Pauli,True,1,CANONICAL_NAME_PRESENT

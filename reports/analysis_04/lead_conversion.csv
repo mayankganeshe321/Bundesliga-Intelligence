@@ -1,0 +1,8 @@
+league_shortcut,lead_outcome,matches,matches_with_halftime_lead,percentage
+bl1,LEAD_MAINTAINED,2266,3002,75.48
+bl1,LEAD_LOST_DRAW,492,3002,16.39
+bl1,LEAD_OVERTURNED,244,3002,8.13
+bl2,LEAD_MAINTAINED,1967,2742,71.74
+bl2,LEAD_LOST_DRAW,555,2742,20.24
+bl2,LEAD_OVERTURNED,220,2742,8.02
+(6 rows)

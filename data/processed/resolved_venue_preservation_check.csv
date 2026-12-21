@@ -1,0 +1,6 @@
+check,value
+total_records,274
+unique_venue_ids,274
+duplicate_venue_ids,0
+missing_canonical_cities,39
+resolved_alias_records,6

@@ -1,0 +1,439 @@
+﻿
+
+Pattern : half.time|half_time|halftime
+File    : src\transform\transform_matches.py
+Line    : 40
+Match   : def get_half_time_result(match):
+
+Pattern : half.time|half_time|halftime
+File    : src\transform\transform_matches.py
+Line    : 41
+Match   : """Identify the half-time result."""
+
+Pattern : half.time|half_time|halftime
+File    : src\transform\transform_matches.py
+Line    : 64
+Match   : half_time = get_half_time_result(match)
+
+Pattern : half.time|half_time|halftime
+File    : src\transform\transform_matches.py
+Line    : 87
+Match   : half_time.get("pointsTeam1")
+
+Pattern : half.time|half_time|halftime
+File    : src\transform\transform_matches.py
+Line    : 88
+Match   : if half_time else None
+
+Pattern : half.time|half_time|halftime
+File    : src\transform\transform_matches.py
+Line    : 91
+Match   : half_time.get("pointsTeam2")
+
+Pattern : half.time|half_time|halftime
+File    : src\transform\transform_matches.py
+Line    : 92
+Match   : if half_time else None
+
+Pattern : half.time|half_time|halftime
+File    : src\transform\transform_matches.py
+Line    : 153
+Match   : print(f"Missing half-time scores: {df['home_goals_ht'].isna().sum()}")
+
+Pattern : penalty|penalties|penalty_share
+File    : src\transform\transform_goals.py
+Line    : 56
+Match   : "is_penalty": goal.get("isPenalty"),
+
+Pattern : penalty|penalties|penalty_share
+File    : sql\01_schema.sql
+Line    : 94
+Match   : is_penalty BOOLEAN,
+
+Pattern : attendance|avg_attendance|average_attendance
+File    : src\load\load_postgres.py
+Line    : 243
+Match   : ["attendance", "venue_id"]
+
+Pattern : attendance|avg_attendance|average_attendance
+File    : src\transform\transform_matches.py
+Line    : 99
+Match   : "attendance": match.get("numberOfViewers"),
+
+Pattern : attendance|avg_attendance|average_attendance
+File    : src\transform\transform_matches.py
+Line    : 155
+Match   : print(f"Missing attendance: {df['attendance'].isna().sum()}")
+
+Pattern : attendance|avg_attendance|average_attendance
+File    : sql\01_schema.sql
+Line    : 55
+Match   : attendance INTEGER,
+
+Pattern : attendance|avg_attendance|average_attendance
+File    : sql\01_schema.sql
+Line    : 62
+Match   : CONSTRAINT chk_nonnegative_attendance
+
+Pattern : attendance|avg_attendance|average_attendance
+File    : sql\01_schema.sql
+Line    : 63
+Match   : CHECK (attendance IS NULL OR attendance >= 0),
+
+Pattern : attendance|avg_attendance|average_attendance
+File    : sql\BL.sql
+Line    : 43
+Match   : --     COUNT(*) FILTER (WHERE attendance IS NULL) AS missing_attendance,
+
+Pattern : attendance|avg_attendance|average_attendance
+File    : sql\BL.sql
+Line    : 112
+Match   : --         'POST_LOAD_MISSING_ATTENDANCE',
+
+Pattern : attendance|avg_attendance|average_attendance
+File    : sql\BL.sql
+Line    : 117
+Match   : --             'description', 'Matches with missing attendance'
+
+Pattern : attendance|avg_attendance|average_attendance
+File    : sql\BL.sql
+Line    : 120
+Match   : --     WHERE attendance IS NULL
+
+Pattern : home.win|away.win|draw.rate
+File    : src\models\bootstrap_comparison.py
+Line    : 27
+Match   : "HOME_WIN": 0,
+
+Pattern : home.win|away.win|draw.rate
+File    : src\models\bootstrap_comparison.py
+Line    : 29
+Match   : "AWAY_WIN": 2
+
+Pattern : home.win|away.win|draw.rate
+File    : src\models\calibration_analysis.py
+Line    : 73
+Match   : "HOME_WIN", "DRAW", "AWAY_WIN"
+
+Pattern : home.win|away.win|draw.rate
+File    : src\models\calibration_analysis.py
+Line    : 189
+Match   : "home": "HOME_WIN",
+
+Pattern : home.win|away.win|draw.rate
+File    : src\models\calibration_analysis.py
+Line    : 191
+Match   : "away": "AWAY_WIN"
+
+Pattern : home.win|away.win|draw.rate
+File    : src\models\davidson_bootstrap_without_extremes.py
+Line    : 15
+Match   : "HOME_WIN": 0,
+
+Pattern : home.win|away.win|draw.rate
+File    : src\models\davidson_bootstrap_without_extremes.py
+Line    : 17
+Match   : "AWAY_WIN": 2
+
+Pattern : home.win|away.win|draw.rate
+File    : src\models\davidson_five_match_influence.py
+Line    : 14
+Match   : "HOME_WIN": 0,
+
+Pattern : home.win|away.win|draw.rate
+File    : src\models\davidson_five_match_influence.py
+Line    : 16
+Match   : "AWAY_WIN": 2
+
+Pattern : home.win|away.win|draw.rate
+File    : src\models\davidson_improvement_concentration.py
+Line    : 10
+Match   : "HOME_WIN": 0,
+
+Pattern : home.win|away.win|draw.rate
+File    : src\models\davidson_improvement_concentration.py
+Line    : 12
+Match   : "AWAY_WIN": 2
+
+Pattern : home.win|away.win|draw.rate
+File    : src\models\davidson_paired_bootstrap.py
+Line    : 15
+Match   : "HOME_WIN": 0,
+
+Pattern : home.win|away.win|draw.rate
+File    : src\models\davidson_paired_bootstrap.py
+Line    : 17
+Match   : "AWAY_WIN": 2
+
+Pattern : home.win|away.win|draw.rate
+File    : src\models\davidson_robustness_audit.py
+Line    : 57
+Match   : "HOME_WIN": 0,
+
+Pattern : home.win|away.win|draw.rate
+File    : src\models\davidson_robustness_audit.py
+Line    : 59
+Match   : "AWAY_WIN": 2
+
+Pattern : home.win|away.win|draw.rate
+File    : src\models\davidson_robustness_audit.py
+Line    : 91
+Match   : "HOME_WIN": 0,
+
+Pattern : home.win|away.win|draw.rate
+File    : src\models\davidson_robustness_audit.py
+Line    : 93
+Match   : "AWAY_WIN": 2
+
+Pattern : home.win|away.win|draw.rate
+File    : src\models\davidson_season_block_bootstrap.py
+Line    : 46
+Match   : "HOME_WIN": 0,
+
+Pattern : home.win|away.win|draw.rate
+File    : src\models\davidson_season_block_bootstrap.py
+Line    : 48
+Match   : "AWAY_WIN": 2
+
+Pattern : home.win|away.win|draw.rate
+File    : src\models\direct_logloss_audit.py
+Line    : 41
+Match   : ["HOME_WIN", "DRAW", "AWAY_WIN"],
+
+Pattern : home.win|away.win|draw.rate
+File    : src\models\elo_backtest.py
+Line    : 35
+Match   : def elo_probabilities(home_rating, away_rating, draw_rate):
+
+Pattern : home.win|away.win|draw.rate
+File    : src\models\elo_backtest.py
+Line    : 39
+Match   : draw_rate,
+
+Pattern : home.win|away.win|draw.rate
+File    : src\models\elo_backtest.py
+Line    : 122
+Match   : current_draw_rate = draw_alpha / (draw_alpha + draw_beta)
+
+Pattern : home.win|away.win|draw.rate
+File    : src\models\elo_backtest.py
+Line    : 132
+Match   : batch_home_wins = 0
+
+Pattern : home.win|away.win|draw.rate
+File    : src\models\elo_backtest.py
+Line    : 133
+Match   : batch_away_wins = 0
+
+Pattern : home.win|away.win|draw.rate
+File    : src\models\elo_backtest.py
+Line    : 144
+Match   : current_draw_rate
+
+Pattern : home.win|away.win|draw.rate
+File    : src\models\elo_backtest.py
+Line    : 150
+Match   : batch_home_wins += 1
+
+Pattern : home.win|away.win|draw.rate
+File    : src\models\elo_backtest.py
+Line    : 152
+Match   : outcome = "HOME_WIN"
+
+Pattern : home.win|away.win|draw.rate
+File    : src\models\elo_backtest.py
+Line    : 163
+Match   : batch_away_wins += 1
+
+Pattern : home.win|away.win|draw.rate
+File    : src\models\elo_backtest.py
+Line    : 165
+Match   : outcome = "AWAY_WIN"
+
+Pattern : home.win|away.win|draw.rate
+File    : src\models\elo_backtest.py
+Line    : 194
+Match   : baseline_home += batch_home_wins
+
+Pattern : home.win|away.win|draw.rate
+File    : src\models\elo_backtest.py
+Line    : 196
+Match   : baseline_away += batch_away_wins
+
+Pattern : home.win|away.win|draw.rate
+File    : src\models\elo_davidson_experiment.py
+Line    : 56
+Match   : def elo_probabilities(home_rating, away_rating, draw_rate):
+
+Pattern : home.win|away.win|draw.rate
+File    : src\models\elo_davidson_experiment.py
+Line    : 63
+Match   : draw_rate,
+
+Pattern : home.win|away.win|draw.rate
+File    : src\models\elo_davidson_experiment.py
+Line    : 186
+Match   : current_draw_rate = (
+
+Pattern : home.win|away.win|draw.rate
+File    : src\models\elo_davidson_experiment.py
+Line    : 198
+Match   : batch_home_wins = 0
+
+Pattern : home.win|away.win|draw.rate
+File    : src\models\elo_davidson_experiment.py
+Line    : 199
+Match   : batch_away_wins = 0
+
+Pattern : home.win|away.win|draw.rate
+File    : src\models\elo_davidson_experiment.py
+Line    : 223
+Match   : current_draw_rate
+
+Pattern : home.win|away.win|draw.rate
+File    : src\models\elo_davidson_experiment.py
+Line    : 228
+Match   : actual_outcome = "HOME_WIN"
+
+Pattern : home.win|away.win|draw.rate
+File    : src\models\elo_davidson_experiment.py
+Line    : 231
+Match   : batch_home_wins += 1
+
+Pattern : home.win|away.win|draw.rate
+File    : src\models\elo_davidson_experiment.py
+Line    : 243
+Match   : actual_outcome = "AWAY_WIN"
+
+Pattern : home.win|away.win|draw.rate
+File    : src\models\elo_davidson_experiment.py
+Line    : 246
+Match   : batch_away_wins += 1
+
+Pattern : home.win|away.win|draw.rate
+File    : src\models\elo_davidson_experiment.py
+Line    : 285
+Match   : baseline_home += batch_home_wins
+
+Pattern : home.win|away.win|draw.rate
+File    : src\models\elo_davidson_experiment.py
+Line    : 287
+Match   : baseline_away += batch_away_wins
+
+Pattern : home.win|away.win|draw.rate
+File    : src\models\exact_zero_match_audit.py
+Line    : 13
+Match   : print("\nHOME WIN PROBABILITY = ZERO")
+
+Pattern : home.win|away.win|draw.rate
+File    : src\models\exact_zero_match_audit.py
+Line    : 21
+Match   : print("\nAWAY WIN PROBABILITY = ZERO")
+
+Pattern : home.win|away.win|draw.rate
+File    : src\models\extreme_error_audit.py
+Line    : 64
+Match   : "HOME_WIN": 0,
+
+Pattern : home.win|away.win|draw.rate
+File    : src\models\extreme_error_audit.py
+Line    : 66
+Match   : "AWAY_WIN": 2
+
+Pattern : home.win|away.win|draw.rate
+File    : src\models\final_raw_probability_audit.py
+Line    : 17
+Match   : mapping = {"HOME_WIN": 0, "DRAW": 1, "AWAY_WIN": 2}
+
+Pattern : home.win|away.win|draw.rate
+File    : src\models\five_match_influence_audit.py
+Line    : 10
+Match   : "HOME_WIN": 0,
+
+Pattern : home.win|away.win|draw.rate
+File    : src\models\five_match_influence_audit.py
+Line    : 12
+Match   : "AWAY_WIN": 2
+
+Pattern : home.win|away.win|draw.rate
+File    : src\models\league_effect_analysis.py
+Line    : 61
+Match   : "HOME_WIN": 0,
+
+Pattern : home.win|away.win|draw.rate
+File    : src\models\league_effect_analysis.py
+Line    : 63
+Match   : "AWAY_WIN": 2
+
+Pattern : home.win|away.win|draw.rate
+File    : src\models\metric_integrity_audit.py
+Line    : 10
+Match   : "HOME_WIN": 0,
+
+Pattern : home.win|away.win|draw.rate
+File    : src\models\metric_integrity_audit.py
+Line    : 12
+Match   : "AWAY_WIN": 2
+
+Pattern : home.win|away.win|draw.rate
+File    : src\models\outcome_alignment_audit.py
+Line    : 20
+Match   : "HOME_WIN": 0,
+
+Pattern : home.win|away.win|draw.rate
+File    : src\models\outcome_alignment_audit.py
+Line    : 22
+Match   : "AWAY_WIN": 2
+
+Pattern : home.win|away.win|draw.rate
+File    : src\models\probability_boundary_audit.py
+Line    : 44
+Match   : for outcome in ["HOME_WIN", "DRAW", "AWAY_WIN"]:
+
+Pattern : home.win|away.win|draw.rate
+File    : src\models\probability_boundary_audit.py
+Line    : 47
+Match   : if outcome == "HOME_WIN":
+
+Pattern : home.win|away.win|draw.rate
+File    : src\models\same_array_logloss_audit.py
+Line    : 10
+Match   : mapping = {"HOME_WIN": 0, "DRAW": 1, "AWAY_WIN": 2}
+
+Pattern : home.win|away.win|draw.rate
+File    : src\models\season_block_bootstrap.py
+Line    : 83
+Match   : "HOME_WIN": 0,
+
+Pattern : home.win|away.win|draw.rate
+File    : src\models\season_block_bootstrap.py
+Line    : 85
+Match   : "AWAY_WIN": 2
+
+Pattern : home.win|away.win|draw.rate
+File    : src\models\season_robustness.py
+Line    : 85
+Match   : "HOME_WIN": 0,
+
+Pattern : home.win|away.win|draw.rate
+File    : src\models\season_robustness.py
+Line    : 87
+Match   : "AWAY_WIN": 2
+
+Pattern : home.win|away.win|draw.rate
+File    : src\models\temporal_calibration.py
+Line    : 25
+Match   : "HOME_WIN": 0,
+
+Pattern : home.win|away.win|draw.rate
+File    : src\models\temporal_calibration.py
+Line    : 27
+Match   : "AWAY_WIN": 2
+
+Pattern : home.win|away.win|draw.rate
+File    : src\models\three_outcome_backtest.py
+Line    : 180
+Match   : outcomes = ["HOME_WIN", "DRAW", "AWAY_WIN"]
+
+
+

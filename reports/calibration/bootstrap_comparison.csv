@@ -1,0 +1,3 @@
+﻿comparison,log,log_low,log_high,brier,brier_low,brier_high,log_interpretation,brier_interpretation
+RAW_ELO vs CALIBRATED_ELO,0.013105250386316136,0.001020677907984867,0.027694105947211948,-0.002779788679200778,-0.005766119737896051,0.0002946982509422714,Second model significantly better,No conclusive difference
+RAW_ELO vs BASELINE,-0.0031313521988449986,-0.04082977443179371,0.04203354883757462,-0.03391057070432473,-0.04222099080305652,-0.02571442753965749,No conclusive difference,Second model significantly worse

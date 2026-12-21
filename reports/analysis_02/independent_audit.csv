@@ -1,0 +1,12 @@
+league_shortcut,season_start_year,matches,home_wins,draws,away_wins,missing_scores,audit_status
+bl1,2018,306,138,73,95,0,PASS
+bl1,2019,306,123,68,115,0,PASS
+bl1,2020,306,129,81,96,0,PASS
+bl1,2021,306,143,73,90,0,PASS
+bl1,2022,306,145,75,86,0,PASS
+bl2,2018,306,128,88,90,0,PASS
+bl2,2019,306,128,98,80,0,PASS
+bl2,2020,306,138,72,96,0,PASS
+bl2,2021,306,119,86,101,0,PASS
+bl2,2022,306,142,73,91,0,PASS
+(10 rows)

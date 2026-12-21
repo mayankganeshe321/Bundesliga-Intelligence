@@ -1,0 +1,9 @@
+validation,result
+total_records,274
+unique_venue_ids,274
+duplicate_venue_records,0
+missing_canonical_cities,39
+changed_city_records,6
+remaining_city_conflicts,0
+resolved_alias_records,6
+unique_canonical_cities,48

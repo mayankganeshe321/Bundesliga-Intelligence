@@ -1,0 +1,7 @@
+validation_check,result
+total_records,274
+duplicate_venue_ids,0
+multiple_city_conflicts,10
+missing_canonical_stadiums,30
+manually_mapped,47
+unverified,227

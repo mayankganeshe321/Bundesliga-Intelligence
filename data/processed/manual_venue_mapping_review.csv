@@ -1,0 +1,48 @@
+venue_id,city,stadium,canonical_stadium,canonical_city,mapping_status,mapping_review_category,group_venue_count,group_manual_count,group_unverified_count,group_cities
+465,Mainz,Coface Arena,Coface Arena,Mainz,MANUALLY_MAPPED,SAME_AFTER_NORMALIZATION,4,2,2,Mainz
+785,Mainz,Coface Arena,Coface Arena,Mainz,MANUALLY_MAPPED,SAME_AFTER_NORMALIZATION,4,2,2,Mainz
+61,Braunschweig,Eintrachtstadion,Eintracht-Stadion,Braunschweig,MANUALLY_MAPPED,NAME_CHANGED,4,3,1,Braunschweig
+350,Braunschweig,Eintracht-Stadion,Eintracht-Stadion,Braunschweig,MANUALLY_MAPPED,SAME_AFTER_NORMALIZATION,4,3,1,Braunschweig
+942,Braunschweig,Eintracht-Stadion,Eintracht-Stadion,Braunschweig,MANUALLY_MAPPED,SAME_AFTER_NORMALIZATION,4,3,1,Braunschweig
+10,Aue,Erzgebirgsstadion,Erzgebirgsstadion,Aue,MANUALLY_MAPPED,SAME_AFTER_NORMALIZATION,4,4,0,Aue
+847,Aue,Erzgebirgstadion,Erzgebirgsstadion,Aue,MANUALLY_MAPPED,NAME_CHANGED,4,4,0,Aue
+906,Aue,Erzgebirg-Stadion,Erzgebirgsstadion,Aue,MANUALLY_MAPPED,NAME_CHANGED,4,4,0,Aue
+1344,Aue-Bad Schlema,Erzgebirgsstadion,Erzgebirgsstadion,Aue,MANUALLY_MAPPED,SAME_AFTER_NORMALIZATION,4,4,0,Aue
+432,Nürnberg,Easy-Credit-Stadion,Max-Morlock-Stadion,Nürnberg,MANUALLY_MAPPED,NAME_CHANGED,4,3,1,Nürnberg
+486,Nürnberg,easyCredit-Stadion,Max-Morlock-Stadion,Nürnberg,MANUALLY_MAPPED,NAME_CHANGED,4,3,1,Nürnberg
+1111,Nürnberg,Max-Morlock-Stadion,Max-Morlock-Stadion,Nürnberg,MANUALLY_MAPPED,SAME_AFTER_NORMALIZATION,4,3,1,Nürnberg
+426,Stuttgart,Mercedes-Benz-Arena,Mercedes-Benz Arena,Stuttgart,MANUALLY_MAPPED,SAME_AFTER_NORMALIZATION,6,4,2,Stuttgart
+493,Stuttgart,Mercedes-Benz Arena,Mercedes-Benz Arena,Stuttgart,MANUALLY_MAPPED,SAME_AFTER_NORMALIZATION,6,4,2,Stuttgart
+654,Stadt,Mercedes-Benz-Arena,Mercedes-Benz Arena,,MANUALLY_MAPPED,SAME_AFTER_NORMALIZATION,6,4,2,Stuttgart
+709,Stuttgart,Mercedes-Benz Arena,Mercedes-Benz Arena,Stuttgart,MANUALLY_MAPPED,SAME_AFTER_NORMALIZATION,6,4,2,Stuttgart
+1295,Düsseldorf,Merkur Spielarena,Merkur Spiel-Arena,Düsseldorf,MANUALLY_MAPPED,NAME_CHANGED,2,2,0,Düsseldorf
+1315,Düsseldorf,Merkur Spiel-Arena,Merkur Spiel-Arena,Düsseldorf,MANUALLY_MAPPED,SAME_AFTER_NORMALIZATION,2,2,0,Düsseldorf
+73,Hamburg,Millerntor-Stadion,Millerntor-Stadion,Hamburg,MANUALLY_MAPPED,SAME_AFTER_NORMALIZATION,5,5,0,Hamburg
+723,Hamburg,Millerntorstadion,Millerntor-Stadion,Hamburg,MANUALLY_MAPPED,NAME_CHANGED,5,5,0,Hamburg
+777,Hamburg,Millerntor Stadion,Millerntor-Stadion,Hamburg,MANUALLY_MAPPED,SAME_AFTER_NORMALIZATION,5,5,0,Hamburg
+1106,Hamburg,Millerntor-Stadion,Millerntor-Stadion,Hamburg,MANUALLY_MAPPED,SAME_AFTER_NORMALIZATION,5,5,0,Hamburg
+1151,Hamburg,Millerntor-Stadion,Millerntor-Stadion,Hamburg,MANUALLY_MAPPED,SAME_AFTER_NORMALIZATION,5,5,0,Hamburg
+22,Berlin,Olympiastadion,Olympiastadion Berlin,Berlin,MANUALLY_MAPPED,NAME_CHANGED,3,3,0,Berlin
+934,Berlin,Olympiastadion Berlin,Olympiastadion Berlin,Berlin,MANUALLY_MAPPED,SAME_AFTER_NORMALIZATION,3,3,0,Berlin
+977,Berlin,Olympiastadion,Olympiastadion Berlin,Berlin,MANUALLY_MAPPED,NAME_CHANGED,3,3,0,Berlin
+31,Köln,Rhein Energie Stadion,RheinEnergieStadion,Köln,MANUALLY_MAPPED,NAME_CHANGED,4,4,0,Köln
+427,Köln,Rhein-Energie-Stadion,RheinEnergieStadion,Köln,MANUALLY_MAPPED,NAME_CHANGED,4,4,0,Köln
+509,Köln,RheinEnergieStadion,RheinEnergieStadion,Köln,MANUALLY_MAPPED,SAME_AFTER_NORMALIZATION,4,4,0,Köln
+978,Köln,Rhein Energie Stadion,RheinEnergieStadion,Köln,MANUALLY_MAPPED,NAME_CHANGED,4,4,0,Köln
+966,Freiburg,Schwarzwald-Stadion,Schwarzwald-Stadion,Freiburg,MANUALLY_MAPPED,SAME_AFTER_NORMALIZATION,3,3,0,Freiburg
+970,Freiburg,Schwarzwaldstadion,Schwarzwald-Stadion,Freiburg,MANUALLY_MAPPED,NAME_CHANGED,3,3,0,Freiburg
+1085,Freiburg,Schwarzwald-Stadion,Schwarzwald-Stadion,Freiburg,MANUALLY_MAPPED,SAME_AFTER_NORMALIZATION,3,3,0,Freiburg
+35,Dortmund,Signal Iduna Park,Signal Iduna Park,Dortmund,MANUALLY_MAPPED,SAME_AFTER_NORMALIZATION,5,2,3,Dortmund
+974,Dortmund,Signal Iduna Park,Signal Iduna Park,Dortmund,MANUALLY_MAPPED,SAME_AFTER_NORMALIZATION,5,2,3,Dortmund
+20,Wolfsburg,Volkswagen Arena,Volkswagen Arena,Wolfsburg,MANUALLY_MAPPED,SAME_AFTER_NORMALIZATION,4,3,1,Wolfsburg
+435,Wolfsburg,Volkswagen-Arena,Volkswagen Arena,Wolfsburg,MANUALLY_MAPPED,SAME_AFTER_NORMALIZATION,4,3,1,Wolfsburg
+652,Wolfsburg,Volkswagenarena,Volkswagen Arena,Wolfsburg,MANUALLY_MAPPED,NAME_CHANGED,4,3,1,Wolfsburg
+36,Bremen,Weserstadion,Weserstadion,Bremen,MANUALLY_MAPPED,SAME_AFTER_NORMALIZATION,3,2,1,Bremen
+492,Bremen,Weser-Stadion,Weserstadion,Bremen,MANUALLY_MAPPED,NAME_CHANGED,3,2,1,Bremen
+74,Karlsruhe,Wildparkstadion,Wildparkstadion,Karlsruhe,MANUALLY_MAPPED,SAME_AFTER_NORMALIZATION,3,3,0,Karlsruhe
+616,Karlsruhe,Wildparkstadion,Wildparkstadion,Karlsruhe,MANUALLY_MAPPED,SAME_AFTER_NORMALIZATION,3,3,0,Karlsruhe
+905,Karlsruhe,Wildpark-Stadion,Wildparkstadion,Karlsruhe,MANUALLY_MAPPED,NAME_CHANGED,3,3,0,Karlsruhe
+190,Bochum,Rewirpower-Stadion,rewirpowerSTADION,Bochum,MANUALLY_MAPPED,NAME_CHANGED,4,4,0,Bochum
+409,Bochum,rewirpowerSTADION,rewirpowerSTADION,Bochum,MANUALLY_MAPPED,SAME_AFTER_NORMALIZATION,4,4,0,Bochum
+773,Bochum,rewirpowerSTADION,rewirpowerSTADION,Bochum,MANUALLY_MAPPED,SAME_AFTER_NORMALIZATION,4,4,0,Bochum
+774,Bochum,rewirpowerSTADION,rewirpowerSTADION,Bochum,MANUALLY_MAPPED,SAME_AFTER_NORMALIZATION,4,4,0,Bochum

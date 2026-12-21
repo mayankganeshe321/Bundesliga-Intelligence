@@ -1,0 +1,125 @@
+canonical_key,canonical_stadium_names,original_stadium_names,venue_ids,venue_id_count,canonical_cities,city_count,missing_city_venue_ids,mapping_statuses,total_pair_evidence,strong_duplicate_pairs,missing_city_pairs,historical_naming_pairs,group_status,merge_approved
+allianzarena,Allianz Arena | Allianz-Arena,Allianz Arena | Allianz-Arena,"34,178,491,653,665,669",6,München,1,"653,669",UNVERIFIED,13,6,7,0,MISSING_CITY_REVIEW,False
+mercedesbenzarena,Mercedes Benz Arena | Mercedes-Benz Arena | Mercedes-Benz-Arena,Mercedes Benz Arena | Mercedes-Benz Arena | Mercedes-Benz-Arena,"37,426,493,643,654,709",6,Stuttgart,1,"643,654",MANUALLY_MAPPED | UNVERIFIED,11,4,7,0,MISSING_CITY_REVIEW,False
+commerzbankarena,Commerzbank Arena | Commerzbank-Arena | Commerzbankarena,Commerzbank Arena | Commerzbank-Arena | Commerzbankarena,"30,183,442,666,671,887",6,Frankfurt,1,671,UNVERIFIED,8,5,3,0,MISSING_CITY_REVIEW,False
+veltinsarena,Veltins Arena | Veltins-Arena,Veltins Arena | Veltins-Arena,"33,403,659,983,984,1316",6,Gelsenkirchen,1,659,UNVERIFIED,6,5,1,0,MISSING_CITY_REVIEW,False
+signalidunapark,Signal Iduna Park | Signal-Iduna Park | Signal-Iduna-Park,Signal Iduna Park | Signal-Iduna Park | Signal-Iduna-Park,"35,184,672,764,974",5,Dortmund,1,672,MANUALLY_MAPPED | UNVERIFIED,8,5,3,0,MISSING_CITY_REVIEW,False
+rheinenergiestadion,RheinEnergieStadion | Rheinenergie Stadion,Rhein Energie Stadion | Rhein-Energie-Stadion | RheinEnergieStadion | Rheinenergie Stadion,"31,427,509,788,978",5,Köln,1,,MANUALLY_MAPPED | UNVERIFIED,7,7,0,0,CANDIDATE_GROUP_REQUIRES_VERIFICATION,False
+rewirpowerstadion,rewirpower Stadion | rewirpowerSTADION,Rewirpower-Stadion | rewirpower Stadion | rewirpowerSTADION,"25,190,409,773,774",5,Bochum,1,,MANUALLY_MAPPED | UNVERIFIED,6,6,0,0,CANDIDATE_GROUP_REQUIRES_VERIFICATION,False
+millerntorstadion,Millerntor-Stadion,Millerntor Stadion | Millerntor-Stadion | Millerntorstadion,"73,723,777,1106,1151",5,Hamburg,1,,MANUALLY_MAPPED,5,5,0,0,CANDIDATE_GROUP_REQUIRES_VERIFICATION,False
+imtecharena,Imtech Arena | Imtech-Arena,Imtech Arena | Imtech-Arena,"362,404,656,674",4,Hamburg,1,"656,674",UNVERIFIED,6,1,5,0,MISSING_CITY_REVIEW,False
+magesolarstadion,MAGE SOLAR Stadion | Mage-Solar-Stadion,MAGE SOLAR Stadion | Mage-Solar-Stadion,"516,646,664,776",4,Freiburg,1,"646,664",UNVERIFIED,6,1,5,0,MISSING_CITY_REVIEW,False
+volkswagenarena,Volkswagen Arena | Volkswagen-Arena,Volkswagen Arena | Volkswagen-Arena | Volkswagenarena,"20,435,652,670",4,Wolfsburg,1,670,MANUALLY_MAPPED | UNVERIFIED,6,3,3,0,MISSING_CITY_REVIEW,False
+cofacearena,Coface Arena | Coface-Arena,Coface Arena | Coface-Arena,"429,465,660,785",4,Mainz,1,660,MANUALLY_MAPPED | UNVERIFIED,5,3,2,0,MISSING_CITY_REVIEW,False
+espritarena,ESPRIT Arena | ESPRIT arena | Esprit-Arena,ESPRIT Arena | ESPRIT arena | Esprit-Arena,"53,167,514,662",4,Düsseldorf,1,"514,662",UNVERIFIED,5,1,4,0,MISSING_CITY_REVIEW,False
+frankfurtervolksbankstadion,Frankfurter Volksbank Stadion | Frankfurter Volksbank-Stadion,Frankfurter Volksbank Stadion | Frankfurter Volksbank-Stadion,"356,498,629,943",4,Frankfurt,1,,UNVERIFIED,5,5,0,0,CANDIDATE_GROUP_REQUIRES_VERIFICATION,False
+eintrachtstadion,Eintracht-Stadion,Eintracht-Stadion | Eintrachtstadion,"61,350,765,942",4,Braunschweig,1,765,MANUALLY_MAPPED | UNVERIFIED,4,3,1,0,MISSING_CITY_REVIEW,False
+trolliarena,Trolli ARENA | Trolli Arena | Trolli-Arena,Trolli ARENA | Trolli Arena | Trolli-Arena,"366,515,661,798",4,Fürth,1,"515,661",UNVERIFIED,4,1,3,0,MISSING_CITY_REVIEW,False
+erzgebirgsstadion,Erzgebirgsstadion,Erzgebirg-Stadion | Erzgebirgsstadion | Erzgebirgstadion,"10,847,906,1344",4,Aue,1,,MANUALLY_MAPPED,3,1,0,2,CANDIDATE_GROUP_REQUIRES_VERIFICATION,False
+borussiapark,Borussia Park | Borussia-Park,Borussia Park | Borussia-Park,"32,444,982,985",4,Mönchengladbach,1,,UNVERIFIED,2,2,0,0,CANDIDATE_GROUP_REQUIRES_VERIFICATION,False
+maxmorlockstadion,Max Morlock Stadion | Max-Morlock-Stadion,Easy-Credit-Stadion | Max Morlock Stadion | Max-Morlock-Stadion | easyCredit-Stadion,"432,486,1111,1113",4,Nürnberg,1,,MANUALLY_MAPPED | UNVERIFIED,2,2,0,0,CANDIDATE_GROUP_REQUIRES_VERIFICATION,False
+stadionimborussiapark,Stadion im Borussia-Park,Stadion im Borussia-Park,"436,445,645,649",4,Mönchengladbach,1,"645,649",UNVERIFIED,2,1,1,0,MISSING_CITY_REVIEW,False
+awdarena,AWD Arena | AWD-Arena,AWD Arena | AWD-Arena,"29,425,644",3,Hannover,1,644,UNVERIFIED,3,1,2,0,MISSING_CITY_REVIEW,False
+rheinneckararena,Rhein Neckar Arena | Rhein-Neckar-Arena,Rhein Neckar Arena | Rhein-Neckar-Arena,"24,185,188",3,Sinsheim,1,,UNVERIFIED,3,3,0,0,CANDIDATE_GROUP_REQUIRES_VERIFICATION,False
+sglarena,SGL Arena | SGL-Arena,SGL Arena | SGL-Arena,"428,494,648",3,Augsburg,1,648,UNVERIFIED,3,1,2,0,MISSING_CITY_REVIEW,False
+weserstadion,Weserstadion,Weser-Stadion | Weserstadion,"36,492,667",3,Bremen,1,667,MANUALLY_MAPPED | UNVERIFIED,3,1,2,0,MISSING_CITY_REVIEW,False
+wirsolrheinneckararena,WIRSOL Rhein-Neckar-Arena | Wirsol Rhein-Neckar-Arena,WIRSOL Rhein-Neckar-Arena | Wirsol Rhein-Neckar-Arena,"434,511,517",3,Sinsheim,1,517,UNVERIFIED,3,1,2,0,MISSING_CITY_REVIEW,False
+fritzwalterstadion,Fritz Walter Stadion | Fritz-Walter-Stadion,Fritz Walter Stadion | Fritz-Walter-Stadion,"83,437,767",3,Kaiserslautern,1,767,UNVERIFIED,2,1,1,0,MISSING_CITY_REVIEW,False
+olympiastadionberlin,Olympiastadion Berlin,Olympiastadion | Olympiastadion Berlin,"22,934,977",3,Berlin,1,,MANUALLY_MAPPED,2,1,0,1,CANDIDATE_GROUP_REQUIRES_VERIFICATION,False
+redbullarena,Red Bull Arena | Red-Bull-Arena,Red Bull Arena | Red-Bull-Arena,"478,677,1086",3,Leipzig,1,,UNVERIFIED,2,2,0,0,CANDIDATE_GROUP_REQUIRES_VERIFICATION,False
+schwarzwaldstadion,Schwarzwald-Stadion,Schwarzwald-Stadion | Schwarzwaldstadion,"966,970,1085",3,Freiburg,1,,MANUALLY_MAPPED,2,2,0,0,CANDIDATE_GROUP_REQUIRES_VERIFICATION,False
+wildparkstadion,Wildparkstadion,Wildpark-Stadion | Wildparkstadion,"74,616,905",3,Karlsruhe,1,,MANUALLY_MAPPED,2,2,0,0,CANDIDATE_GROUP_REQUIRES_VERIFICATION,False
+schauinslandreisenarena,Schauinsland-Reisen Arena | Schauinsland-Reisen-Arena,Schauinsland-Reisen Arena | Schauinsland-Reisen-Arena,"406,412,1279",3,Duisburg,1,1279,UNVERIFIED,0,0,0,0,MISSING_CITY_REVIEW,False
+schucoarena,Schüco Arena | Schüco-Arena | SchücoArena,Schüco Arena | Schüco-Arena | SchücoArena,"85,170,836",3,Bielefeld,1,,UNVERIFIED,0,0,0,0,CANDIDATE_GROUP_REQUIRES_VERIFICATION,False
+audisportpark,Audi Sportpark | Audi-Sportpark,Audi Sportpark | Audi-Sportpark,"354,597",2,Ingolstadt,1,,UNVERIFIED,1,1,0,0,CANDIDATE_GROUP_REQUIRES_VERIFICATION,False
+bayarena,BayArena,BayArena,"28,1096",2,Leverkusen,1,,UNVERIFIED,1,1,0,0,CANDIDATE_GROUP_REQUIRES_VERIFICATION,False
+bentelerarena,Benteler Arena | Benteler-Arena,Benteler Arena | Benteler-Arena,"722,1010",2,Paderborn,1,,UNVERIFIED,1,1,0,0,CANDIDATE_GROUP_REQUIRES_VERIFICATION,False
+energieteamarena,Energieteam Arena | Energieteam-Arena,Energieteam Arena | Energieteam-Arena,"64,165",2,Paderborn,1,,UNVERIFIED,1,1,0,0,CANDIDATE_GROUP_REQUIRES_VERIFICATION,False
+hdiarena,HDI Arena | HDI-Arena,HDI Arena | HDI-Arena,"845,944",2,Hannover,1,,UNVERIFIED,1,1,0,0,CANDIDATE_GROUP_REQUIRES_VERIFICATION,False
+impulsarena,Impuls-Arena | impuls Arena,Impuls-Arena | impuls Arena,"87,164",2,Augsburg,1,,UNVERIFIED,1,1,0,0,CANDIDATE_GROUP_REQUIRES_VERIFICATION,False
+jahnstadion,Jahn-Stadion | Jahnstadion,Jahn-Stadion | Jahnstadion,"1,724",2,Regensburg,1,,UNVERIFIED,1,1,0,0,CANDIDATE_GROUP_REQUIRES_VERIFICATION,False
+merkurspielarena,Merkur Spiel-Arena,Merkur Spiel-Arena | Merkur Spielarena,"1295,1315",2,Düsseldorf,1,,MANUALLY_MAPPED,1,1,0,0,CANDIDATE_GROUP_REQUIRES_VERIFICATION,False
+msvarena,MSV Arena | MSV-Arena,MSV Arena | MSV-Arena,"79,180",2,Duisburg,1,,UNVERIFIED,1,1,0,0,CANDIDATE_GROUP_REQUIRES_VERIFICATION,False
+opelarena,Opel Arena | Opel-Arena,Opel Arena | Opel-Arena,"1081,1103",2,Mainz,1,,UNVERIFIED,1,1,0,0,CANDIDATE_GROUP_REQUIRES_VERIFICATION,False
+osnatelarena,Osnatel-Arena | osnatel Arena,Osnatel-Arena | osnatel Arena,"13,357",2,Osnabrück,1,,UNVERIFIED,1,1,0,0,CANDIDATE_GROUP_REQUIRES_VERIFICATION,False
+prezeroarena,PreZero Arena | PreZero-Arena,PreZero Arena | PreZero-Arena,"1291,1294",2,Sinsheim,1,,UNVERIFIED,1,1,0,0,CANDIDATE_GROUP_REQUIRES_VERIFICATION,False
+scholzarena,Scholz Arena | Scholz-Arena,Scholz Arena | Scholz-Arena,"339,799",2,Aalen,1,,UNVERIFIED,1,1,0,0,CANDIDATE_GROUP_REQUIRES_VERIFICATION,False
+sportparkronhofthomassommer,Sportpark Ronhof Thomas Sommer | Sportpark Ronhof | Thomas Sommer,Sportpark Ronhof Thomas Sommer | Sportpark Ronhof | Thomas Sommer,"1092,1107",2,Fürth,1,,UNVERIFIED,1,1,0,0,CANDIDATE_GROUP_REQUIRES_VERIFICATION,False
+stadionderfreundschaft,Stadion der Freundschaft,Stadion der Freundschaft,"84,658",2,Cottbus,1,,UNVERIFIED,1,1,0,0,CANDIDATE_GROUP_REQUIRES_VERIFICATION,False
+volksbankstadion,Volksbank Stadion | Volksbank-Stadion,Volksbank Stadion | Volksbank-Stadion,"701,787",2,Frankfurt,1,,UNVERIFIED,1,1,0,0,CANDIDATE_GROUP_REQUIRES_VERIFICATION,False
+wwkarena,WWK Arena | WWK-Arena,WWK Arena | WWK-Arena,"1029,1079",2,Augsburg,1,,UNVERIFIED,1,1,0,0,CANDIDATE_GROUP_REQUIRES_VERIFICATION,False
+badenovastadion,Badenova-Stadion | badenova Stadion,Badenova-Stadion | badenova Stadion,"26,433",2,Freiburg,1,,UNVERIFIED,0,0,0,0,CANDIDATE_GROUP_REQUIRES_VERIFICATION,False
+easycreditstadion,Easy-Credit-Stadion | easyCredit Stadion,Easy-Credit-Stadion | easyCredit Stadion,"21,655",2,Nürnberg,1,655,UNVERIFIED,0,0,0,0,MISSING_CITY_REVIEW,False
+glucksgasstadion,Glücksgas Stadion | Glücksgas-Stadion,Glücksgas Stadion | Glücksgas-Stadion,"423,642",2,Dresden,1,,UNVERIFIED,0,0,0,0,CANDIDATE_GROUP_REQUIRES_VERIFICATION,False
+hshnordbankarena,HSH Nordbank Arena | HSH-Nordbank-Arena,HSH Nordbank Arena | HSH-Nordbank-Arena,"27,168",2,Hamburg,1,,UNVERIFIED,0,0,0,0,CANDIDATE_GROUP_REQUIRES_VERIFICATION,False
+jonathanheimesstadionambollenfalltor,Jonathan-Heimes-Stadion am Böllenfalltor,Jonathan-Heimes-Stadion am Böllenfalltor,"1080,1084",2,Darmstadt,1,,UNVERIFIED,0,0,0,0,CANDIDATE_GROUP_REQUIRES_VERIFICATION,False
+ruhrstadion,Ruhrstadion,Ruhrstadion,"405,650",2,Bochum,1,650,UNVERIFIED,0,0,0,0,MISSING_CITY_REVIEW,False
+stadionnurnberg,Stadion Nürnberg,Stadion Nürnberg,"673,710",2,Nürnberg,1,673,UNVERIFIED,0,0,0,0,MISSING_CITY_REVIEW,False
+aa,AA,AA,485,1,München,1,,UNVERIFIED,0,0,0,0,CANDIDATE_GROUP_REQUIRES_VERIFICATION,False
+alteforsterei,Alte Försterei,Alte Försterei,82,1,Berlin,1,,UNVERIFIED,0,0,0,0,CANDIDATE_GROUP_REQUIRES_VERIFICATION,False
+alterforsterei,alter Försterei,alter Försterei,80,1,Berlin,1,,UNVERIFIED,0,0,0,0,CANDIDATE_GROUP_REQUIRES_VERIFICATION,False
+amelsterweg,Am Elsterweg,Am Elsterweg,797,1,Wolfsburg,1,,UNVERIFIED,0,0,0,0,CANDIDATE_GROUP_REQUIRES_VERIFICATION,False
+anderaltenforsterei,An der Alten Försterei,An der Alten Försterei,815,1,Berlin,1,,UNVERIFIED,0,0,0,0,CANDIDATE_GROUP_REQUIRES_VERIFICATION,False
+arenaaufschalke,Arena Auf Schalke,Arena Auf Schalke,385,1,Gelsenkirchen,1,,UNVERIFIED,0,0,0,0,CANDIDATE_GROUP_REQUIRES_VERIFICATION,False
+avnetarena,Avnet Arena,Avnet Arena,1742,1,Magdeburg,1,,UNVERIFIED,0,0,0,0,CANDIDATE_GROUP_REQUIRES_VERIFICATION,False
+betzenberg,Betzenberg,Betzenberg,730,1,Kaiserslautern,1,,UNVERIFIED,0,0,0,0,CANDIDATE_GROUP_REQUIRES_VERIFICATION,False
+bollenfalltor,Böllenfalltor,Böllenfalltor,881,1,Darmstadt,1,,UNVERIFIED,0,0,0,0,CANDIDATE_GROUP_REQUIRES_VERIFICATION,False
+bremerbrucke,Bremer Brücke,Bremer Brücke,1172,1,Osnabrück,1,,UNVERIFIED,0,0,0,0,CANDIDATE_GROUP_REQUIRES_VERIFICATION,False
+bruchwegstadion,Bruchwegstadion,Bruchwegstadion,23,1,Mainz,1,,UNVERIFIED,0,0,0,0,CANDIDATE_GROUP_REQUIRES_VERIFICATION,False
+bwtstadionamhardtwald,BWT-Stadion am Hardtwald,BWT-Stadion am Hardtwald,1104,1,Sandhausen,1,,UNVERIFIED,0,0,0,0,CANDIDATE_GROUP_REQUIRES_VERIFICATION,False
+continentalarena,Continental Arena,Continental Arena,997,1,Regensburg,1,,UNVERIFIED,0,0,0,0,CANDIDATE_GROUP_REQUIRES_VERIFICATION,False
+ddvstadion,DDV-Stadion,DDV-Stadion,1094,1,Dresden,1,,UNVERIFIED,0,0,0,0,CANDIDATE_GROUP_REQUIRES_VERIFICATION,False
+deutschebankpark,Deutsche Bank Park,Deutsche Bank Park,1346,1,Frankfurt,1,,UNVERIFIED,0,0,0,0,CANDIDATE_GROUP_REQUIRES_VERIFICATION,False
+dkbarena,DKB-Arena,DKB-Arena,81,1,Rostock,1,,UNVERIFIED,0,0,0,0,CANDIDATE_GROUP_REQUIRES_VERIFICATION,False
+dreisamstadion,Dreisamstadion,Dreisamstadion,693,1,Freiburg,1,,UNVERIFIED,0,0,0,0,CANDIDATE_GROUP_REQUIRES_VERIFICATION,False
+eintrachtstadionanderhamburgerstrasse,Eintracht-Stadion an der Hamburger Strasse,Eintracht-Stadion an der Hamburger Strasse,359,1,Braunschweig,1,,UNVERIFIED,0,0,0,0,CANDIDATE_GROUP_REQUIRES_VERIFICATION,False
+flyeralarmarena,Flyeralarm Arena,Flyeralarm Arena,946,1,Würzburg,1,,UNVERIFIED,0,0,0,0,CANDIDATE_GROUP_REQUIRES_VERIFICATION,False
+frankenstadion,Frankenstadion,Frankenstadion,668,1,Nürnberg,1,,UNVERIFIED,0,0,0,0,CANDIDATE_GROUP_REQUIRES_VERIFICATION,False
+frankfurtervbstadion,Frankfurter VB Stadion,Frankfurter VB Stadion,67,1,Frankfurt/Main,1,,UNVERIFIED,0,0,0,0,CANDIDATE_GROUP_REQUIRES_VERIFICATION,False
+gluckgasstadion,Glückgas Stadion,Glückgas Stadion,630,1,Dresden,1,,UNVERIFIED,0,0,0,0,CANDIDATE_GROUP_REQUIRES_VERIFICATION,False
+gottliebdaimlerstadion,Gottlieb-Daimler-Stadion,Gottlieb-Daimler-Stadion,508,1,Stuttgart,1,,UNVERIFIED,0,0,0,0,CANDIDATE_GROUP_REQUIRES_VERIFICATION,False
+grundigstadion,Grundig Stadion,Grundig Stadion,800,1,Nürnberg,1,,UNVERIFIED,0,0,0,0,CANDIDATE_GROUP_REQUIRES_VERIFICATION,False
+hamburg,Hamburg,Hamburg,1098,1,Volksparkstadion,1,,UNVERIFIED,0,0,0,0,CANDIDATE_GROUP_REQUIRES_VERIFICATION,False
+hardtwaldstadion,Hardtwaldstadion,Hardtwaldstadion,16,1,Sandhausen,1,,UNVERIFIED,0,0,0,0,CANDIDATE_GROUP_REQUIRES_VERIFICATION,False
+heinzvonheidenarena,Heinz-von-Heiden-Arena,Heinz-von-Heiden-Arena,1821,1,Hannover,1,,UNVERIFIED,0,0,0,0,CANDIDATE_GROUP_REQUIRES_VERIFICATION,False
+holsteinstadion,Holstein-Stadion,Holstein-Stadion,19,1,Kiel,1,,UNVERIFIED,0,0,0,0,CANDIDATE_GROUP_REQUIRES_VERIFICATION,False
+homedeluxearena,Home Deluxe Arena,Home Deluxe Arena,1482,1,Paderborn,1,,UNVERIFIED,0,0,0,0,CANDIDATE_GROUP_REQUIRES_VERIFICATION,False
+mdccarena,MDCC-Arena,MDCC-Arena,467,1,Magdeburg,1,,UNVERIFIED,0,0,0,0,CANDIDATE_GROUP_REQUIRES_VERIFICATION,False
+megasolarstadion,Mega Solar Stadion,Mega Solar Stadion,490,1,Freiburg,1,,UNVERIFIED,0,0,0,0,CANDIDATE_GROUP_REQUIRES_VERIFICATION,False
+merckstadionambollenfalltor,Merck-Stadion am Böllenfalltor,Merck-Stadion am Böllenfalltor,948,1,Darmstadt,1,,UNVERIFIED,0,0,0,0,CANDIDATE_GROUP_REQUIRES_VERIFICATION,False
+millerntor,Millerntor,Millerntor,171,1,Hamburg,1,,UNVERIFIED,0,0,0,0,CANDIDATE_GROUP_REQUIRES_VERIFICATION,False
+mungersdorferstadion,Müngersdorfer Stadion,Müngersdorfer Stadion,789,1,Köln,1,,UNVERIFIED,0,0,0,0,CANDIDATE_GROUP_REQUIRES_VERIFICATION,False
+neckarstadion,Neckarstadion,Neckarstadion,1095,1,Stuttgart,1,,UNVERIFIED,0,0,0,0,CANDIDATE_GROUP_REQUIRES_VERIFICATION,False
+niederrheinstadion,Niederrheinstadion,Niederrheinstadion,169,1,Oberhausen,1,,UNVERIFIED,0,0,0,0,CANDIDATE_GROUP_REQUIRES_VERIFICATION,False
+ostseestadion,Ostseestadion,Ostseestadion,900,1,Rostock,1,,UNVERIFIED,0,0,0,0,CANDIDATE_GROUP_REQUIRES_VERIFICATION,False
+playmobilstadion,Playmobilstadion,Playmobilstadion,78,1,Fürth,1,,UNVERIFIED,0,0,0,0,CANDIDATE_GROUP_REQUIRES_VERIFICATION,False
+preuenstadion,Preußenstadion,Preußenstadion,57,1,Münster,1,,UNVERIFIED,0,0,0,0,CANDIDATE_GROUP_REQUIRES_VERIFICATION,False
+reinenergiestadion,ReinEnergieStadion,ReinEnergieStadion,495,1,Köln,1,,UNVERIFIED,0,0,0,0,CANDIDATE_GROUP_REQUIRES_VERIFICATION,False
+rheinenergiestadionmungersdorferstadion,Rheinenergie Stadion (Müngersdorfer Stadion),Rheinenergie Stadion (Müngersdorfer Stadion),786,1,Köln,1,,UNVERIFIED,0,0,0,0,CANDIDATE_GROUP_REQUIRES_VERIFICATION,False
+rudolfharbigstadion,Rudolf-Harbig-Stadion,Rudolf-Harbig-Stadion,2,1,Dresden,1,,UNVERIFIED,0,0,0,0,CANDIDATE_GROUP_REQUIRES_VERIFICATION,False
+sparkassenergebirgestadion,Sparkassen-Ergebirge-Stadion,Sparkassen-Ergebirge-Stadion,772,1,Aue,1,,UNVERIFIED,0,0,0,0,CANDIDATE_GROUP_REQUIRES_VERIFICATION,False
+sparkassenerzgebirgestadion,Sparkassen-Erzgebirgestadion,Sparkassen-Erzgebirgestadion,766,1,,0,766,UNVERIFIED,0,0,0,0,MISSING_CITY_REVIEW,False
+sparkassenerzgebirgsstadion,Sparkassen-Erzgebirgsstadion,Sparkassen-Erzgebirgsstadion,598,1,Aue,1,,UNVERIFIED,0,0,0,0,CANDIDATE_GROUP_REQUIRES_VERIFICATION,False
+sparkassenerzgebirgstadion,Sparkassen-Erzgebirgstadion,Sparkassen-Erzgebirgstadion,1314,1,Aue,1,,UNVERIFIED,0,0,0,0,CANDIDATE_GROUP_REQUIRES_VERIFICATION,False
+sparkassenstadion,Sparkassenstadion,Sparkassenstadion,795,1,Aue,1,,UNVERIFIED,0,0,0,0,CANDIDATE_GROUP_REQUIRES_VERIFICATION,False
+sportparkronhof,Sportpark Ronhof,Sportpark Ronhof,1483,1,Fürth,1,,UNVERIFIED,0,0,0,0,CANDIDATE_GROUP_REQUIRES_VERIFICATION,False
+stadion,Stadion,Stadion,421,1,,0,421,UNVERIFIED,0,0,0,0,MISSING_CITY_REVIEW,False
+stadionambollenfalltor,Stadion am Böllenfalltor,Stadion am Böllenfalltor,441,1,Darmstadt,1,,UNVERIFIED,0,0,0,0,CANDIDATE_GROUP_REQUIRES_VERIFICATION,False
+stadionambornheimerhang,Stadion am Bornheimer Hang,Stadion am Bornheimer Hang,721,1,Frankfurt,1,,UNVERIFIED,0,0,0,0,CANDIDATE_GROUP_REQUIRES_VERIFICATION,False
+stadionambruchweg,Stadion am Bruchweg,Stadion am Bruchweg,186,1,Mainz,1,,UNVERIFIED,0,0,0,0,CANDIDATE_GROUP_REQUIRES_VERIFICATION,False
+stadionamlaubenweg,Stadion am Laubenweg,Stadion am Laubenweg,967,1,Fürth,1,,UNVERIFIED,0,0,0,0,CANDIDATE_GROUP_REQUIRES_VERIFICATION,False
+stadionammillerntor,Stadion am Millerntor,Stadion am Millerntor,602,1,Hamburg,1,,UNVERIFIED,0,0,0,0,CANDIDATE_GROUP_REQUIRES_VERIFICATION,False
+stadionanderaltenforsterei,Stadion an der Alten Försterei,Stadion an der Alten Försterei,182,1,Berlin,1,,UNVERIFIED,0,0,0,0,CANDIDATE_GROUP_REQUIRES_VERIFICATION,False
+stadionniederrhein,Stadion Niederrhein,Stadion Niederrhein,72,1,Oberhausen,1,,UNVERIFIED,0,0,0,0,CANDIDATE_GROUP_REQUIRES_VERIFICATION,False
+stadtischesjahnstadion,Städtisches Jahnstadion,Städtisches Jahnstadion,628,1,Regensburg,1,,UNVERIFIED,0,0,0,0,CANDIDATE_GROUP_REQUIRES_VERIFICATION,False
+stadtischesstadion,Städtisches Stadion,Städtisches Stadion,720,1,Nürnberg,1,,UNVERIFIED,0,0,0,0,CANDIDATE_GROUP_REQUIRES_VERIFICATION,False
+stdfreundschaft,St. d. Freundschaft,St. d. Freundschaft,796,1,Cottbus,1,,UNVERIFIED,0,0,0,0,CANDIDATE_GROUP_REQUIRES_VERIFICATION,False
+tivoli,Tivoli,Tivoli,89,1,Aachen,1,,UNVERIFIED,0,0,0,0,CANDIDATE_GROUP_REQUIRES_VERIFICATION,False
+ursapharmarenaanderkaiserlinde,Ursapharm-Arena an der Kaiserlinde,Ursapharm-Arena an der Kaiserlinde,1002,1,Elversberg,1,,UNVERIFIED,0,0,0,0,CANDIDATE_GROUP_REQUIRES_VERIFICATION,False
+voitharena,Voith-Arena,Voith-Arena,411,1,Heidenheim,1,,UNVERIFIED,0,0,0,0,CANDIDATE_GROUP_REQUIRES_VERIFICATION,False
+volksparkstadion,Volksparkstadion,Volksparkstadion,1030,1,Hamburg,1,,UNVERIFIED,0,0,0,0,CANDIDATE_GROUP_REQUIRES_VERIFICATION,False
+vonoviaruhrstadion,Vonovia Ruhrstadion,Vonovia Ruhrstadion,1093,1,Bochum,1,,UNVERIFIED,0,0,0,0,CANDIDATE_GROUP_REQUIRES_VERIFICATION,False
+vwarena,VW-Arena,VW-Arena,692,1,Wolfsburg,1,,UNVERIFIED,0,0,0,0,CANDIDATE_GROUP_REQUIRES_VERIFICATION,False
+wedaustadion,Wedaustadion,Wedaustadion,484,1,Duisburg,1,,UNVERIFIED,0,0,0,0,CANDIDATE_GROUP_REQUIRES_VERIFICATION,False
+westfalenstadion,Westfalenstadion,Westfalenstadion,676,1,,0,676,UNVERIFIED,0,0,0,0,MISSING_CITY_REVIEW,False
+zuraltenforsterei,Zur alten Försterei,Zur alten Försterei,1345,1,Berlin,1,,UNVERIFIED,0,0,0,0,CANDIDATE_GROUP_REQUIRES_VERIFICATION,False

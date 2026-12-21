@@ -1,0 +1,55 @@
+normalized_name,distinct_team_ids,team_ids,observed_names,leagues,seasons,identity_status
+1 fc heidenheim 1846,1,199,1. FC Heidenheim 1846,bl1 | bl2,2014 | 2015 | 2016 | 2017 | 2018 | 2019 | 2020 | 2021 | 2022 | 2023 | 2024 | 2025,CONSISTENT
+1 fc kaiserslautern,1,76,1. FC Kaiserslautern,bl1 | bl2,2010 | 2011 | 2012 | 2013 | 2014 | 2015 | 2016 | 2017 | 2022 | 2023 | 2024 | 2025,CONSISTENT
+1 fc koln,1,65,1. FC Köln,bl1 | bl2,2010 | 2011 | 2012 | 2013 | 2014 | 2015 | 2016 | 2017 | 2018 | 2019 | 2020 | 2021 | 2022 | 2023 | 2024 | 2025,CONSISTENT
+1 fc magdeburg,1,78,1. FC Magdeburg,bl2,2018 | 2022 | 2023 | 2024 | 2025,CONSISTENT
+1 fc nurnberg,1,79,1. FC Nürnberg,bl1 | bl2,2010 | 2011 | 2012 | 2013 | 2014 | 2015 | 2016 | 2017 | 2018 | 2019 | 2020 | 2021 | 2022 | 2023 | 2024 | 2025,CONSISTENT
+1 fc union berlin,1,80,1. FC Union Berlin,bl1 | bl2,2010 | 2011 | 2012 | 2013 | 2014 | 2015 | 2016 | 2017 | 2018 | 2019 | 2020 | 2021 | 2022 | 2023 | 2024 | 2025,CONSISTENT
+1 fsv mainz 05,1,81,1. FSV Mainz 05,bl1,2010 | 2011 | 2012 | 2013 | 2014 | 2015 | 2016 | 2017 | 2018 | 2019 | 2020 | 2021 | 2022 | 2023 | 2024 | 2025,CONSISTENT
+alemannia aachen,1,23,Alemannia Aachen,bl2,2010 | 2011,CONSISTENT
+bayer 04 leverkusen,1,6,Bayer 04 Leverkusen,bl1,2010 | 2011 | 2012 | 2013 | 2014 | 2015 | 2016 | 2017 | 2018 | 2019 | 2020 | 2021 | 2022 | 2023 | 2024 | 2025,CONSISTENT
+borussia dortmund,1,7,Borussia Dortmund,bl1,2010 | 2011 | 2012 | 2013 | 2014 | 2015 | 2016 | 2017 | 2018 | 2019 | 2020 | 2021 | 2022 | 2023 | 2024 | 2025,CONSISTENT
+borussia monchengladbach,1,87,Borussia Mönchengladbach,bl1,2010 | 2011 | 2012 | 2013 | 2014 | 2015 | 2016 | 2017 | 2018 | 2019 | 2020 | 2021 | 2022 | 2023 | 2024 | 2025,CONSISTENT
+dsc arminia bielefeld,1,83,DSC Arminia Bielefeld,bl1 | bl2,2010 | 2013 | 2015 | 2016 | 2017 | 2018 | 2019 | 2020 | 2021 | 2022 | 2025,CONSISTENT
+dynamo dresden,1,177,Dynamo Dresden,bl2,2011 | 2012 | 2013 | 2016 | 2017 | 2018 | 2019 | 2021 | 2025,CONSISTENT
+eintracht braunschweig,1,74,Eintracht Braunschweig,bl1 | bl2,2011 | 2012 | 2013 | 2014 | 2015 | 2016 | 2017 | 2020 | 2022 | 2023 | 2024 | 2025,CONSISTENT
+eintracht frankfurt,1,91,Eintracht Frankfurt,bl1 | bl2,2010 | 2011 | 2012 | 2013 | 2014 | 2015 | 2016 | 2017 | 2018 | 2019 | 2020 | 2021 | 2022 | 2023 | 2024 | 2025,CONSISTENT
+energie cottbus,1,93,Energie Cottbus,bl2,2010 | 2011 | 2012 | 2013,CONSISTENT
+erzgebirge aue,1,66,Erzgebirge Aue,bl2,2010 | 2011 | 2014 | 2016 | 2017 | 2018 | 2019 | 2020 | 2021,CONSISTENT
+fc augsburg,1,95,FC Augsburg,bl1 | bl2,2010 | 2011 | 2012 | 2013 | 2014 | 2015 | 2016 | 2017 | 2018 | 2019 | 2020 | 2021 | 2022 | 2023 | 2024 | 2025,CONSISTENT
+fc bayern munchen,1,40,FC Bayern München,bl1,2010 | 2011 | 2012 | 2013 | 2014 | 2015 | 2016 | 2017 | 2018 | 2019 | 2020 | 2021 | 2022 | 2023 | 2024 | 2025,CONSISTENT
+fc erzgebirge aue,1,1067,FC Erzgebirge Aue,bl2,2012 | 2013,CONSISTENT
+fc ingolstadt 04,1,171,FC Ingolstadt 04,bl1 | bl2,2010 | 2011 | 2012 | 2013 | 2014 | 2015 | 2016 | 2017 | 2018 | 2021,CONSISTENT
+fc schalke 04,1,9,FC Schalke 04,bl1 | bl2,2010 | 2011 | 2012 | 2013 | 2014 | 2015 | 2016 | 2017 | 2018 | 2019 | 2020 | 2021 | 2022 | 2023 | 2024 | 2025,CONSISTENT
+fc st pauli,1,98,FC St. Pauli,bl1 | bl2,2010 | 2011 | 2012 | 2013 | 2014 | 2015 | 2016 | 2017 | 2018 | 2019 | 2020 | 2021 | 2022 | 2023 | 2024 | 2025,CONSISTENT
+fortuna dusseldorf,1,185,Fortuna Düsseldorf,bl1 | bl2,2010 | 2011 | 2012 | 2013 | 2014 | 2015 | 2016 | 2017 | 2018 | 2019 | 2020 | 2021 | 2022 | 2023 | 2024 | 2025,CONSISTENT
+fsv frankfurt,1,172,FSV Frankfurt,bl2,2010 | 2011 | 2012 | 2013 | 2014 | 2015,CONSISTENT
+hamburger sv,1,100,Hamburger SV,bl1 | bl2,2010 | 2011 | 2012 | 2013 | 2014 | 2015 | 2016 | 2017 | 2018 | 2019 | 2020 | 2021 | 2022 | 2023 | 2024 | 2025,CONSISTENT
+hannover 96,1,55,Hannover 96,bl1 | bl2,2010 | 2011 | 2012 | 2013 | 2014 | 2015 | 2016 | 2017 | 2018 | 2019 | 2020 | 2021 | 2022 | 2023 | 2024 | 2025,CONSISTENT
+hansa rostock,1,102,Hansa Rostock,bl2,2011 | 2021 | 2022 | 2023,CONSISTENT
+hertha bsc,1,54,Hertha BSC,bl1 | bl2,2010 | 2011 | 2012 | 2013 | 2014 | 2015 | 2016 | 2017 | 2018 | 2019 | 2020 | 2021 | 2022 | 2023 | 2024 | 2025,CONSISTENT
+holstein kiel,1,104,Holstein Kiel,bl1 | bl2,2017 | 2018 | 2019 | 2020 | 2021 | 2022 | 2023 | 2024 | 2025,CONSISTENT
+jahn regensburg,1,181,Jahn Regensburg,bl2,2012 | 2017 | 2018 | 2019 | 2020 | 2021 | 2022 | 2024,CONSISTENT
+karlsruher sc,1,105,Karlsruher SC,bl2,2010 | 2011 | 2013 | 2014 | 2015 | 2016 | 2019 | 2020 | 2021 | 2022 | 2023 | 2024 | 2025,CONSISTENT
+msv duisburg,1,107,MSV Duisburg,bl2,2010 | 2011 | 2012 | 2015 | 2017 | 2018,CONSISTENT
+preuen munster,1,188,Preußen Münster,bl2,2024 | 2025,CONSISTENT
+rb leipzig,1,1635,RB Leipzig,bl1 | bl2,2014 | 2015 | 2016 | 2017 | 2018 | 2019 | 2020 | 2021 | 2022 | 2023 | 2024 | 2025,CONSISTENT
+rot weiss oberhausen,1,173,Rot-Weiss Oberhausen,bl2,2010,CONSISTENT
+sc freiburg,1,112,SC Freiburg,bl1 | bl2,2010 | 2011 | 2012 | 2013 | 2014 | 2015 | 2016 | 2017 | 2018 | 2019 | 2020 | 2021 | 2022 | 2023 | 2024 | 2025,CONSISTENT
+sc paderborn 07,1,31,SC Paderborn 07,bl1 | bl2,2010 | 2011 | 2012 | 2013 | 2014 | 2015 | 2018 | 2019 | 2020 | 2021 | 2022 | 2023 | 2024 | 2025,CONSISTENT
+spvgg greuther furth,1,115,SpVgg Greuther Fürth,bl1 | bl2,2010 | 2011 | 2012 | 2013 | 2014 | 2015 | 2016 | 2017 | 2018 | 2019 | 2020 | 2021 | 2022 | 2023 | 2024 | 2025,CONSISTENT
+ssv ulm 1846,1,564,SSV Ulm 1846,bl2,2024,CONSISTENT
+sv 07 elversberg,1,198,SV 07 Elversberg,bl2,2023 | 2024 | 2025,CONSISTENT
+sv darmstadt 98,1,118,SV Darmstadt 98,bl1 | bl2,2014 | 2015 | 2016 | 2017 | 2018 | 2019 | 2020 | 2021 | 2022 | 2023 | 2024 | 2025,CONSISTENT
+sv sandhausen,1,119,SV Sandhausen,bl2,2012 | 2013 | 2014 | 2015 | 2016 | 2017 | 2018 | 2019 | 2020 | 2021 | 2022,CONSISTENT
+sv wehen wiesbaden,1,174,SV Wehen Wiesbaden,bl2,2019 | 2023,CONSISTENT
+sv werder bremen,1,134,SV Werder Bremen,bl1 | bl2,2010 | 2011 | 2012 | 2013 | 2014 | 2015 | 2016 | 2017 | 2018 | 2019 | 2020 | 2021 | 2022 | 2023 | 2024 | 2025,CONSISTENT
+tsg 1899 hoffenheim,1,123,TSG 1899 Hoffenheim,bl1,2011 | 2013,CONSISTENT
+tsg hoffenheim,1,175,TSG Hoffenheim,bl1,2010 | 2012 | 2014 | 2015 | 2016 | 2017 | 2018 | 2019 | 2020 | 2021 | 2022 | 2023 | 2024 | 2025,CONSISTENT
+tsv 1860 munchen,1,125,TSV 1860 München,bl2,2010 | 2011 | 2012 | 2013 | 2014 | 2015 | 2016,CONSISTENT
+vfb stuttgart,1,16,VfB Stuttgart,bl1 | bl2,2010 | 2011 | 2012 | 2013 | 2014 | 2015 | 2016 | 2017 | 2018 | 2019 | 2020 | 2021 | 2022 | 2023 | 2024 | 2025,CONSISTENT
+vfl bochum,1,129,VfL Bochum,bl1 | bl2,2010 | 2011 | 2012 | 2013 | 2014 | 2015 | 2016 | 2017 | 2018 | 2019 | 2020 | 2021 | 2022 | 2023 | 2024 | 2025,CONSISTENT
+vfl osnabruck,1,36,VfL Osnabrück,bl2,2010 | 2019 | 2020 | 2023,CONSISTENT
+vfl wolfsburg,1,131,VfL Wolfsburg,bl1,2010 | 2011 | 2012 | 2013 | 2014 | 2015 | 2016 | 2017 | 2018 | 2019 | 2020 | 2021 | 2022 | 2023 | 2024 | 2025,CONSISTENT
+vfr aalen,1,183,VfR Aalen,bl2,2012 | 2013 | 2014,CONSISTENT
+wurzburger kickers,2,398 | 4437,Würzburger Kickers,bl2,2016 | 2020,NAME_USED_BY_MULTIPLE_IDS

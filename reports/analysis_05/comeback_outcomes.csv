@@ -1,0 +1,8 @@
+league_shortcut,comeback_outcome,matches,total_2plus_deficit_matches,percentage
+bl1,COMEBACK_WIN,19,924,2.06
+bl1,COMEBACK_DRAW,58,924,6.28
+bl1,COMEBACK_LOSS,847,924,91.67
+bl2,COMEBACK_WIN,22,735,2.99
+bl2,COMEBACK_DRAW,46,735,6.26
+bl2,COMEBACK_LOSS,667,735,90.75
+(6 rows)

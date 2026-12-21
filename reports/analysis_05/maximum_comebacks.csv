@@ -1,0 +1,4 @@
+comeback_outcome,halftime_deficit,league_shortcut,season_start_year,match_id,comeback_team,halftime_leader,halftime_score,fulltime_score,kickoff_utc
+COMEBACK_DRAW,4,bl1,2017,45545,FC Schalke 04,Borussia Dortmund,4-0,4-4,2017-11-25 20:00:00+05:30
+COMEBACK_WIN,3,bl1,2025,77528,FC Bayern München,1. FSV Mainz 05,3-0,3-4,2026-04-25 19:00:00+05:30
+(2 rows)

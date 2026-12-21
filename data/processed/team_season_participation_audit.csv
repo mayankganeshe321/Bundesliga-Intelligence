@@ -1,0 +1,577 @@
+team_id,team_name,league_shortcut,season_start_year,observed_short_names,match_appearances
+100,Hamburger SV,bl1,2010,HSV,1
+100,Hamburger SV,bl1,2011,HSV,1
+100,Hamburger SV,bl1,2012,HSV,1
+100,Hamburger SV,bl1,2013,HSV,1
+100,Hamburger SV,bl1,2014,HSV,1
+100,Hamburger SV,bl1,2015,HSV,1
+100,Hamburger SV,bl1,2016,HSV,1
+100,Hamburger SV,bl1,2017,HSV,1
+100,Hamburger SV,bl1,2025,HSV,1
+100,Hamburger SV,bl2,2018,HSV,1
+100,Hamburger SV,bl2,2019,HSV,1
+100,Hamburger SV,bl2,2020,HSV,1
+100,Hamburger SV,bl2,2021,HSV,1
+100,Hamburger SV,bl2,2022,HSV,1
+100,Hamburger SV,bl2,2023,HSV,1
+100,Hamburger SV,bl2,2024,HSV,1
+102,Hansa Rostock,bl2,2011,Rostock,1
+102,Hansa Rostock,bl2,2021,Rostock,1
+102,Hansa Rostock,bl2,2022,Rostock,1
+102,Hansa Rostock,bl2,2023,Rostock,1
+104,Holstein Kiel,bl1,2024,Kiel,1
+104,Holstein Kiel,bl2,2017,Kiel,1
+104,Holstein Kiel,bl2,2018,Kiel,1
+104,Holstein Kiel,bl2,2019,Kiel,1
+104,Holstein Kiel,bl2,2020,Kiel,1
+104,Holstein Kiel,bl2,2021,Kiel,1
+104,Holstein Kiel,bl2,2022,Kiel,1
+104,Holstein Kiel,bl2,2023,Kiel,1
+104,Holstein Kiel,bl2,2025,Kiel,1
+105,Karlsruher SC,bl2,2010,Karlsruhe,1
+105,Karlsruher SC,bl2,2011,Karlsruhe,1
+105,Karlsruher SC,bl2,2013,Karlsruhe,1
+105,Karlsruher SC,bl2,2014,Karlsruhe,1
+105,Karlsruher SC,bl2,2015,Karlsruhe,1
+105,Karlsruher SC,bl2,2016,Karlsruhe,1
+105,Karlsruher SC,bl2,2019,Karlsruhe,1
+105,Karlsruher SC,bl2,2020,Karlsruhe,1
+105,Karlsruher SC,bl2,2021,Karlsruhe,1
+105,Karlsruher SC,bl2,2022,Karlsruhe,1
+105,Karlsruher SC,bl2,2023,Karlsruhe,1
+105,Karlsruher SC,bl2,2024,Karlsruhe,1
+105,Karlsruher SC,bl2,2025,Karlsruhe,1
+1067,FC Erzgebirge Aue,bl2,2012,,1
+1067,FC Erzgebirge Aue,bl2,2013,,1
+107,MSV Duisburg,bl2,2010,Duisburg,1
+107,MSV Duisburg,bl2,2011,Duisburg,1
+107,MSV Duisburg,bl2,2012,Duisburg,1
+107,MSV Duisburg,bl2,2015,Duisburg,1
+107,MSV Duisburg,bl2,2017,Duisburg,1
+107,MSV Duisburg,bl2,2018,Duisburg,1
+112,SC Freiburg,bl1,2010,Freiburg,1
+112,SC Freiburg,bl1,2011,Freiburg,1
+112,SC Freiburg,bl1,2012,Freiburg,1
+112,SC Freiburg,bl1,2013,Freiburg,1
+112,SC Freiburg,bl1,2014,Freiburg,1
+112,SC Freiburg,bl1,2016,Freiburg,1
+112,SC Freiburg,bl1,2017,Freiburg,1
+112,SC Freiburg,bl1,2018,Freiburg,1
+112,SC Freiburg,bl1,2019,Freiburg,1
+112,SC Freiburg,bl1,2020,Freiburg,1
+112,SC Freiburg,bl1,2021,Freiburg,1
+112,SC Freiburg,bl1,2022,Freiburg,1
+112,SC Freiburg,bl1,2023,Freiburg,1
+112,SC Freiburg,bl1,2024,Freiburg,1
+112,SC Freiburg,bl1,2025,Freiburg,1
+112,SC Freiburg,bl2,2015,Freiburg,1
+115,SpVgg Greuther Fürth,bl1,2012,Fürth,1
+115,SpVgg Greuther Fürth,bl1,2021,Fürth,1
+115,SpVgg Greuther Fürth,bl2,2010,Fürth,1
+115,SpVgg Greuther Fürth,bl2,2011,Fürth,1
+115,SpVgg Greuther Fürth,bl2,2013,Fürth,1
+115,SpVgg Greuther Fürth,bl2,2014,Fürth,1
+115,SpVgg Greuther Fürth,bl2,2015,Fürth,1
+115,SpVgg Greuther Fürth,bl2,2016,Fürth,1
+115,SpVgg Greuther Fürth,bl2,2017,Fürth,1
+115,SpVgg Greuther Fürth,bl2,2018,Fürth,1
+115,SpVgg Greuther Fürth,bl2,2019,Fürth,1
+115,SpVgg Greuther Fürth,bl2,2020,Fürth,1
+115,SpVgg Greuther Fürth,bl2,2022,Fürth,1
+115,SpVgg Greuther Fürth,bl2,2023,Fürth,1
+115,SpVgg Greuther Fürth,bl2,2024,Fürth,1
+115,SpVgg Greuther Fürth,bl2,2025,Fürth,1
+118,SV Darmstadt 98,bl1,2015,Darmstadt,1
+118,SV Darmstadt 98,bl1,2016,Darmstadt,1
+118,SV Darmstadt 98,bl1,2023,Darmstadt,1
+118,SV Darmstadt 98,bl2,2014,Darmstadt,1
+118,SV Darmstadt 98,bl2,2017,Darmstadt,1
+118,SV Darmstadt 98,bl2,2018,Darmstadt,1
+118,SV Darmstadt 98,bl2,2019,Darmstadt,1
+118,SV Darmstadt 98,bl2,2020,Darmstadt,1
+118,SV Darmstadt 98,bl2,2021,Darmstadt,1
+118,SV Darmstadt 98,bl2,2022,Darmstadt,1
+118,SV Darmstadt 98,bl2,2024,Darmstadt,1
+118,SV Darmstadt 98,bl2,2025,Darmstadt,1
+119,SV Sandhausen,bl2,2012,Sandhausen,1
+119,SV Sandhausen,bl2,2013,Sandhausen,1
+119,SV Sandhausen,bl2,2014,Sandhausen,1
+119,SV Sandhausen,bl2,2015,Sandhausen,1
+119,SV Sandhausen,bl2,2016,Sandhausen,1
+119,SV Sandhausen,bl2,2017,Sandhausen,1
+119,SV Sandhausen,bl2,2018,Sandhausen,1
+119,SV Sandhausen,bl2,2019,Sandhausen,1
+119,SV Sandhausen,bl2,2020,Sandhausen,1
+119,SV Sandhausen,bl2,2021,Sandhausen,1
+119,SV Sandhausen,bl2,2022,Sandhausen,1
+123,TSG 1899 Hoffenheim,bl1,2011,TSG 1899 Hoffenheim,1
+123,TSG 1899 Hoffenheim,bl1,2013,TSG 1899 Hoffenheim,1
+125,TSV 1860 München,bl2,2010,1860 München,1
+125,TSV 1860 München,bl2,2011,1860 München,1
+125,TSV 1860 München,bl2,2012,1860 München,1
+125,TSV 1860 München,bl2,2013,1860 München,1
+125,TSV 1860 München,bl2,2014,1860 München,1
+125,TSV 1860 München,bl2,2015,1860 München,1
+125,TSV 1860 München,bl2,2016,1860 München,1
+129,VfL Bochum,bl1,2021,Bochum,1
+129,VfL Bochum,bl1,2022,Bochum,1
+129,VfL Bochum,bl1,2023,Bochum,1
+129,VfL Bochum,bl1,2024,Bochum,1
+129,VfL Bochum,bl2,2010,Bochum,1
+129,VfL Bochum,bl2,2011,Bochum,1
+129,VfL Bochum,bl2,2012,Bochum,1
+129,VfL Bochum,bl2,2013,Bochum,1
+129,VfL Bochum,bl2,2014,Bochum,1
+129,VfL Bochum,bl2,2015,Bochum,1
+129,VfL Bochum,bl2,2016,Bochum,1
+129,VfL Bochum,bl2,2017,Bochum,1
+129,VfL Bochum,bl2,2018,Bochum,1
+129,VfL Bochum,bl2,2019,Bochum,1
+129,VfL Bochum,bl2,2020,Bochum,1
+129,VfL Bochum,bl2,2025,Bochum,1
+131,VfL Wolfsburg,bl1,2010,Wolfsburg,1
+131,VfL Wolfsburg,bl1,2011,Wolfsburg,1
+131,VfL Wolfsburg,bl1,2012,Wolfsburg,1
+131,VfL Wolfsburg,bl1,2013,Wolfsburg,1
+131,VfL Wolfsburg,bl1,2014,Wolfsburg,1
+131,VfL Wolfsburg,bl1,2015,Wolfsburg,1
+131,VfL Wolfsburg,bl1,2016,Wolfsburg,1
+131,VfL Wolfsburg,bl1,2017,Wolfsburg,1
+131,VfL Wolfsburg,bl1,2018,Wolfsburg,1
+131,VfL Wolfsburg,bl1,2019,Wolfsburg,1
+131,VfL Wolfsburg,bl1,2020,Wolfsburg,1
+131,VfL Wolfsburg,bl1,2021,Wolfsburg,1
+131,VfL Wolfsburg,bl1,2022,Wolfsburg,1
+131,VfL Wolfsburg,bl1,2023,Wolfsburg,1
+131,VfL Wolfsburg,bl1,2024,Wolfsburg,1
+131,VfL Wolfsburg,bl1,2025,Wolfsburg,1
+134,SV Werder Bremen,bl1,2010,Bremen,1
+134,SV Werder Bremen,bl1,2011,Bremen,1
+134,SV Werder Bremen,bl1,2012,Bremen,1
+134,SV Werder Bremen,bl1,2013,Bremen,1
+134,SV Werder Bremen,bl1,2014,Bremen,1
+134,SV Werder Bremen,bl1,2015,Bremen,1
+134,SV Werder Bremen,bl1,2016,Bremen,1
+134,SV Werder Bremen,bl1,2017,Bremen,1
+134,SV Werder Bremen,bl1,2018,Bremen,1
+134,SV Werder Bremen,bl1,2019,Bremen,1
+134,SV Werder Bremen,bl1,2020,Bremen,1
+134,SV Werder Bremen,bl1,2022,Bremen,1
+134,SV Werder Bremen,bl1,2023,Bremen,1
+134,SV Werder Bremen,bl1,2024,Bremen,1
+134,SV Werder Bremen,bl1,2025,Bremen,1
+134,SV Werder Bremen,bl2,2021,Bremen,1
+16,VfB Stuttgart,bl1,2010,Stuttgart,1
+16,VfB Stuttgart,bl1,2011,Stuttgart,1
+16,VfB Stuttgart,bl1,2012,Stuttgart,1
+16,VfB Stuttgart,bl1,2013,Stuttgart,1
+16,VfB Stuttgart,bl1,2014,Stuttgart,1
+16,VfB Stuttgart,bl1,2015,Stuttgart,1
+16,VfB Stuttgart,bl1,2017,Stuttgart,1
+16,VfB Stuttgart,bl1,2018,Stuttgart,1
+16,VfB Stuttgart,bl1,2020,Stuttgart,1
+16,VfB Stuttgart,bl1,2021,Stuttgart,1
+16,VfB Stuttgart,bl1,2022,Stuttgart,1
+16,VfB Stuttgart,bl1,2023,Stuttgart,1
+16,VfB Stuttgart,bl1,2024,Stuttgart,1
+16,VfB Stuttgart,bl1,2025,Stuttgart,1
+16,VfB Stuttgart,bl2,2016,Stuttgart,1
+16,VfB Stuttgart,bl2,2019,Stuttgart,1
+1635,RB Leipzig,bl1,2016,Leipzig,1
+1635,RB Leipzig,bl1,2017,Leipzig,1
+1635,RB Leipzig,bl1,2018,Leipzig,1
+1635,RB Leipzig,bl1,2019,Leipzig,1
+1635,RB Leipzig,bl1,2020,Leipzig,1
+1635,RB Leipzig,bl1,2021,Leipzig,1
+1635,RB Leipzig,bl1,2022,Leipzig,1
+1635,RB Leipzig,bl1,2023,Leipzig,1
+1635,RB Leipzig,bl1,2024,Leipzig,1
+1635,RB Leipzig,bl1,2025,Leipzig,1
+1635,RB Leipzig,bl2,2014,Leipzig,1
+1635,RB Leipzig,bl2,2015,Leipzig,1
+171,FC Ingolstadt 04,bl1,2015,Ingolstadt,1
+171,FC Ingolstadt 04,bl1,2016,Ingolstadt,1
+171,FC Ingolstadt 04,bl2,2010,Ingolstadt,1
+171,FC Ingolstadt 04,bl2,2011,Ingolstadt,1
+171,FC Ingolstadt 04,bl2,2012,Ingolstadt,1
+171,FC Ingolstadt 04,bl2,2013,Ingolstadt,1
+171,FC Ingolstadt 04,bl2,2014,Ingolstadt,1
+171,FC Ingolstadt 04,bl2,2017,Ingolstadt,1
+171,FC Ingolstadt 04,bl2,2018,Ingolstadt,1
+171,FC Ingolstadt 04,bl2,2021,Ingolstadt,1
+172,FSV Frankfurt,bl2,2010,FSV Frankfurt,1
+172,FSV Frankfurt,bl2,2011,FSV Frankfurt,1
+172,FSV Frankfurt,bl2,2012,FSV Frankfurt,1
+172,FSV Frankfurt,bl2,2013,FSV Frankfurt,1
+172,FSV Frankfurt,bl2,2014,FSV Frankfurt,1
+172,FSV Frankfurt,bl2,2015,FSV Frankfurt,1
+173,Rot-Weiss Oberhausen,bl2,2010,Oberhausen,1
+174,SV Wehen Wiesbaden,bl2,2019,Wiesbaden,1
+174,SV Wehen Wiesbaden,bl2,2023,Wiesbaden,1
+175,TSG Hoffenheim,bl1,2010,Hoffenheim,1
+175,TSG Hoffenheim,bl1,2012,Hoffenheim,1
+175,TSG Hoffenheim,bl1,2014,Hoffenheim,1
+175,TSG Hoffenheim,bl1,2015,Hoffenheim,1
+175,TSG Hoffenheim,bl1,2016,Hoffenheim,1
+175,TSG Hoffenheim,bl1,2017,Hoffenheim,1
+175,TSG Hoffenheim,bl1,2018,Hoffenheim,1
+175,TSG Hoffenheim,bl1,2019,Hoffenheim,1
+175,TSG Hoffenheim,bl1,2020,Hoffenheim,1
+175,TSG Hoffenheim,bl1,2021,Hoffenheim,1
+175,TSG Hoffenheim,bl1,2022,Hoffenheim,1
+175,TSG Hoffenheim,bl1,2023,Hoffenheim,1
+175,TSG Hoffenheim,bl1,2024,Hoffenheim,1
+175,TSG Hoffenheim,bl1,2025,Hoffenheim,1
+177,Dynamo Dresden,bl2,2011,Dresden,1
+177,Dynamo Dresden,bl2,2012,Dresden,1
+177,Dynamo Dresden,bl2,2013,Dresden,1
+177,Dynamo Dresden,bl2,2016,Dresden,1
+177,Dynamo Dresden,bl2,2017,Dresden,1
+177,Dynamo Dresden,bl2,2018,Dresden,1
+177,Dynamo Dresden,bl2,2019,Dresden,1
+177,Dynamo Dresden,bl2,2021,Dresden,1
+177,Dynamo Dresden,bl2,2025,Dresden,1
+181,Jahn Regensburg,bl2,2012,Regensburg,1
+181,Jahn Regensburg,bl2,2017,Regensburg,1
+181,Jahn Regensburg,bl2,2018,Regensburg,1
+181,Jahn Regensburg,bl2,2019,Regensburg,1
+181,Jahn Regensburg,bl2,2020,Regensburg,1
+181,Jahn Regensburg,bl2,2021,Regensburg,1
+181,Jahn Regensburg,bl2,2022,Regensburg,1
+181,Jahn Regensburg,bl2,2024,Regensburg,1
+183,VfR Aalen,bl2,2012,Aalen,1
+183,VfR Aalen,bl2,2013,Aalen,1
+183,VfR Aalen,bl2,2014,Aalen,1
+185,Fortuna Düsseldorf,bl1,2012,Düsseldorf,1
+185,Fortuna Düsseldorf,bl1,2018,Düsseldorf,1
+185,Fortuna Düsseldorf,bl1,2019,Düsseldorf,1
+185,Fortuna Düsseldorf,bl2,2010,Düsseldorf,1
+185,Fortuna Düsseldorf,bl2,2011,Düsseldorf,1
+185,Fortuna Düsseldorf,bl2,2013,Düsseldorf,1
+185,Fortuna Düsseldorf,bl2,2014,Düsseldorf,1
+185,Fortuna Düsseldorf,bl2,2015,Düsseldorf,1
+185,Fortuna Düsseldorf,bl2,2016,Düsseldorf,1
+185,Fortuna Düsseldorf,bl2,2017,Düsseldorf,1
+185,Fortuna Düsseldorf,bl2,2020,Düsseldorf,1
+185,Fortuna Düsseldorf,bl2,2021,Düsseldorf,1
+185,Fortuna Düsseldorf,bl2,2022,Düsseldorf,1
+185,Fortuna Düsseldorf,bl2,2023,Düsseldorf,1
+185,Fortuna Düsseldorf,bl2,2024,Düsseldorf,1
+185,Fortuna Düsseldorf,bl2,2025,Düsseldorf,1
+188,Preußen Münster,bl2,2024,Münster,1
+188,Preußen Münster,bl2,2025,Münster,1
+198,SV 07 Elversberg,bl2,2023,Elversberg,1
+198,SV 07 Elversberg,bl2,2024,Elversberg,1
+198,SV 07 Elversberg,bl2,2025,Elversberg,1
+199,1. FC Heidenheim 1846,bl1,2023,Heidenheim,1
+199,1. FC Heidenheim 1846,bl1,2024,Heidenheim,1
+199,1. FC Heidenheim 1846,bl1,2025,Heidenheim,1
+199,1. FC Heidenheim 1846,bl2,2014,Heidenheim,1
+199,1. FC Heidenheim 1846,bl2,2015,Heidenheim,1
+199,1. FC Heidenheim 1846,bl2,2016,Heidenheim,1
+199,1. FC Heidenheim 1846,bl2,2017,Heidenheim,1
+199,1. FC Heidenheim 1846,bl2,2018,Heidenheim,1
+199,1. FC Heidenheim 1846,bl2,2019,Heidenheim,1
+199,1. FC Heidenheim 1846,bl2,2020,Heidenheim,1
+199,1. FC Heidenheim 1846,bl2,2021,Heidenheim,1
+199,1. FC Heidenheim 1846,bl2,2022,Heidenheim,1
+23,Alemannia Aachen,bl2,2010,Aachen,1
+23,Alemannia Aachen,bl2,2011,Aachen,1
+31,SC Paderborn 07,bl1,2014,Paderborn,1
+31,SC Paderborn 07,bl1,2019,Paderborn,1
+31,SC Paderborn 07,bl2,2010,Paderborn,1
+31,SC Paderborn 07,bl2,2011,Paderborn,1
+31,SC Paderborn 07,bl2,2012,Paderborn,1
+31,SC Paderborn 07,bl2,2013,Paderborn,1
+31,SC Paderborn 07,bl2,2015,Paderborn,1
+31,SC Paderborn 07,bl2,2018,Paderborn,1
+31,SC Paderborn 07,bl2,2020,Paderborn,1
+31,SC Paderborn 07,bl2,2021,Paderborn,1
+31,SC Paderborn 07,bl2,2022,Paderborn,1
+31,SC Paderborn 07,bl2,2023,Paderborn,1
+31,SC Paderborn 07,bl2,2024,Paderborn,1
+31,SC Paderborn 07,bl2,2025,Paderborn,1
+36,VfL Osnabrück,bl2,2010,Osnabrück,1
+36,VfL Osnabrück,bl2,2019,Osnabrück,1
+36,VfL Osnabrück,bl2,2020,Osnabrück,1
+36,VfL Osnabrück,bl2,2023,Osnabrück,1
+398,Würzburger Kickers,bl2,2016,Würzburg,1
+40,FC Bayern München,bl1,2010,Bayern,1
+40,FC Bayern München,bl1,2011,Bayern,1
+40,FC Bayern München,bl1,2012,Bayern,1
+40,FC Bayern München,bl1,2013,Bayern,1
+40,FC Bayern München,bl1,2014,Bayern,1
+40,FC Bayern München,bl1,2015,Bayern,1
+40,FC Bayern München,bl1,2016,Bayern,1
+40,FC Bayern München,bl1,2017,Bayern,1
+40,FC Bayern München,bl1,2018,Bayern,1
+40,FC Bayern München,bl1,2019,Bayern,1
+40,FC Bayern München,bl1,2020,Bayern,1
+40,FC Bayern München,bl1,2021,Bayern,1
+40,FC Bayern München,bl1,2022,Bayern,1
+40,FC Bayern München,bl1,2023,Bayern,1
+40,FC Bayern München,bl1,2024,Bayern,1
+40,FC Bayern München,bl1,2025,Bayern,1
+4437,Würzburger Kickers,bl2,2020,Würzburg,1
+54,Hertha BSC,bl1,2011,Hertha,1
+54,Hertha BSC,bl1,2013,Hertha,1
+54,Hertha BSC,bl1,2014,Hertha,1
+54,Hertha BSC,bl1,2015,Hertha,1
+54,Hertha BSC,bl1,2016,Hertha,1
+54,Hertha BSC,bl1,2017,Hertha,1
+54,Hertha BSC,bl1,2018,Hertha,1
+54,Hertha BSC,bl1,2019,Hertha,1
+54,Hertha BSC,bl1,2020,Hertha,1
+54,Hertha BSC,bl1,2021,Hertha,1
+54,Hertha BSC,bl1,2022,Hertha,1
+54,Hertha BSC,bl2,2010,Hertha,1
+54,Hertha BSC,bl2,2012,Hertha,1
+54,Hertha BSC,bl2,2023,Hertha,1
+54,Hertha BSC,bl2,2024,Hertha,1
+54,Hertha BSC,bl2,2025,Hertha,1
+55,Hannover 96,bl1,2010,Hannover,1
+55,Hannover 96,bl1,2011,Hannover,1
+55,Hannover 96,bl1,2012,Hannover,1
+55,Hannover 96,bl1,2013,Hannover,1
+55,Hannover 96,bl1,2014,Hannover,1
+55,Hannover 96,bl1,2015,Hannover,1
+55,Hannover 96,bl1,2017,Hannover,1
+55,Hannover 96,bl1,2018,Hannover,1
+55,Hannover 96,bl2,2016,Hannover,1
+55,Hannover 96,bl2,2019,Hannover,1
+55,Hannover 96,bl2,2020,Hannover,1
+55,Hannover 96,bl2,2021,Hannover,1
+55,Hannover 96,bl2,2022,Hannover,1
+55,Hannover 96,bl2,2023,Hannover,1
+55,Hannover 96,bl2,2024,Hannover,1
+55,Hannover 96,bl2,2025,Hannover,1
+564,SSV Ulm 1846,bl2,2024,SSV Ulm 1846,1
+6,Bayer 04 Leverkusen,bl1,2010,Leverkusen,1
+6,Bayer 04 Leverkusen,bl1,2011,Leverkusen,1
+6,Bayer 04 Leverkusen,bl1,2012,Leverkusen,1
+6,Bayer 04 Leverkusen,bl1,2013,Leverkusen,1
+6,Bayer 04 Leverkusen,bl1,2014,Leverkusen,1
+6,Bayer 04 Leverkusen,bl1,2015,Leverkusen,1
+6,Bayer 04 Leverkusen,bl1,2016,Leverkusen,1
+6,Bayer 04 Leverkusen,bl1,2017,Leverkusen,1
+6,Bayer 04 Leverkusen,bl1,2018,Leverkusen,1
+6,Bayer 04 Leverkusen,bl1,2019,Leverkusen,1
+6,Bayer 04 Leverkusen,bl1,2020,Leverkusen,1
+6,Bayer 04 Leverkusen,bl1,2021,Leverkusen,1
+6,Bayer 04 Leverkusen,bl1,2022,Leverkusen,1
+6,Bayer 04 Leverkusen,bl1,2023,Leverkusen,1
+6,Bayer 04 Leverkusen,bl1,2024,Leverkusen,1
+6,Bayer 04 Leverkusen,bl1,2025,Leverkusen,1
+65,1. FC Köln,bl1,2010,Köln,1
+65,1. FC Köln,bl1,2011,Köln,1
+65,1. FC Köln,bl1,2014,Köln,1
+65,1. FC Köln,bl1,2015,Köln,1
+65,1. FC Köln,bl1,2016,Köln,1
+65,1. FC Köln,bl1,2017,Köln,1
+65,1. FC Köln,bl1,2019,Köln,1
+65,1. FC Köln,bl1,2020,Köln,1
+65,1. FC Köln,bl1,2021,Köln,1
+65,1. FC Köln,bl1,2022,Köln,1
+65,1. FC Köln,bl1,2023,Köln,1
+65,1. FC Köln,bl1,2025,Köln,1
+65,1. FC Köln,bl2,2012,Köln,1
+65,1. FC Köln,bl2,2013,Köln,1
+65,1. FC Köln,bl2,2018,Köln,1
+65,1. FC Köln,bl2,2024,Köln,1
+66,Erzgebirge Aue,bl2,2010,Aue,1
+66,Erzgebirge Aue,bl2,2011,Aue,1
+66,Erzgebirge Aue,bl2,2014,Aue,1
+66,Erzgebirge Aue,bl2,2016,Aue,1
+66,Erzgebirge Aue,bl2,2017,Aue,1
+66,Erzgebirge Aue,bl2,2018,Aue,1
+66,Erzgebirge Aue,bl2,2019,Aue,1
+66,Erzgebirge Aue,bl2,2020,Aue,1
+66,Erzgebirge Aue,bl2,2021,Aue,1
+7,Borussia Dortmund,bl1,2010,Dortmund,1
+7,Borussia Dortmund,bl1,2011,Dortmund,1
+7,Borussia Dortmund,bl1,2012,Dortmund,1
+7,Borussia Dortmund,bl1,2013,Dortmund,1
+7,Borussia Dortmund,bl1,2014,Dortmund,1
+7,Borussia Dortmund,bl1,2015,Dortmund,1
+7,Borussia Dortmund,bl1,2016,Dortmund,1
+7,Borussia Dortmund,bl1,2017,Dortmund,1
+7,Borussia Dortmund,bl1,2018,Dortmund,1
+7,Borussia Dortmund,bl1,2019,Dortmund,1
+7,Borussia Dortmund,bl1,2020,Dortmund,1
+7,Borussia Dortmund,bl1,2021,Dortmund,1
+7,Borussia Dortmund,bl1,2022,Dortmund,1
+7,Borussia Dortmund,bl1,2023,Dortmund,1
+7,Borussia Dortmund,bl1,2024,Dortmund,1
+7,Borussia Dortmund,bl1,2025,Dortmund,1
+74,Eintracht Braunschweig,bl1,2013,Braunschweig,1
+74,Eintracht Braunschweig,bl2,2011,Braunschweig,1
+74,Eintracht Braunschweig,bl2,2012,Braunschweig,1
+74,Eintracht Braunschweig,bl2,2014,Braunschweig,1
+74,Eintracht Braunschweig,bl2,2015,Braunschweig,1
+74,Eintracht Braunschweig,bl2,2016,Braunschweig,1
+74,Eintracht Braunschweig,bl2,2017,Braunschweig,1
+74,Eintracht Braunschweig,bl2,2020,Braunschweig,1
+74,Eintracht Braunschweig,bl2,2022,Braunschweig,1
+74,Eintracht Braunschweig,bl2,2023,Braunschweig,1
+74,Eintracht Braunschweig,bl2,2024,Braunschweig,1
+74,Eintracht Braunschweig,bl2,2025,Braunschweig,1
+76,1. FC Kaiserslautern,bl1,2010,Kaiserslautern,1
+76,1. FC Kaiserslautern,bl1,2011,Kaiserslautern,1
+76,1. FC Kaiserslautern,bl2,2012,Kaiserslautern,1
+76,1. FC Kaiserslautern,bl2,2013,Kaiserslautern,1
+76,1. FC Kaiserslautern,bl2,2014,Kaiserslautern,1
+76,1. FC Kaiserslautern,bl2,2015,Kaiserslautern,1
+76,1. FC Kaiserslautern,bl2,2016,Kaiserslautern,1
+76,1. FC Kaiserslautern,bl2,2017,Kaiserslautern,1
+76,1. FC Kaiserslautern,bl2,2022,Kaiserslautern,1
+76,1. FC Kaiserslautern,bl2,2023,Kaiserslautern,1
+76,1. FC Kaiserslautern,bl2,2024,Kaiserslautern,1
+76,1. FC Kaiserslautern,bl2,2025,Kaiserslautern,1
+78,1. FC Magdeburg,bl2,2018,Magdeburg,1
+78,1. FC Magdeburg,bl2,2022,Magdeburg,1
+78,1. FC Magdeburg,bl2,2023,Magdeburg,1
+78,1. FC Magdeburg,bl2,2024,Magdeburg,1
+78,1. FC Magdeburg,bl2,2025,Magdeburg,1
+79,1. FC Nürnberg,bl1,2010,Nürnberg,1
+79,1. FC Nürnberg,bl1,2011,Nürnberg,1
+79,1. FC Nürnberg,bl1,2012,Nürnberg,1
+79,1. FC Nürnberg,bl1,2013,Nürnberg,1
+79,1. FC Nürnberg,bl1,2018,Nürnberg,1
+79,1. FC Nürnberg,bl2,2014,Nürnberg,1
+79,1. FC Nürnberg,bl2,2015,Nürnberg,1
+79,1. FC Nürnberg,bl2,2016,Nürnberg,1
+79,1. FC Nürnberg,bl2,2017,Nürnberg,1
+79,1. FC Nürnberg,bl2,2019,Nürnberg,1
+79,1. FC Nürnberg,bl2,2020,Nürnberg,1
+79,1. FC Nürnberg,bl2,2021,Nürnberg,1
+79,1. FC Nürnberg,bl2,2022,Nürnberg,1
+79,1. FC Nürnberg,bl2,2023,Nürnberg,1
+79,1. FC Nürnberg,bl2,2024,Nürnberg,1
+79,1. FC Nürnberg,bl2,2025,Nürnberg,1
+80,1. FC Union Berlin,bl1,2019,Union Berlin,1
+80,1. FC Union Berlin,bl1,2020,Union Berlin,1
+80,1. FC Union Berlin,bl1,2021,Union Berlin,1
+80,1. FC Union Berlin,bl1,2022,Union Berlin,1
+80,1. FC Union Berlin,bl1,2023,Union Berlin,1
+80,1. FC Union Berlin,bl1,2024,Union Berlin,1
+80,1. FC Union Berlin,bl1,2025,Union Berlin,1
+80,1. FC Union Berlin,bl2,2010,Union Berlin,1
+80,1. FC Union Berlin,bl2,2011,Union Berlin,1
+80,1. FC Union Berlin,bl2,2012,Union Berlin,1
+80,1. FC Union Berlin,bl2,2013,Union Berlin,1
+80,1. FC Union Berlin,bl2,2014,Union Berlin,1
+80,1. FC Union Berlin,bl2,2015,Union Berlin,1
+80,1. FC Union Berlin,bl2,2016,Union Berlin,1
+80,1. FC Union Berlin,bl2,2017,Union Berlin,1
+80,1. FC Union Berlin,bl2,2018,Union Berlin,1
+81,1. FSV Mainz 05,bl1,2010,Mainz,1
+81,1. FSV Mainz 05,bl1,2011,Mainz,1
+81,1. FSV Mainz 05,bl1,2012,Mainz,1
+81,1. FSV Mainz 05,bl1,2013,Mainz,1
+81,1. FSV Mainz 05,bl1,2014,Mainz,1
+81,1. FSV Mainz 05,bl1,2015,Mainz,1
+81,1. FSV Mainz 05,bl1,2016,Mainz,1
+81,1. FSV Mainz 05,bl1,2017,Mainz,1
+81,1. FSV Mainz 05,bl1,2018,Mainz,1
+81,1. FSV Mainz 05,bl1,2019,Mainz,1
+81,1. FSV Mainz 05,bl1,2020,Mainz,1
+81,1. FSV Mainz 05,bl1,2021,Mainz,1
+81,1. FSV Mainz 05,bl1,2022,Mainz,1
+81,1. FSV Mainz 05,bl1,2023,Mainz,1
+81,1. FSV Mainz 05,bl1,2024,Mainz,1
+81,1. FSV Mainz 05,bl1,2025,Mainz,1
+83,DSC Arminia Bielefeld,bl1,2020,Bielefeld,1
+83,DSC Arminia Bielefeld,bl1,2021,Bielefeld,1
+83,DSC Arminia Bielefeld,bl2,2010,Bielefeld,1
+83,DSC Arminia Bielefeld,bl2,2013,Bielefeld,1
+83,DSC Arminia Bielefeld,bl2,2015,Bielefeld,1
+83,DSC Arminia Bielefeld,bl2,2016,Bielefeld,1
+83,DSC Arminia Bielefeld,bl2,2017,Bielefeld,1
+83,DSC Arminia Bielefeld,bl2,2018,Bielefeld,1
+83,DSC Arminia Bielefeld,bl2,2019,Bielefeld,1
+83,DSC Arminia Bielefeld,bl2,2022,Bielefeld,1
+83,DSC Arminia Bielefeld,bl2,2025,Bielefeld,1
+87,Borussia Mönchengladbach,bl1,2010,Gladbach,1
+87,Borussia Mönchengladbach,bl1,2011,Gladbach,1
+87,Borussia Mönchengladbach,bl1,2012,Gladbach,1
+87,Borussia Mönchengladbach,bl1,2013,Gladbach,1
+87,Borussia Mönchengladbach,bl1,2014,Gladbach,1
+87,Borussia Mönchengladbach,bl1,2015,Gladbach,1
+87,Borussia Mönchengladbach,bl1,2016,Gladbach,1
+87,Borussia Mönchengladbach,bl1,2017,Gladbach,1
+87,Borussia Mönchengladbach,bl1,2018,Gladbach,1
+87,Borussia Mönchengladbach,bl1,2019,Gladbach,1
+87,Borussia Mönchengladbach,bl1,2020,Gladbach,1
+87,Borussia Mönchengladbach,bl1,2021,Gladbach,1
+87,Borussia Mönchengladbach,bl1,2022,Gladbach,1
+87,Borussia Mönchengladbach,bl1,2023,Gladbach,1
+87,Borussia Mönchengladbach,bl1,2024,Gladbach,1
+87,Borussia Mönchengladbach,bl1,2025,Gladbach,1
+9,FC Schalke 04,bl1,2010,S04,1
+9,FC Schalke 04,bl1,2011,S04,1
+9,FC Schalke 04,bl1,2012,S04,1
+9,FC Schalke 04,bl1,2013,S04,1
+9,FC Schalke 04,bl1,2014,S04,1
+9,FC Schalke 04,bl1,2015,S04,1
+9,FC Schalke 04,bl1,2016,S04,1
+9,FC Schalke 04,bl1,2017,S04,1
+9,FC Schalke 04,bl1,2018,S04,1
+9,FC Schalke 04,bl1,2019,S04,1
+9,FC Schalke 04,bl1,2020,S04,1
+9,FC Schalke 04,bl1,2022,S04,1
+9,FC Schalke 04,bl2,2021,S04,1
+9,FC Schalke 04,bl2,2023,S04,1
+9,FC Schalke 04,bl2,2024,S04,1
+9,FC Schalke 04,bl2,2025,S04,1
+91,Eintracht Frankfurt,bl1,2010,Frankfurt,1
+91,Eintracht Frankfurt,bl1,2012,Frankfurt,1
+91,Eintracht Frankfurt,bl1,2013,Frankfurt,1
+91,Eintracht Frankfurt,bl1,2014,Frankfurt,1
+91,Eintracht Frankfurt,bl1,2015,Frankfurt,1
+91,Eintracht Frankfurt,bl1,2016,Frankfurt,1
+91,Eintracht Frankfurt,bl1,2017,Frankfurt,1
+91,Eintracht Frankfurt,bl1,2018,Frankfurt,1
+91,Eintracht Frankfurt,bl1,2019,Frankfurt,1
+91,Eintracht Frankfurt,bl1,2020,Frankfurt,1
+91,Eintracht Frankfurt,bl1,2021,Frankfurt,1
+91,Eintracht Frankfurt,bl1,2022,Frankfurt,1
+91,Eintracht Frankfurt,bl1,2023,Frankfurt,1
+91,Eintracht Frankfurt,bl1,2024,Frankfurt,1
+91,Eintracht Frankfurt,bl1,2025,Frankfurt,1
+91,Eintracht Frankfurt,bl2,2011,Frankfurt,1
+93,Energie Cottbus,bl2,2010,Cottbus,1
+93,Energie Cottbus,bl2,2011,Cottbus,1
+93,Energie Cottbus,bl2,2012,Cottbus,1
+93,Energie Cottbus,bl2,2013,Cottbus,1
+95,FC Augsburg,bl1,2011,Augsburg,1
+95,FC Augsburg,bl1,2012,Augsburg,1
+95,FC Augsburg,bl1,2013,Augsburg,1
+95,FC Augsburg,bl1,2014,Augsburg,1
+95,FC Augsburg,bl1,2015,Augsburg,1
+95,FC Augsburg,bl1,2016,Augsburg,1
+95,FC Augsburg,bl1,2017,Augsburg,1
+95,FC Augsburg,bl1,2018,Augsburg,1
+95,FC Augsburg,bl1,2019,Augsburg,1
+95,FC Augsburg,bl1,2020,Augsburg,1
+95,FC Augsburg,bl1,2021,Augsburg,1
+95,FC Augsburg,bl1,2022,Augsburg,1
+95,FC Augsburg,bl1,2023,Augsburg,1
+95,FC Augsburg,bl1,2024,Augsburg,1
+95,FC Augsburg,bl1,2025,Augsburg,1
+95,FC Augsburg,bl2,2010,Augsburg,1
+98,FC St. Pauli,bl1,2010,St. Pauli,1
+98,FC St. Pauli,bl1,2024,St. Pauli,1
+98,FC St. Pauli,bl1,2025,St. Pauli,1
+98,FC St. Pauli,bl2,2011,St. Pauli,1
+98,FC St. Pauli,bl2,2012,St. Pauli,1
+98,FC St. Pauli,bl2,2013,St. Pauli,1
+98,FC St. Pauli,bl2,2014,St. Pauli,1
+98,FC St. Pauli,bl2,2015,St. Pauli,1
+98,FC St. Pauli,bl2,2016,St. Pauli,1
+98,FC St. Pauli,bl2,2017,St. Pauli,1
+98,FC St. Pauli,bl2,2018,St. Pauli,1
+98,FC St. Pauli,bl2,2019,St. Pauli,1
+98,FC St. Pauli,bl2,2020,St. Pauli,1
+98,FC St. Pauli,bl2,2021,St. Pauli,1
+98,FC St. Pauli,bl2,2022,St. Pauli,1
+98,FC St. Pauli,bl2,2023,St. Pauli,1

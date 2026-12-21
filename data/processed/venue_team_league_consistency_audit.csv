@@ -1,0 +1,163 @@
+canonical_key,venue_id_a,venue_id_b,matches_a,matches_b,common_team_season_league_count,common_team_ids,common_team_names,common_seasons,common_leagues,same_team_same_season_same_league
+allianzarena,34,178,83,22,10,"40,125",FC Bayern München | TSV 1860 München,"2010,2011,2012,2013,2014,2016,2020","bl1,bl2",True
+audisportpark,354,597,30,33,6,171,FC Ingolstadt 04,"2012,2013,2014,2015,2016,2017","bl1,bl2",True
+signalidunapark,35,184,22,20,6,7,Borussia Dortmund,"2011,2012,2014,2016,2018,2020",bl1,True
+imtecharena,362,404,11,32,5,100,Hamburger SV,"2010,2011,2012,2013,2014",bl1,True
+volkswagenarena,20,435,34,18,5,131,VfL Wolfsburg,"2011,2012,2014,2016,2017",bl1,True
+rheinenergiestadion,427,509,14,23,5,65,1. FC Köln,"2011,2012,2013,2016,2020","bl1,bl2",True
+espritarena,53,167,11,28,5,185,Fortuna Düsseldorf,"2010,2011,2012,2013,2014","bl1,bl2",True
+veltinsarena,33,403,12,41,5,9,FC Schalke 04,"2011,2013,2017,2019,2025","bl1,bl2",True
+commerzbankarena,30,183,9,13,4,91,Eintracht Frankfurt,"2011,2012,2018,2022","bl1,bl2",True
+mercedesbenzarena,426,493,13,24,4,16,VfB Stuttgart,"2011,2012,2013,2014",bl1,True
+weserstadion,36,492,35,8,4,134,SV Werder Bremen,"2011,2012,2013,2018",bl1,True
+allianzarena,34,491,17,7,3,"40,125",FC Bayern München | TSV 1860 München,"2011,2015,2019","bl1,bl2",True
+borussiapark,32,444,5,12,3,87,Borussia Mönchengladbach,"2015,2016,2020",bl1,True
+cofacearena,429,465,17,8,3,81,1. FSV Mainz 05,"2011,2012,2014",bl1,True
+millerntorstadion,73,777,10,4,3,98,FC St. Pauli,"2012,2014,2015",bl2,True
+signalidunapark,184,764,6,3,3,7,Borussia Dortmund,"2012,2018,2020",bl1,True
+sglarena,428,494,7,28,3,95,FC Augsburg,"2011,2012,2013",bl1,True
+rewirpowerstadion,190,409,7,9,3,129,VfL Bochum,"2010,2011,2012",bl2,True
+trolliarena,366,798,8,21,3,115,SpVgg Greuther Fürth,"2012,2013,2014","bl1,bl2",True
+signalidunapark,35,764,11,3,3,7,Borussia Dortmund,"2012,2018,2020",bl1,True
+wirsolrheinneckararena,434,511,6,27,3,"123,175",TSG 1899 Hoffenheim | TSG Hoffenheim,"2011,2012,2013",bl1,True
+wwkarena,1029,1079,19,14,3,95,FC Augsburg,"2016,2017,2020",bl1,True
+awdarena,29,425,2,14,2,55,Hannover 96,"2011,2012",bl1,True
+allianzarena,34,665,19,5,2,"40,125",FC Bayern München | TSV 1860 München,"2012,2015","bl1,bl2",True
+allianzarena,491,665,4,3,2,125,TSV 1860 München,"2014,2015",bl2,True
+mercedesbenzarena,426,709,7,2,2,16,VfB Stuttgart,"2012,2014",bl1,True
+eintrachtstadion,350,942,4,2,2,74,Eintracht Braunschweig,"2014,2015",bl2,True
+fritzwalterstadion,83,437,2,4,2,76,1. FC Kaiserslautern,"2014,2015",bl2,True
+glcksgasstadion,423,642,6,21,2,177,Dynamo Dresden,"2012,2013",bl2,True
+hdiarena,845,944,2,4,2,55,Hannover 96,"2014,2020","bl1,bl2",True
+rheinneckararena,185,188,2,5,2,175,TSG Hoffenheim,"2010,2020",bl1,True
+schcoarena,170,836,4,15,2,83,DSC Arminia Bielefeld,"2013,2016",bl2,True
+rheinenergiestadion,31,427,3,2,2,65,1. FC Köln,"2014,2020",bl1,True
+rewirpowerstadion,409,774,8,3,2,129,VfL Bochum,"2012,2015",bl2,True
+scholzarena,339,799,6,19,2,183,VfR Aalen,"2012,2013",bl2,True
+mercedesbenzarena,493,709,6,2,2,16,VfB Stuttgart,"2012,2014",bl1,True
+volksbankstadion,701,787,12,11,2,172,FSV Frankfurt,"2012,2013",bl2,True
+volkswagenarena,20,652,8,2,2,131,VfL Wolfsburg,"2012,2020",bl1,True
+wirsolrheinneckararena,511,517,11,3,2,"123,175",TSG 1899 Hoffenheim | TSG Hoffenheim,"2011,2012",bl1,True
+schcoarena,85,836,5,2,2,83,DSC Arminia Bielefeld,"2015,2020","bl1,bl2",True
+wirsolrheinneckararena,434,517,5,3,2,"123,175",TSG 1899 Hoffenheim | TSG Hoffenheim,"2011,2012",bl1,True
+commerzbankarena,666,671,1,2,1,91,Eintracht Frankfurt,2012,bl1,True
+borussiapark,982,985,4,1,1,87,Borussia Mönchengladbach,2014,bl1,True
+commerzbankarena,183,671,8,2,1,91,Eintracht Frankfurt,2012,bl1,True
+commerzbankarena,183,666,8,1,1,91,Eintracht Frankfurt,2012,bl1,True
+commerzbankarena,30,887,1,1,1,91,Eintracht Frankfurt,2015,bl1,True
+commerzbankarena,30,671,1,2,1,91,Eintracht Frankfurt,2012,bl1,True
+commerzbankarena,30,666,1,1,1,91,Eintracht Frankfurt,2012,bl1,True
+commerzbankarena,30,442,1,1,1,91,Eintracht Frankfurt,2020,bl1,True
+cofacearena,465,785,2,2,1,81,1. FSV Mainz 05,2014,bl1,True
+allianzarena,34,653,12,1,1,40,FC Bayern München,2012,bl1,True
+allianzarena,34,669,12,1,1,40,FC Bayern München,2012,bl1,True
+allianzarena,178,653,7,1,1,40,FC Bayern München,2012,bl1,True
+allianzarena,665,669,2,1,1,40,FC Bayern München,2012,bl1,True
+allianzarena,653,665,1,2,1,40,FC Bayern München,2012,bl1,True
+allianzarena,653,669,1,1,1,40,FC Bayern München,2012,bl1,True
+allianzarena,178,665,9,5,1,40,FC Bayern München,2012,bl1,True
+allianzarena,178,669,7,1,1,40,FC Bayern München,2012,bl1,True
+allianzarena,178,491,6,6,1,40,FC Bayern München,2011,bl1,True
+cofacearena,465,660,1,2,1,81,1. FSV Mainz 05,2012,bl1,True
+cofacearena,429,785,1,2,1,81,1. FSV Mainz 05,2014,bl1,True
+cofacearena,429,660,12,2,1,81,1. FSV Mainz 05,2012,bl1,True
+bentelerarena,722,1010,2,1,1,31,SC Paderborn 07,2015,bl2,True
+awdarena,29,644,1,6,1,55,Hannover 96,2012,bl1,True
+awdarena,425,644,6,6,1,55,Hannover 96,2012,bl1,True
+bayarena,28,1096,12,1,1,6,Bayer 04 Leverkusen,2016,bl1,True
+magesolarstadion,516,646,6,2,1,112,SC Freiburg,2012,bl1,True
+jonathanheimesstadionambllenfalltor,1080,1084,12,1,1,118,SV Darmstadt 98,2016,bl1,True
+jahnstadion,1,724,5,3,1,181,Jahn Regensburg,2012,bl2,True
+imtecharena,656,674,1,3,1,100,Hamburger SV,2012,bl1,True
+magesolarstadion,664,776,1,1,1,112,SC Freiburg,2012,bl1,True
+magesolarstadion,516,776,6,1,1,112,SC Freiburg,2012,bl1,True
+magesolarstadion,646,664,2,1,1,112,SC Freiburg,2012,bl1,True
+magesolarstadion,516,664,6,1,1,112,SC Freiburg,2012,bl1,True
+mercedesbenzarena,37,493,1,2,1,16,VfB Stuttgart,2020,bl1,True
+maxmorlockstadion,1111,1113,16,1,1,79,1. FC Nürnberg,2017,bl2,True
+espritarena,53,662,6,3,1,185,Fortuna Düsseldorf,2012,bl1,True
+espritarena,167,514,1,1,1,185,Fortuna Düsseldorf,2011,bl2,True
+erzgebirgsstadion,847,906,1,1,1,66,Erzgebirge Aue,2014,bl2,True
+espritarena,53,514,1,1,1,185,Fortuna Düsseldorf,2011,bl2,True
+eintrachtstadion,61,942,1,1,1,74,Eintracht Braunschweig,2014,bl2,True
+eintrachtstadion,61,350,1,2,1,74,Eintracht Braunschweig,2014,bl2,True
+frankfurtervolksbankstadion,356,943,1,1,1,172,FSV Frankfurt,2014,bl2,True
+frankfurtervolksbankstadion,356,629,1,2,1,172,FSV Frankfurt,2012,bl2,True
+frankfurtervolksbankstadion,356,498,1,1,1,172,FSV Frankfurt,2014,bl2,True
+espritarena,167,662,7,3,1,185,Fortuna Düsseldorf,2012,bl1,True
+fritzwalterstadion,437,767,5,1,1,76,1. FC Kaiserslautern,2012,bl2,True
+frankfurtervolksbankstadion,498,943,1,1,1,172,FSV Frankfurt,2014,bl2,True
+frankfurtervolksbankstadion,498,629,2,1,1,172,FSV Frankfurt,2015,bl2,True
+impulsarena,87,164,1,2,1,95,FC Augsburg,2010,bl2,True
+imtecharena,362,656,3,1,1,100,Hamburger SV,2012,bl1,True
+imtecharena,362,674,3,3,1,100,Hamburger SV,2012,bl1,True
+imtecharena,404,656,6,1,1,100,Hamburger SV,2012,bl1,True
+imtecharena,404,674,6,3,1,100,Hamburger SV,2012,bl1,True
+energieteamarena,64,165,3,3,1,31,SC Paderborn 07,2010,bl2,True
+erzgebirgsstadion,10,847,2,1,1,66,Erzgebirge Aue,2014,bl2,True
+erzgebirgsstadion,10,906,2,1,1,66,Erzgebirge Aue,2014,bl2,True
+eintrachtstadion,350,765,8,1,1,74,Eintracht Braunschweig,2012,bl2,True
+redbullarena,478,1086,11,1,1,1635,RB Leipzig,2016,bl1,True
+redbullarena,478,677,3,2,1,1635,RB Leipzig,2014,bl2,True
+prezeroarena,1291,1294,1,1,1,175,TSG Hoffenheim,2018,bl1,True
+osnatelarena,13,357,1,3,1,36,VfL Osnabrück,2010,bl2,True
+opelarena,1081,1103,9,3,1,81,1. FSV Mainz 05,2016,bl1,True
+olympiastadionberlin,22,977,5,1,1,54,Hertha BSC,2014,bl1,True
+olympiastadionberlin,22,934,16,1,1,54,Hertha BSC,2013,bl1,True
+msvarena,79,180,2,8,1,107,MSV Duisburg,2010,bl2,True
+millerntorstadion,723,1106,1,1,1,98,FC St. Pauli,2016,bl2,True
+millerntorstadion,723,777,2,1,1,98,FC St. Pauli,2012,bl2,True
+millerntorstadion,73,1151,16,1,1,98,FC St. Pauli,2017,bl2,True
+millerntorstadion,73,723,7,2,1,98,FC St. Pauli,2012,bl2,True
+mercedesbenzarena,654,709,2,1,1,16,VfB Stuttgart,2012,bl1,True
+merkurspielarena,1295,1315,1,7,1,185,Fortuna Düsseldorf,2025,bl2,True
+mercedesbenzarena,643,709,3,1,1,16,VfB Stuttgart,2012,bl1,True
+mercedesbenzarena,643,654,3,2,1,16,VfB Stuttgart,2012,bl1,True
+magesolarstadion,646,776,2,1,1,112,SC Freiburg,2012,bl1,True
+mercedesbenzarena,493,654,3,2,1,16,VfB Stuttgart,2012,bl1,True
+mercedesbenzarena,493,643,3,3,1,16,VfB Stuttgart,2012,bl1,True
+mercedesbenzarena,426,654,6,2,1,16,VfB Stuttgart,2012,bl1,True
+mercedesbenzarena,426,643,6,3,1,16,VfB Stuttgart,2012,bl1,True
+maxmorlockstadion,432,486,4,4,1,79,1. FC Nürnberg,2011,bl1,True
+rheinenergiestadion,31,978,1,1,1,65,1. FC Köln,2014,bl1,True
+rheinenergiestadion,427,788,6,3,1,65,1. FC Köln,2016,bl1,True
+rheinneckararena,24,188,1,4,1,175,TSG Hoffenheim,2010,bl1,True
+rheinneckararena,24,185,1,1,1,175,TSG Hoffenheim,2010,bl1,True
+rheinenergiestadion,509,788,4,3,1,65,1. FC Köln,2016,bl1,True
+rheinenergiestadion,427,978,1,1,1,65,1. FC Köln,2014,bl1,True
+rheinenergiestadion,31,509,2,1,1,65,1. FC Köln,2020,bl1,True
+rewirpowerstadion,25,409,1,1,1,129,VfL Bochum,2010,bl2,True
+rewirpowerstadion,25,773,2,3,1,129,VfL Bochum,2014,bl2,True
+rewirpowerstadion,25,190,1,3,1,129,VfL Bochum,2010,bl2,True
+signalidunapark,184,974,1,2,1,7,Borussia Dortmund,2014,bl1,True
+signalidunapark,184,672,2,1,1,7,Borussia Dortmund,2012,bl1,True
+signalidunapark,35,974,2,2,1,7,Borussia Dortmund,2014,bl1,True
+signalidunapark,35,672,5,1,1,7,Borussia Dortmund,2012,bl1,True
+sglarena,494,648,7,3,1,95,FC Augsburg,2012,bl1,True
+schwarzwaldstadion,966,970,6,1,1,112,SC Freiburg,2018,bl1,True
+schwarzwaldstadion,966,1085,11,1,1,112,SC Freiburg,2016,bl1,True
+sglarena,428,648,2,3,1,95,FC Augsburg,2012,bl1,True
+schcoarena,85,170,2,1,1,83,DSC Arminia Bielefeld,2010,bl2,True
+rewirpowerstadion,190,774,2,1,1,129,VfL Bochum,2012,bl2,True
+signalidunapark,672,764,1,1,1,7,Borussia Dortmund,2012,bl1,True
+sportparkronhofthomassommer,1092,1107,1,1,1,115,SpVgg Greuther Fürth,2016,bl2,True
+stadionimborussiapark,645,649,2,2,1,87,Borussia Mönchengladbach,2012,bl1,True
+stadionnrnberg,673,710,1,4,1,79,1. FC Nürnberg,2012,bl1,True
+stadionderfreundschaft,84,658,8,1,1,93,Energie Cottbus,2012,bl2,True
+stadionimborussiapark,436,445,1,2,1,87,Borussia Mönchengladbach,2011,bl1,True
+veltinsarena,983,984,1,4,1,9,FC Schalke 04,2014,bl1,True
+veltinsarena,403,1316,1,1,1,9,FC Schalke 04,2019,bl1,True
+veltinsarena,403,983,1,1,1,9,FC Schalke 04,2015,bl1,True
+veltinsarena,403,659,10,2,1,9,FC Schalke 04,2012,bl1,True
+veltinsarena,33,1316,3,1,1,9,FC Schalke 04,2019,bl1,True
+trolliarena,661,798,3,4,1,115,SpVgg Greuther Fürth,2012,bl1,True
+trolliarena,366,515,2,1,1,115,SpVgg Greuther Fürth,2011,bl2,True
+trolliarena,366,661,4,3,1,115,SpVgg Greuther Fürth,2012,bl1,True
+volkswagenarena,652,670,1,1,1,131,VfL Wolfsburg,2012,bl1,True
+volkswagenarena,435,670,3,1,1,131,VfL Wolfsburg,2012,bl1,True
+volkswagenarena,435,652,3,1,1,131,VfL Wolfsburg,2012,bl1,True
+volkswagenarena,20,670,4,1,1,131,VfL Wolfsburg,2012,bl1,True
+wildparkstadion,74,905,16,1,1,105,Karlsruher SC,2013,bl2,True
+wildparkstadion,74,616,3,1,1,105,Karlsruher SC,2014,bl2,True
+weserstadion,492,667,1,1,1,134,SV Werder Bremen,2012,bl1,True
+weserstadion,36,667,10,1,1,134,SV Werder Bremen,2012,bl1,True

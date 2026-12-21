@@ -1,0 +1,7 @@
+venue_id,city,stadium,city_key,stadium_key,canonical_stadium,city_cleaned,city_standardized,city_standardization_status,canonical_city,city_resolution_status
+188,Hoffenheim,Rhein-Neckar-Arena,hoffenheim,rheinneckararena,Rhein-Neckar-Arena,Hoffenheim,Hoffenheim,UNCHANGED,Sinsheim,GEOGRAPHICAL_ALIAS_RESOLVED
+434,Hoffenheim,Wirsol Rhein-Neckar-Arena,hoffenheim,wirsolrheinneckararena,Wirsol Rhein-Neckar-Arena,Hoffenheim,Hoffenheim,UNCHANGED,Sinsheim,GEOGRAPHICAL_ALIAS_RESOLVED
+980,Hoffenheim,,hoffenheim,,,Hoffenheim,Hoffenheim,UNCHANGED,Sinsheim,GEOGRAPHICAL_ALIAS_RESOLVED
+983,Schalke,Veltins Arena,schalke,veltinsarena,Veltins Arena,Schalke,Schalke,UNCHANGED,Gelsenkirchen,GEOGRAPHICAL_ALIAS_RESOLVED
+984,Schalke,Veltins Arena,schalke,veltinsarena,Veltins Arena,Schalke,Schalke,UNCHANGED,Gelsenkirchen,GEOGRAPHICAL_ALIAS_RESOLVED
+986,Schalke,,schalke,,,Schalke,Schalke,UNCHANGED,Gelsenkirchen,GEOGRAPHICAL_ALIAS_RESOLVED

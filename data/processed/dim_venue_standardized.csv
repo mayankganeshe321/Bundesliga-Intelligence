@@ -1,0 +1,275 @@
+venue_id,city,stadium,city_key,stadium_key,canonical_stadium
+1,Regensburg,Jahnstadion,regensburg,jahnstadion,Jahnstadion
+2,Dresden,Rudolf-Harbig-Stadion,dresden,rudolfharbigstadion,Rudolf-Harbig-Stadion
+10,Aue,Erzgebirgsstadion,aue,erzgebirgsstadion,Erzgebirgsstadion
+13,Osnabrück,osnatel Arena,osnabrck,osnatelarena,osnatel Arena
+16,Sandhausen,Hardtwaldstadion,sandhausen,hardtwaldstadion,Hardtwaldstadion
+19,Kiel,Holstein-Stadion,kiel,holsteinstadion,Holstein-Stadion
+20,Wolfsburg,Volkswagen Arena,wolfsburg,volkswagenarena,Volkswagen Arena
+21,Nürnberg,easyCredit Stadion,nrnberg,easycreditstadion,easyCredit Stadion
+22,Berlin,Olympiastadion,berlin,olympiastadion,Olympiastadion Berlin
+23,Mainz,Bruchwegstadion,mainz,bruchwegstadion,Bruchwegstadion
+24,Sinsheim,Rhein Neckar Arena,sinsheim,rheinneckararena,Rhein Neckar Arena
+25,Bochum,rewirpower Stadion,bochum,rewirpowerstadion,rewirpower Stadion
+26,Freiburg,badenova Stadion,freiburg,badenovastadion,badenova Stadion
+27,Hamburg,HSH Nordbank Arena,hamburg,hshnordbankarena,HSH Nordbank Arena
+28,Leverkusen,BayArena,leverkusen,bayarena,BayArena
+29,Hannover,AWD Arena,hannover,awdarena,AWD Arena
+30,Frankfurt,Commerzbank Arena,frankfurt,commerzbankarena,Commerzbank Arena
+31,Köln,Rhein Energie Stadion,kln,rheinenergiestadion,RheinEnergieStadion
+32,Mönchengladbach,Borussia Park,mnchengladbach,borussiapark,Borussia Park
+33,Gelsenkirchen,Veltins Arena,gelsenkirchen,veltinsarena,Veltins Arena
+34,München,Allianz Arena,mnchen,allianzarena,Allianz Arena
+35,Dortmund,Signal Iduna Park,dortmund,signalidunapark,Signal Iduna Park
+36,Bremen,Weserstadion,bremen,weserstadion,Weserstadion
+37,Stuttgart,Mercedes Benz Arena,stuttgart,mercedesbenzarena,Mercedes Benz Arena
+52,,,,,
+53,Düsseldorf,ESPRIT Arena,dsseldorf,espritarena,ESPRIT Arena
+57,Münster,Preußenstadion,mnster,preuenstadion,Preußenstadion
+61,Braunschweig,Eintrachtstadion,braunschweig,eintrachtstadion,Eintracht-Stadion
+64,Paderborn,Energieteam Arena,paderborn,energieteamarena,Energieteam Arena
+67,Frankfurt/Main,Frankfurter VB Stadion,frankfurtmain,frankfurtervbstadion,Frankfurter VB Stadion
+72,Oberhausen,Stadion Niederrhein,oberhausen,stadionniederrhein,Stadion Niederrhein
+73,Hamburg,Millerntor-Stadion,hamburg,millerntorstadion,Millerntor-Stadion
+74,Karlsruhe,Wildparkstadion,karlsruhe,wildparkstadion,Wildparkstadion
+78,Fürth,Playmobilstadion,frth,playmobilstadion,Playmobilstadion
+79,Duisburg,MSV Arena,duisburg,msvarena,MSV Arena
+80,Berlin,alter Försterei,berlin,alterfrsterei,alter Försterei
+81,Rostock,DKB-Arena,rostock,dkbarena,DKB-Arena
+82,Berlin,Alte Försterei,berlin,altefrsterei,Alte Försterei
+83,Kaiserslautern,Fritz Walter Stadion,kaiserslautern,fritzwalterstadion,Fritz Walter Stadion
+84,Cottbus,Stadion der Freundschaft,cottbus,stadionderfreundschaft,Stadion der Freundschaft
+85,Bielefeld,Schüco Arena,bielefeld,schcoarena,Schüco Arena
+87,Augsburg,impuls Arena,augsburg,impulsarena,impuls Arena
+89,Aachen,Tivoli,aachen,tivoli,Tivoli
+153,Mainz,,mainz,,
+164,Augsburg,Impuls-Arena,augsburg,impulsarena,Impuls-Arena
+165,Paderborn,Energieteam-Arena,paderborn,energieteamarena,Energieteam-Arena
+166,Köln,,kln,,
+167,Düsseldorf,Esprit-Arena,dsseldorf,espritarena,Esprit-Arena
+168,Hamburg,HSH-Nordbank-Arena,hamburg,hshnordbankarena,HSH-Nordbank-Arena
+169,Oberhausen,Niederrheinstadion,oberhausen,niederrheinstadion,Niederrheinstadion
+170,Bielefeld,Schüco-Arena,bielefeld,schcoarena,Schüco-Arena
+171,Hamburg,Millerntor,hamburg,millerntor,Millerntor
+178,München,Allianz-Arena,mnchen,allianzarena,Allianz-Arena
+180,Duisburg,MSV-Arena,duisburg,msvarena,MSV-Arena
+182,Berlin,Stadion an der Alten Försterei,berlin,stadionanderaltenfrsterei,Stadion an der Alten Försterei
+183,Frankfurt,Commerzbank-Arena,frankfurt,commerzbankarena,Commerzbank-Arena
+184,Dortmund,Signal-Iduna-Park,dortmund,signalidunapark,Signal-Iduna-Park
+185,Sinsheim,Rhein-Neckar-Arena,sinsheim,rheinneckararena,Rhein-Neckar-Arena
+186,Mainz,Stadion am Bruchweg,mainz,stadionambruchweg,Stadion am Bruchweg
+188,Hoffenheim,Rhein-Neckar-Arena,hoffenheim,rheinneckararena,Rhein-Neckar-Arena
+190,Bochum,Rewirpower-Stadion,bochum,rewirpowerstadion,rewirpowerSTADION
+339,Aalen,Scholz-Arena,aalen,scholzarena,Scholz-Arena
+350,Braunschweig,Eintracht-Stadion,braunschweig,eintrachtstadion,Eintracht-Stadion
+354,Ingolstadt,Audi-Sportpark,ingolstadt,audisportpark,Audi-Sportpark
+356,Frankfurt,Frankfurter Volksbank-Stadion,frankfurt,frankfurtervolksbankstadion,Frankfurter Volksbank-Stadion
+357,Osnabrück,Osnatel-Arena,osnabrck,osnatelarena,Osnatel-Arena
+359,Braunschweig,Eintracht-Stadion an der Hamburger Strasse,braunschweig,eintrachtstadionanderhamburgerstrasse,Eintracht-Stadion an der Hamburger Strasse
+362,Hamburg,Imtech-Arena,hamburg,imtecharena,Imtech-Arena
+366,Fürth,Trolli-Arena,frth,trolliarena,Trolli-Arena
+385,Gelsenkirchen,Arena Auf Schalke,gelsenkirchen,arenaaufschalke,Arena Auf Schalke
+403,Gelsenkirchen,Veltins-Arena,gelsenkirchen,veltinsarena,Veltins-Arena
+404,Hamburg,Imtech Arena,hamburg,imtecharena,Imtech Arena
+405,Bochum,Ruhrstadion,bochum,ruhrstadion,Ruhrstadion
+406,Duisburg,Schauinsland-Reisen Arena,duisburg,schauinslandreisenarena,Schauinsland-Reisen Arena
+409,Bochum,rewirpowerSTADION,bochum,rewirpowerstadion,rewirpowerSTADION
+411,Heidenheim,Voith-Arena,heidenheim,voitharena,Voith-Arena
+412,Duisburg,Schauinsland-Reisen-Arena,duisburg,schauinslandreisenarena,Schauinsland-Reisen-Arena
+420,Cottbus,,cottbus,,
+421,Stadt,Stadion,stadt,stadion,Stadion
+423,Dresden,Glücksgas-Stadion,dresden,glcksgasstadion,Glücksgas-Stadion
+425,Hannover,AWD-Arena,hannover,awdarena,AWD-Arena
+426,Stuttgart,Mercedes-Benz-Arena,stuttgart,mercedesbenzarena,Mercedes-Benz Arena
+427,Köln,Rhein-Energie-Stadion,kln,rheinenergiestadion,RheinEnergieStadion
+428,Augsburg,SGL-Arena,augsburg,sglarena,SGL-Arena
+429,Mainz,Coface-Arena,mainz,cofacearena,Coface-Arena
+430,Hamburg,,hamburg,,
+432,Nürnberg,Easy-Credit-Stadion,nrnberg,easycreditstadion,Max-Morlock-Stadion
+433,Freiburg,Badenova-Stadion,freiburg,badenovastadion,Badenova-Stadion
+434,Hoffenheim,Wirsol Rhein-Neckar-Arena,hoffenheim,wirsolrheinneckararena,Wirsol Rhein-Neckar-Arena
+435,Wolfsburg,Volkswagen-Arena,wolfsburg,volkswagenarena,Volkswagen Arena
+436,Gladbach,Stadion im Borussia-Park,gladbach,stadionimborussiapark,Stadion im Borussia-Park
+437,Kaiserslautern,Fritz-Walter-Stadion,kaiserslautern,fritzwalterstadion,Fritz-Walter-Stadion
+441,Darmstadt,Stadion am Böllenfalltor,darmstadt,stadionambllenfalltor,Stadion am Böllenfalltor
+442,Frankfurt,Commerzbank-Arena,frankfurt,commerzbankarena,Commerzbank-Arena
+444,Mönchengladbach,Borussia-Park,mnchengladbach,borussiapark,Borussia-Park
+445,Mönchengladbach,Stadion im Borussia-Park,mnchengladbach,stadionimborussiapark,Stadion im Borussia-Park
+465,Mainz,Coface Arena,mainz,cofacearena,Coface Arena
+467,Magdeburg,MDCC-Arena,magdeburg,mdccarena,MDCC-Arena
+478,Leipzig,Red Bull Arena,leipzig,redbullarena,Red Bull Arena
+484,Duisburg,Wedaustadion,duisburg,wedaustadion,Wedaustadion
+485,München,AA,mnchen,aa,AA
+486,Nürnberg,easyCredit-Stadion,nrnberg,easycreditstadion,Max-Morlock-Stadion
+487,Wolfsburg,,wolfsburg,,
+489,Leverkusen,,leverkusen,,
+490,Freiburg,Mega Solar Stadion,freiburg,megasolarstadion,Mega Solar Stadion
+491,München,Allianz Arena,mnchen,allianzarena,Allianz Arena
+492,Bremen,Weser-Stadion,bremen,weserstadion,Weserstadion
+493,Stuttgart,Mercedes-Benz Arena,stuttgart,mercedesbenzarena,Mercedes-Benz Arena
+494,Augsburg,SGL Arena,augsburg,sglarena,SGL Arena
+495,Köln,ReinEnergieStadion,kln,reinenergiestadion,ReinEnergieStadion
+497,Frankfurt,,frankfurt,,
+498,Frankfurt,Frankfurter Volksbank Stadion,frankfurt,frankfurtervolksbankstadion,Frankfurter Volksbank Stadion
+508,Stuttgart,Gottlieb-Daimler-Stadion,stuttgart,gottliebdaimlerstadion,Gottlieb-Daimler-Stadion
+509,Köln,RheinEnergieStadion,kln,rheinenergiestadion,RheinEnergieStadion
+511,Sinsheim,WIRSOL Rhein-Neckar-Arena,sinsheim,wirsolrheinneckararena,WIRSOL Rhein-Neckar-Arena
+513,Berlin,,berlin,,
+514,,ESPRIT arena,,espritarena,ESPRIT arena
+515,,Trolli ARENA,,trolliarena,Trolli ARENA
+516,Freiburg,MAGE SOLAR Stadion,freiburg,magesolarstadion,MAGE SOLAR Stadion
+517,,Wirsol Rhein-Neckar-Arena,,wirsolrheinneckararena,Wirsol Rhein-Neckar-Arena
+573,München,,mnchen,,
+597,Ingolstadt,Audi Sportpark,ingolstadt,audisportpark,Audi Sportpark
+598,Aue,Sparkassen-Erzgebirgsstadion,aue,sparkassenerzgebirgsstadion,Sparkassen-Erzgebirgsstadion
+602,Hamburg,Stadion am Millerntor,hamburg,stadionammillerntor,Stadion am Millerntor
+613,Stuttgart,,stuttgart,,
+616,Karlsruhe,Wildparkstadion,karlsruhe,wildparkstadion,Wildparkstadion
+628,Regensburg,Städtisches Jahnstadion,regensburg,stdtischesjahnstadion,Städtisches Jahnstadion
+629,Frankfurt,Frankfurter Volksbank Stadion,frankfurt,frankfurtervolksbankstadion,Frankfurter Volksbank Stadion
+630,Dresden,Glückgas Stadion,dresden,glckgasstadion,Glückgas Stadion
+642,Dresden,Glücksgas Stadion,dresden,glcksgasstadion,Glücksgas Stadion
+643,,Mercedes-Benz-Arena,,mercedesbenzarena,Mercedes-Benz-Arena
+644,,AWD-Arena,,awdarena,AWD-Arena
+645,,Stadion im Borussia-Park,,stadionimborussiapark,Stadion im Borussia-Park
+646,,MAGE SOLAR Stadion,,magesolarstadion,MAGE SOLAR Stadion
+648,,SGL-Arena,,sglarena,SGL-Arena
+649,Stadt,Stadion im Borussia-Park,stadt,stadionimborussiapark,Stadion im Borussia-Park
+650,,Ruhrstadion,,ruhrstadion,Ruhrstadion
+652,Wolfsburg,Volkswagenarena,wolfsburg,volkswagenarena,Volkswagen Arena
+653,,Allianz Arena,,allianzarena,Allianz Arena
+654,Stadt,Mercedes-Benz-Arena,stadt,mercedesbenzarena,Mercedes-Benz Arena
+655,,Easy-Credit-Stadion,,easycreditstadion,Easy-Credit-Stadion
+656,Stadt,Imtech-Arena,stadt,imtecharena,Imtech-Arena
+658,Cottbus,Stadion der Freundschaft,cottbus,stadionderfreundschaft,Stadion der Freundschaft
+659,,Veltins-Arena,,veltinsarena,Veltins-Arena
+660,,Coface-Arena,,cofacearena,Coface-Arena
+661,,Trolli-Arena,,trolliarena,Trolli-Arena
+662,,Esprit-Arena,,espritarena,Esprit-Arena
+664,Stadt,MAGE SOLAR Stadion,stadt,magesolarstadion,MAGE SOLAR Stadion
+665,München,Allianz Arena,mnchen,allianzarena,Allianz Arena
+666,Frankfurt,Commerzbankarena,frankfurt,commerzbankarena,Commerzbankarena
+667,,Weserstadion,,weserstadion,Weserstadion
+668,Nürnberg,Frankenstadion,nrnberg,frankenstadion,Frankenstadion
+669,,Allianz-Arena,,allianzarena,Allianz-Arena
+670,Stadt,Volkswagen-Arena,stadt,volkswagenarena,Volkswagen-Arena
+671,,Commerzbank-Arena,,commerzbankarena,Commerzbank-Arena
+672,,Signal-Iduna-Park,,signalidunapark,Signal-Iduna-Park
+673,,Stadion Nürnberg,,stadionnrnberg,Stadion Nürnberg
+674,,Imtech-Arena,,imtecharena,Imtech-Arena
+676,,Westfalenstadion,,westfalenstadion,Westfalenstadion
+677,Leipzig,Red-Bull-Arena,leipzig,redbullarena,Red-Bull-Arena
+692,Wolfsburg,VW-Arena,wolfsburg,vwarena,VW-Arena
+693,Freiburg,Dreisamstadion,freiburg,dreisamstadion,Dreisamstadion
+701,Frankfurt,Volksbank-Stadion,frankfurt,volksbankstadion,Volksbank-Stadion
+708,Bremen,,bremen,,
+709,Stuttgart,Mercedes-Benz Arena,stuttgart,mercedesbenzarena,Mercedes-Benz Arena
+710,Nürnberg,Stadion Nürnberg,nrnberg,stadionnrnberg,Stadion Nürnberg
+719,Hannover,,hannover,,
+720,Nürnberg,Städtisches Stadion,nrnberg,stdtischesstadion,Städtisches Stadion
+721,Frankfurt,Stadion am Bornheimer Hang,frankfurt,stadionambornheimerhang,Stadion am Bornheimer Hang
+722,Paderborn,Benteler-Arena,paderborn,bentelerarena,Benteler-Arena
+723,Hamburg,Millerntorstadion,hamburg,millerntorstadion,Millerntor-Stadion
+724,Regensburg,Jahn-Stadion,regensburg,jahnstadion,Jahn-Stadion
+730,Kaiserslautern,Betzenberg,kaiserslautern,betzenberg,Betzenberg
+744,Dortmund,,dortmund,,
+764,Dortmund,Signal-Iduna Park,dortmund,signalidunapark,Signal-Iduna Park
+765,,Eintracht-Stadion,,eintrachtstadion,Eintracht-Stadion
+766,,Sparkassen-Erzgebirgestadion,,sparkassenerzgebirgestadion,Sparkassen-Erzgebirgestadion
+767,,Fritz-Walter-Stadion,,fritzwalterstadion,Fritz-Walter-Stadion
+772,Aue,Sparkassen-Ergebirge-Stadion,aue,sparkassenergebirgestadion,Sparkassen-Ergebirge-Stadion
+773,Bochum,rewirpowerSTADION,bochum,rewirpowerstadion,rewirpowerSTADION
+774,Bochum,rewirpowerSTADION,bochum,rewirpowerstadion,rewirpowerSTADION
+776,Freiburg,Mage-Solar-Stadion,freiburg,magesolarstadion,Mage-Solar-Stadion
+777,Hamburg,Millerntor Stadion,hamburg,millerntorstadion,Millerntor-Stadion
+785,Mainz,Coface Arena,mainz,cofacearena,Coface Arena
+786,Köln,Rheinenergie Stadion (Müngersdorfer Stadion),kln,rheinenergiestadionmngersdorferstadion,Rheinenergie Stadion (Müngersdorfer Stadion)
+787,Frankfurt,Volksbank Stadion,frankfurt,volksbankstadion,Volksbank Stadion
+788,Köln,Rheinenergie Stadion,kln,rheinenergiestadion,Rheinenergie Stadion
+789,Köln,Müngersdorfer Stadion,kln,mngersdorferstadion,Müngersdorfer Stadion
+795,Aue,Sparkassenstadion,aue,sparkassenstadion,Sparkassenstadion
+796,Cottbus,St. d. Freundschaft,cottbus,stdfreundschaft,St. d. Freundschaft
+797,Wolfsburg,Am Elsterweg,wolfsburg,amelsterweg,Am Elsterweg
+798,Fürth,Trolli Arena,frth,trolliarena,Trolli Arena
+799,Aalen,Scholz Arena,aalen,scholzarena,Scholz Arena
+800,Nürnberg,Grundig Stadion,nrnberg,grundigstadion,Grundig Stadion
+810,Paderborn,,paderborn,,
+815,Berlin,An der Alten Försterei,berlin,anderaltenfrsterei,An der Alten Försterei
+836,Bielefeld,SchücoArena,bielefeld,schcoarena,SchücoArena
+843,Freiburg,,freiburg,,
+844,Gladbach,,gladbach,,
+845,Hannover,HDI Arena,hannover,hdiarena,HDI Arena
+847,Aue,Erzgebirgstadion,aue,erzgebirgstadion,Erzgebirgsstadion
+881,Darmstadt,Böllenfalltor,darmstadt,bllenfalltor,Böllenfalltor
+887,Frankfurt am Main,Commerzbank-Arena,frankfurtammain,commerzbankarena,Commerzbank-Arena
+900,Rostock,Ostseestadion,rostock,ostseestadion,Ostseestadion
+905,Karlsruhe,Wildpark-Stadion,karlsruhe,wildparkstadion,Wildparkstadion
+906,Aue,Erzgebirg-Stadion,aue,erzgebirgstadion,Erzgebirgsstadion
+934,Berlin,Olympiastadion Berlin,berlin,olympiastadionberlin,Olympiastadion Berlin
+942,Braunschweig,Eintracht-Stadion,braunschweig,eintrachtstadion,Eintracht-Stadion
+943,Frankfurt am Main,Frankfurter Volksbank Stadion,frankfurtammain,frankfurtervolksbankstadion,Frankfurter Volksbank Stadion
+944,Hannover,HDI-Arena,hannover,hdiarena,HDI-Arena
+946,Würzburg,Flyeralarm Arena,wrzburg,flyeralarmarena,Flyeralarm Arena
+948,Darmstadt,Merck-Stadion am Böllenfalltor,darmstadt,merckstadionambllenfalltor,Merck-Stadion am Böllenfalltor
+966,Freiburg,Schwarzwald-Stadion,freiburg,schwarzwaldstadion,Schwarzwald-Stadion
+967,Fürth,Stadion am Laubenweg,frth,stadionamlaubenweg,Stadion am Laubenweg
+970,Freiburg,Schwarzwaldstadion,freiburg,schwarzwaldstadion,Schwarzwald-Stadion
+974,Dortmund,Signal Iduna Park,dortmund,signalidunapark,Signal Iduna Park
+977,Berlin,Olympiastadion,berlin,olympiastadion,Olympiastadion Berlin
+978,Köln,Rhein Energie Stadion,kln,rheinenergiestadion,RheinEnergieStadion
+979,Augsburg,,augsburg,,
+980,Hoffenheim,,hoffenheim,,
+982,Gladbach,Borussia Park,gladbach,borussiapark,Borussia Park
+983,Schalke,Veltins Arena,schalke,veltinsarena,Veltins Arena
+984,Schalke,Veltins Arena,schalke,veltinsarena,Veltins Arena
+985,Gladbach,Borussia Park,gladbach,borussiapark,Borussia Park
+986,Schalke,,schalke,,
+997,Regensburg,Continental Arena,regensburg,continentalarena,Continental Arena
+1002,Elversberg,Ursapharm-Arena an der Kaiserlinde,elversberg,ursapharmarenaanderkaiserlinde,Ursapharm-Arena an der Kaiserlinde
+1010,Paderborn,Benteler Arena,paderborn,bentelerarena,Benteler Arena
+1029,Augsburg,WWK Arena,augsburg,wwkarena,WWK Arena
+1030,Hamburg,Volksparkstadion,hamburg,volksparkstadion,Volksparkstadion
+1079,Augsburg,WWK-Arena,augsburg,wwkarena,WWK-Arena
+1080,Darmstadt,Jonathan-Heimes-Stadion am Böllenfalltor,darmstadt,jonathanheimesstadionambllenfalltor,Jonathan-Heimes-Stadion am Böllenfalltor
+1081,Mainz,Opel-Arena,mainz,opelarena,Opel-Arena
+1082,Sinsheim,,sinsheim,,
+1084,Darmstadt,Jonathan-Heimes-Stadion am Böllenfalltor,darmstadt,jonathanheimesstadionambllenfalltor,Jonathan-Heimes-Stadion am Böllenfalltor
+1085,Freiburg,Schwarzwald-Stadion,freiburg,schwarzwaldstadion,Schwarzwald-Stadion
+1086,Leipzig,Red Bull Arena,leipzig,redbullarena,Red Bull Arena
+1091,,,,,
+1092,Fürth,Sportpark Ronhof Thomas Sommer,frth,sportparkronhofthomassommer,Sportpark Ronhof Thomas Sommer
+1093,Bochum,Vonovia Ruhrstadion,bochum,vonoviaruhrstadion,Vonovia Ruhrstadion
+1094,Dresden,DDV-Stadion,dresden,ddvstadion,DDV-Stadion
+1095,Stuttgart,Neckarstadion,stuttgart,neckarstadion,Neckarstadion
+1096,Leverkusen,BayArena,leverkusen,bayarena,BayArena
+1098,Volksparkstadion,Hamburg,volksparkstadion,hamburg,Hamburg
+1103,Mainz,Opel Arena,mainz,opelarena,Opel Arena
+1104,Sandhausen,BWT-Stadion am Hardtwald,sandhausen,bwtstadionamhardtwald,BWT-Stadion am Hardtwald
+1106,Hamburg,Millerntor-Stadion,hamburg,millerntorstadion,Millerntor-Stadion
+1107,Fürth,Sportpark Ronhof | Thomas Sommer,frth,sportparkronhofthomassommer,Sportpark Ronhof | Thomas Sommer
+1111,Nürnberg,Max-Morlock-Stadion,nrnberg,maxmorlockstadion,Max-Morlock-Stadion
+1113,Nürnberg,Max Morlock Stadion,nrnberg,maxmorlockstadion,Max Morlock Stadion
+1151,Hamburg,Millerntor-Stadion,hamburg,millerntorstadion,Millerntor-Stadion
+1169,Stuttgart,,stuttgart,,
+1172,Osnabrück,Bremer Brücke,osnabrck,bremerbrcke,Bremer Brücke
+1202,München,,mnchen,,
+1217,Mönchengladbach,,mnchengladbach,,
+1279,,Schauinsland-Reisen-Arena,,schauinslandreisenarena,Schauinsland-Reisen-Arena
+1291,Sinsheim,PreZero Arena,sinsheim,prezeroarena,PreZero Arena
+1294,Sinsheim,PreZero-Arena,sinsheim,prezeroarena,PreZero-Arena
+1295,Düsseldorf,Merkur Spielarena,dsseldorf,merkurspielarena,Merkur Spiel-Arena
+1296,sorry,,sorry,,
+1314,Aue,Sparkassen-Erzgebirgstadion,aue,sparkassenerzgebirgstadion,Sparkassen-Erzgebirgstadion
+1315,Düsseldorf,Merkur Spiel-Arena,dsseldorf,merkurspielarena,Merkur Spiel-Arena
+1316,Gelsenkirchen,Veltins Arena,gelsenkirchen,veltinsarena,Veltins Arena
+1344,Aue-Bad Schlema,Erzgebirgsstadion,auebadschlema,erzgebirgsstadion,Erzgebirgsstadion
+1345,Berlin,Zur alten Försterei,berlin,zuraltenfrsterei,Zur alten Försterei
+1346,Frankfurt,Deutsche Bank Park,frankfurt,deutschebankpark,Deutsche Bank Park
+1362,,,,,
+1461,,,,,
+1474,,,,,
+1475,,,,,
+1482,Paderborn,Home Deluxe Arena,paderborn,homedeluxearena,Home Deluxe Arena
+1483,Fürth,Sportpark Ronhof,frth,sportparkronhof,Sportpark Ronhof
+1742,Magdeburg,Avnet Arena,magdeburg,avnetarena,Avnet Arena
+1821,Hannover,Heinz-von-Heiden-Arena,hannover,heinzvonheidenarena,Heinz-von-Heiden-Arena

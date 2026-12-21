@@ -1,0 +1,10 @@
+check,count
+total_venue_records,274
+unique_venue_ids,274
+duplicate_venue_records,0
+missing_canonical_stadiums,30
+unverified_records,227
+manually_mapped_records,47
+shared_canonical_stadiums,54
+potential_name_variant_groups,12
+canonical_stadium_city_conflicts,0

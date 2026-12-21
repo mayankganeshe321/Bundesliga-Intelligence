@@ -1,0 +1,120 @@
+OVERALL SUMMARY
+Total: 576
+Available: 498
+Missing: 78
+
+SEASON SUMMARY
+league_shortcut  season_start_year  teams  missing
+            bl1               2010     18       18
+            bl1               2011     18        0
+            bl1               2012     18        0
+            bl1               2013     18        0
+            bl1               2014     18        0
+            bl1               2015     18        0
+            bl1               2016     18        0
+            bl1               2017     18        0
+            bl1               2018     18        0
+            bl1               2019     18        0
+            bl1               2020     18        0
+            bl1               2021     18        0
+            bl1               2022     18        0
+            bl1               2023     18        0
+            bl1               2024     18        0
+            bl1               2025     18        0
+            bl2               2010     18       18
+            bl2               2011     18        3
+            bl2               2012     18        4
+            bl2               2013     18        2
+            bl2               2014     18        4
+            bl2               2015     18        2
+            bl2               2016     18        3
+            bl2               2017     18        3
+            bl2               2018     18        2
+            bl2               2019     18        3
+            bl2               2020     18        2
+            bl2               2021     18        3
+            bl2               2022     18        3
+            bl2               2023     18        3
+            bl2               2024     18        3
+            bl2               2025     18        2
+
+REMAINING MISSING RECORDS
+league_shortcut  season_start_year  canonical_team_id  current_matches  previous_matches previous_season_status
+            bl1               2010                  6               34               NaN                MISSING
+            bl1               2010                  7               34               NaN                MISSING
+            bl1               2010                  9               34               NaN                MISSING
+            bl1               2010                 16               34               NaN                MISSING
+            bl1               2010                 40               34               NaN                MISSING
+            bl1               2010                 55               34               NaN                MISSING
+            bl1               2010                 65               34               NaN                MISSING
+            bl1               2010                 76               34               NaN                MISSING
+            bl1               2010                 79               34               NaN                MISSING
+            bl1               2010                 81               34               NaN                MISSING
+            bl1               2010                 87               34               NaN                MISSING
+            bl1               2010                 91               34               NaN                MISSING
+            bl1               2010                 98               34               NaN                MISSING
+            bl1               2010                100               34               NaN                MISSING
+            bl1               2010                112               34               NaN                MISSING
+            bl1               2010                131               34               NaN                MISSING
+            bl1               2010                134               34               NaN                MISSING
+            bl1               2010                175               34               NaN                MISSING
+            bl2               2010                 23               34               NaN                MISSING
+            bl2               2010                 31               34               NaN                MISSING
+            bl2               2010                 36               34               NaN                MISSING
+            bl2               2010                 54               34               NaN                MISSING
+            bl2               2010                 66               34               NaN                MISSING
+            bl2               2010                 80               34               NaN                MISSING
+            bl2               2010                 83               34               NaN                MISSING
+            bl2               2010                 93               34               NaN                MISSING
+            bl2               2010                 95               34               NaN                MISSING
+            bl2               2010                105               34               NaN                MISSING
+            bl2               2010                107               34               NaN                MISSING
+            bl2               2010                115               34               NaN                MISSING
+            bl2               2010                125               34               NaN                MISSING
+            bl2               2010                129               34               NaN                MISSING
+            bl2               2010                171               34               NaN                MISSING
+            bl2               2010                172               34               NaN                MISSING
+            bl2               2010                173               34               NaN                MISSING
+            bl2               2010                185               34               NaN                MISSING
+            bl2               2011                 74               34               NaN                MISSING
+            bl2               2011                102               34               NaN                MISSING
+            bl2               2011                177               34               NaN                MISSING
+            bl2               2012                119               34               NaN                MISSING
+            bl2               2012                181               34               NaN                MISSING
+            bl2               2012                183               34               NaN                MISSING
+            bl2               2012               1067               34               NaN                MISSING
+            bl2               2013                 83               34               NaN                MISSING
+            bl2               2013                105               34               NaN                MISSING
+            bl2               2014                 66               34               NaN                MISSING
+            bl2               2014                118               34               NaN                MISSING
+            bl2               2014                199               34               NaN                MISSING
+            bl2               2014               1635               34               NaN                MISSING
+            bl2               2015                 83               34               NaN                MISSING
+            bl2               2015                107               34               NaN                MISSING
+            bl2               2016                 66               34               NaN                MISSING
+            bl2               2016                177               34               NaN                MISSING
+            bl2               2016                398               34               NaN                MISSING
+            bl2               2017                104               34               NaN                MISSING
+            bl2               2017                107               34               NaN                MISSING
+            bl2               2017                181               34               NaN                MISSING
+            bl2               2018                 31               34               NaN                MISSING
+            bl2               2018                 78               34               NaN                MISSING
+            bl2               2019                 36               34               NaN                MISSING
+            bl2               2019                105               34               NaN                MISSING
+            bl2               2019                174               34               NaN                MISSING
+            bl2               2020                 74               34               NaN                MISSING
+            bl2               2020                398               34               NaN                MISSING
+            bl2               2021                102               34               NaN                MISSING
+            bl2               2021                171               34               NaN                MISSING
+            bl2               2021                177               34               NaN                MISSING
+            bl2               2022                 74               34               NaN                MISSING
+            bl2               2022                 76               34               NaN                MISSING
+            bl2               2022                 78               34               NaN                MISSING
+            bl2               2023                 36               34               NaN                MISSING
+            bl2               2023                174               34               NaN                MISSING
+            bl2               2023                198               34               NaN                MISSING
+            bl2               2024                181               34               NaN                MISSING
+            bl2               2024                188               34               NaN                MISSING
+            bl2               2024                564               34               NaN                MISSING
+            bl2               2025                 83               34               NaN                MISSING
+            bl2               2025                177               34               NaN                MISSING

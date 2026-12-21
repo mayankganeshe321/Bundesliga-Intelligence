@@ -1,0 +1,7 @@
+metric,count
+Total venue records,274
+Unique venue IDs,274
+Manually mapped,47
+Unverified,227
+Missing canonical stadiums,30
+Canonical name mismatches,0

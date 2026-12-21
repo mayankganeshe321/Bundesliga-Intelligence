@@ -1,0 +1,114 @@
+venue_id,city,stadium,canonical_stadium,mapping_status
+425,Hannover,AWD-Arena,AWD-Arena,UNVERIFIED
+644,,AWD-Arena,AWD-Arena,UNVERIFIED
+34,München,Allianz Arena,Allianz Arena,UNVERIFIED
+491,München,Allianz Arena,Allianz Arena,UNVERIFIED
+653,,Allianz Arena,Allianz Arena,UNVERIFIED
+665,München,Allianz Arena,Allianz Arena,UNVERIFIED
+178,München,Allianz-Arena,Allianz-Arena,UNVERIFIED
+669,,Allianz-Arena,Allianz-Arena,UNVERIFIED
+28,Leverkusen,BayArena,BayArena,UNVERIFIED
+1096,Leverkusen,BayArena,BayArena,UNVERIFIED
+32,Mönchengladbach,Borussia Park,Borussia Park,UNVERIFIED
+982,Gladbach,Borussia Park,Borussia Park,UNVERIFIED
+985,Gladbach,Borussia Park,Borussia Park,UNVERIFIED
+465,Mainz,Coface Arena,Coface Arena,MANUALLY_MAPPED
+785,Mainz,Coface Arena,Coface Arena,MANUALLY_MAPPED
+429,Mainz,Coface-Arena,Coface-Arena,UNVERIFIED
+660,,Coface-Arena,Coface-Arena,UNVERIFIED
+183,Frankfurt,Commerzbank-Arena,Commerzbank-Arena,UNVERIFIED
+442,Frankfurt,Commerzbank-Arena,Commerzbank-Arena,UNVERIFIED
+671,,Commerzbank-Arena,Commerzbank-Arena,UNVERIFIED
+887,Frankfurt am Main,Commerzbank-Arena,Commerzbank-Arena,UNVERIFIED
+61,Braunschweig,Eintrachtstadion,Eintracht-Stadion,MANUALLY_MAPPED
+350,Braunschweig,Eintracht-Stadion,Eintracht-Stadion,MANUALLY_MAPPED
+765,,Eintracht-Stadion,Eintracht-Stadion,UNVERIFIED
+942,Braunschweig,Eintracht-Stadion,Eintracht-Stadion,MANUALLY_MAPPED
+10,Aue,Erzgebirgsstadion,Erzgebirgsstadion,MANUALLY_MAPPED
+847,Aue,Erzgebirgstadion,Erzgebirgsstadion,MANUALLY_MAPPED
+906,Aue,Erzgebirg-Stadion,Erzgebirgsstadion,MANUALLY_MAPPED
+1344,Aue-Bad Schlema,Erzgebirgsstadion,Erzgebirgsstadion,MANUALLY_MAPPED
+167,Düsseldorf,Esprit-Arena,Esprit-Arena,UNVERIFIED
+662,,Esprit-Arena,Esprit-Arena,UNVERIFIED
+498,Frankfurt,Frankfurter Volksbank Stadion,Frankfurter Volksbank Stadion,UNVERIFIED
+629,Frankfurt,Frankfurter Volksbank Stadion,Frankfurter Volksbank Stadion,UNVERIFIED
+943,Frankfurt am Main,Frankfurter Volksbank Stadion,Frankfurter Volksbank Stadion,UNVERIFIED
+437,Kaiserslautern,Fritz-Walter-Stadion,Fritz-Walter-Stadion,UNVERIFIED
+767,,Fritz-Walter-Stadion,Fritz-Walter-Stadion,UNVERIFIED
+362,Hamburg,Imtech-Arena,Imtech-Arena,UNVERIFIED
+656,Stadt,Imtech-Arena,Imtech-Arena,UNVERIFIED
+674,,Imtech-Arena,Imtech-Arena,UNVERIFIED
+1080,Darmstadt,Jonathan-Heimes-Stadion am Böllenfalltor,Jonathan-Heimes-Stadion am Böllenfalltor,UNVERIFIED
+1084,Darmstadt,Jonathan-Heimes-Stadion am Böllenfalltor,Jonathan-Heimes-Stadion am Böllenfalltor,UNVERIFIED
+516,Freiburg,MAGE SOLAR Stadion,MAGE SOLAR Stadion,UNVERIFIED
+646,,MAGE SOLAR Stadion,MAGE SOLAR Stadion,UNVERIFIED
+664,Stadt,MAGE SOLAR Stadion,MAGE SOLAR Stadion,UNVERIFIED
+432,Nürnberg,Easy-Credit-Stadion,Max-Morlock-Stadion,MANUALLY_MAPPED
+486,Nürnberg,easyCredit-Stadion,Max-Morlock-Stadion,MANUALLY_MAPPED
+1111,Nürnberg,Max-Morlock-Stadion,Max-Morlock-Stadion,MANUALLY_MAPPED
+426,Stuttgart,Mercedes-Benz-Arena,Mercedes-Benz Arena,MANUALLY_MAPPED
+493,Stuttgart,Mercedes-Benz Arena,Mercedes-Benz Arena,MANUALLY_MAPPED
+654,Stadt,Mercedes-Benz-Arena,Mercedes-Benz Arena,MANUALLY_MAPPED
+709,Stuttgart,Mercedes-Benz Arena,Mercedes-Benz Arena,MANUALLY_MAPPED
+1295,Düsseldorf,Merkur Spielarena,Merkur Spiel-Arena,MANUALLY_MAPPED
+1315,Düsseldorf,Merkur Spiel-Arena,Merkur Spiel-Arena,MANUALLY_MAPPED
+73,Hamburg,Millerntor-Stadion,Millerntor-Stadion,MANUALLY_MAPPED
+723,Hamburg,Millerntorstadion,Millerntor-Stadion,MANUALLY_MAPPED
+777,Hamburg,Millerntor Stadion,Millerntor-Stadion,MANUALLY_MAPPED
+1106,Hamburg,Millerntor-Stadion,Millerntor-Stadion,MANUALLY_MAPPED
+1151,Hamburg,Millerntor-Stadion,Millerntor-Stadion,MANUALLY_MAPPED
+22,Berlin,Olympiastadion,Olympiastadion Berlin,MANUALLY_MAPPED
+934,Berlin,Olympiastadion Berlin,Olympiastadion Berlin,MANUALLY_MAPPED
+977,Berlin,Olympiastadion,Olympiastadion Berlin,MANUALLY_MAPPED
+478,Leipzig,Red Bull Arena,Red Bull Arena,UNVERIFIED
+1086,Leipzig,Red Bull Arena,Red Bull Arena,UNVERIFIED
+185,Sinsheim,Rhein-Neckar-Arena,Rhein-Neckar-Arena,UNVERIFIED
+188,Hoffenheim,Rhein-Neckar-Arena,Rhein-Neckar-Arena,UNVERIFIED
+31,Köln,Rhein Energie Stadion,RheinEnergieStadion,MANUALLY_MAPPED
+427,Köln,Rhein-Energie-Stadion,RheinEnergieStadion,MANUALLY_MAPPED
+509,Köln,RheinEnergieStadion,RheinEnergieStadion,MANUALLY_MAPPED
+978,Köln,Rhein Energie Stadion,RheinEnergieStadion,MANUALLY_MAPPED
+405,Bochum,Ruhrstadion,Ruhrstadion,UNVERIFIED
+650,,Ruhrstadion,Ruhrstadion,UNVERIFIED
+428,Augsburg,SGL-Arena,SGL-Arena,UNVERIFIED
+648,,SGL-Arena,SGL-Arena,UNVERIFIED
+412,Duisburg,Schauinsland-Reisen-Arena,Schauinsland-Reisen-Arena,UNVERIFIED
+1279,,Schauinsland-Reisen-Arena,Schauinsland-Reisen-Arena,UNVERIFIED
+966,Freiburg,Schwarzwald-Stadion,Schwarzwald-Stadion,MANUALLY_MAPPED
+970,Freiburg,Schwarzwaldstadion,Schwarzwald-Stadion,MANUALLY_MAPPED
+1085,Freiburg,Schwarzwald-Stadion,Schwarzwald-Stadion,MANUALLY_MAPPED
+35,Dortmund,Signal Iduna Park,Signal Iduna Park,MANUALLY_MAPPED
+974,Dortmund,Signal Iduna Park,Signal Iduna Park,MANUALLY_MAPPED
+184,Dortmund,Signal-Iduna-Park,Signal-Iduna-Park,UNVERIFIED
+672,,Signal-Iduna-Park,Signal-Iduna-Park,UNVERIFIED
+673,,Stadion Nürnberg,Stadion Nürnberg,UNVERIFIED
+710,Nürnberg,Stadion Nürnberg,Stadion Nürnberg,UNVERIFIED
+84,Cottbus,Stadion der Freundschaft,Stadion der Freundschaft,UNVERIFIED
+658,Cottbus,Stadion der Freundschaft,Stadion der Freundschaft,UNVERIFIED
+436,Gladbach,Stadion im Borussia-Park,Stadion im Borussia-Park,UNVERIFIED
+445,Mönchengladbach,Stadion im Borussia-Park,Stadion im Borussia-Park,UNVERIFIED
+645,,Stadion im Borussia-Park,Stadion im Borussia-Park,UNVERIFIED
+649,Stadt,Stadion im Borussia-Park,Stadion im Borussia-Park,UNVERIFIED
+366,Fürth,Trolli-Arena,Trolli-Arena,UNVERIFIED
+661,,Trolli-Arena,Trolli-Arena,UNVERIFIED
+33,Gelsenkirchen,Veltins Arena,Veltins Arena,UNVERIFIED
+983,Schalke,Veltins Arena,Veltins Arena,UNVERIFIED
+984,Schalke,Veltins Arena,Veltins Arena,UNVERIFIED
+1316,Gelsenkirchen,Veltins Arena,Veltins Arena,UNVERIFIED
+403,Gelsenkirchen,Veltins-Arena,Veltins-Arena,UNVERIFIED
+659,,Veltins-Arena,Veltins-Arena,UNVERIFIED
+20,Wolfsburg,Volkswagen Arena,Volkswagen Arena,MANUALLY_MAPPED
+435,Wolfsburg,Volkswagen-Arena,Volkswagen Arena,MANUALLY_MAPPED
+652,Wolfsburg,Volkswagenarena,Volkswagen Arena,MANUALLY_MAPPED
+36,Bremen,Weserstadion,Weserstadion,MANUALLY_MAPPED
+492,Bremen,Weser-Stadion,Weserstadion,MANUALLY_MAPPED
+667,,Weserstadion,Weserstadion,UNVERIFIED
+74,Karlsruhe,Wildparkstadion,Wildparkstadion,MANUALLY_MAPPED
+616,Karlsruhe,Wildparkstadion,Wildparkstadion,MANUALLY_MAPPED
+905,Karlsruhe,Wildpark-Stadion,Wildparkstadion,MANUALLY_MAPPED
+434,Hoffenheim,Wirsol Rhein-Neckar-Arena,Wirsol Rhein-Neckar-Arena,UNVERIFIED
+517,,Wirsol Rhein-Neckar-Arena,Wirsol Rhein-Neckar-Arena,UNVERIFIED
+190,Bochum,Rewirpower-Stadion,rewirpowerSTADION,MANUALLY_MAPPED
+409,Bochum,rewirpowerSTADION,rewirpowerSTADION,MANUALLY_MAPPED
+773,Bochum,rewirpowerSTADION,rewirpowerSTADION,MANUALLY_MAPPED
+774,Bochum,rewirpowerSTADION,rewirpowerSTADION,MANUALLY_MAPPED

@@ -1,0 +1,827 @@
+[
+  {
+    "match_id": 19469,
+    "source_file": "bl2_2012.json",
+    "match_date": "2012-10-20T13:00:00",
+    "home_team": "Jahn Regensburg",
+    "away_team": "1. FC Köln",
+    "match_results": [
+      {
+        "resultID": 30797,
+        "resultName": "Endergebnis",
+        "pointsTeam1": 2,
+        "pointsTeam2": 3,
+        "resultOrderID": 1,
+        "resultTypeID": 2,
+        "resultTypeKind": "After90Minutes",
+        "resultDescription": "Ergebnis nach Ende der offiziellen Spielzeit"
+      },
+      {
+        "resultID": 30798,
+        "resultName": "Halbzeitergebnis",
+        "pointsTeam1": 1,
+        "pointsTeam2": 0,
+        "resultOrderID": 2,
+        "resultTypeID": 1,
+        "resultTypeKind": "HalfTime",
+        "resultDescription": "Ergebnis nach 45 Minuten"
+      }
+    ],
+    "goals_in_original_api_order": [
+      {
+        "goalID": 14670,
+        "scoreTeam1": 2,
+        "scoreTeam2": 0,
+        "matchMinute": null,
+        "goalGetterID": 6874,
+        "goalGetterName": "C. Rahn",
+        "scoringTeamId": 181,
+        "isPenalty": true,
+        "isOwnGoal": false,
+        "isOvertime": false,
+        "comment": null
+      },
+      {
+        "goalID": 14668,
+        "scoreTeam1": 1,
+        "scoreTeam2": 0,
+        "matchMinute": 5,
+        "goalGetterID": 2196,
+        "goalGetterName": "J.-P. Müller",
+        "scoringTeamId": 181,
+        "isPenalty": false,
+        "isOwnGoal": false,
+        "isOvertime": false,
+        "comment": null
+      },
+      {
+        "goalID": 14672,
+        "scoreTeam1": 2,
+        "scoreTeam2": 1,
+        "matchMinute": 87,
+        "goalGetterID": 3272,
+        "goalGetterName": "Ujah",
+        "scoringTeamId": 65,
+        "isPenalty": false,
+        "isOwnGoal": false,
+        "isOvertime": false,
+        "comment": null
+      },
+      {
+        "goalID": 14674,
+        "scoreTeam1": 2,
+        "scoreTeam2": 3,
+        "matchMinute": 90,
+        "goalGetterID": 2203,
+        "goalGetterName": "Bigalke",
+        "scoringTeamId": 65,
+        "isPenalty": true,
+        "isOwnGoal": false,
+        "isOvertime": false,
+        "comment": null
+      },
+      {
+        "goalID": 14673,
+        "scoreTeam1": 2,
+        "scoreTeam2": 2,
+        "matchMinute": 90,
+        "goalGetterID": 3878,
+        "goalGetterName": "Maroh",
+        "scoringTeamId": 65,
+        "isPenalty": false,
+        "isOwnGoal": false,
+        "isOvertime": false,
+        "comment": null
+      }
+    ]
+  },
+  {
+    "match_id": 19901,
+    "source_file": "bl1_2012.json",
+    "match_date": "2013-02-23T15:30:00",
+    "home_team": "FC Bayern München",
+    "away_team": "SV Werder Bremen",
+    "match_results": [
+      {
+        "resultID": 34967,
+        "resultName": "Endergebnis",
+        "pointsTeam1": 6,
+        "pointsTeam2": 1,
+        "resultOrderID": 1,
+        "resultTypeID": 2,
+        "resultTypeKind": "After90Minutes",
+        "resultDescription": "Ergebnis nach Ende der offiziellen Spielzeit"
+      },
+      {
+        "resultID": 34956,
+        "resultName": "Halbzeit",
+        "pointsTeam1": 2,
+        "pointsTeam2": 0,
+        "resultOrderID": 2,
+        "resultTypeID": 1,
+        "resultTypeKind": "HalfTime",
+        "resultDescription": "Ergebnis nach Ende der ersten 45 Minuten"
+      }
+    ],
+    "goals_in_original_api_order": [
+      {
+        "goalID": 18253,
+        "scoreTeam1": 1,
+        "scoreTeam2": 0,
+        "matchMinute": 25,
+        "goalGetterID": 181,
+        "goalGetterName": "Robben",
+        "scoringTeamId": 40,
+        "isPenalty": false,
+        "isOwnGoal": false,
+        "isOvertime": false,
+        "comment": null
+      },
+      {
+        "goalID": 18259,
+        "scoreTeam1": 2,
+        "scoreTeam2": 0,
+        "matchMinute": 29,
+        "goalGetterID": 9943,
+        "goalGetterName": "Javi Martinez",
+        "scoringTeamId": 40,
+        "isPenalty": false,
+        "isOwnGoal": false,
+        "isOvertime": false,
+        "comment": null
+      },
+      {
+        "goalID": 18274,
+        "scoreTeam1": 4,
+        "scoreTeam2": 1,
+        "matchMinute": 48,
+        "goalGetterID": 7277,
+        "goalGetterName": "de Bruyne",
+        "scoringTeamId": 134,
+        "isPenalty": false,
+        "isOwnGoal": false,
+        "isOvertime": false,
+        "comment": null
+      },
+      {
+        "goalID": 18272,
+        "scoreTeam1": 3,
+        "scoreTeam2": 0,
+        "matchMinute": 48,
+        "goalGetterID": 6882,
+        "goalGetterName": "Gebre Selassie",
+        "scoringTeamId": 40,
+        "isPenalty": false,
+        "isOwnGoal": true,
+        "isOvertime": false,
+        "comment": null
+      },
+      {
+        "goalID": 18273,
+        "scoreTeam1": 4,
+        "scoreTeam2": 0,
+        "matchMinute": 52,
+        "goalGetterID": 228,
+        "goalGetterName": "Gomez",
+        "scoringTeamId": 40,
+        "isPenalty": false,
+        "isOwnGoal": false,
+        "isOvertime": false,
+        "comment": null
+      },
+      {
+        "goalID": 18278,
+        "scoreTeam1": 5,
+        "scoreTeam2": 1,
+        "matchMinute": 86,
+        "goalGetterID": 513,
+        "goalGetterName": "Ribery",
+        "scoringTeamId": 40,
+        "isPenalty": false,
+        "isOwnGoal": false,
+        "isOvertime": false,
+        "comment": null
+      },
+      {
+        "goalID": 18280,
+        "scoreTeam1": 6,
+        "scoreTeam2": 1,
+        "matchMinute": 89,
+        "goalGetterID": 228,
+        "goalGetterName": "Gomez",
+        "scoringTeamId": 40,
+        "isPenalty": false,
+        "isOwnGoal": false,
+        "isOvertime": false,
+        "comment": null
+      }
+    ]
+  },
+  {
+    "match_id": 55349,
+    "source_file": "bl1_2019.json",
+    "match_date": "2019-10-26T15:30:00",
+    "home_team": "FC Bayern München",
+    "away_team": "1. FC Union Berlin",
+    "match_results": [
+      {
+        "resultID": 90013,
+        "resultName": "Halbzeit",
+        "pointsTeam1": 1,
+        "pointsTeam2": 0,
+        "resultOrderID": 1,
+        "resultTypeID": 1,
+        "resultTypeKind": "HalfTime",
+        "resultDescription": "Zwischenstand zur Halbzeit"
+      },
+      {
+        "resultID": 90012,
+        "resultName": "Endergebnis",
+        "pointsTeam1": 2,
+        "pointsTeam2": 1,
+        "resultOrderID": 2,
+        "resultTypeID": 2,
+        "resultTypeKind": "After90Minutes",
+        "resultDescription": "Ergebnis nach Ende der offiziellen Spielzeit"
+      }
+    ],
+    "goals_in_original_api_order": [
+      {
+        "goalID": 81281,
+        "scoreTeam1": 1,
+        "scoreTeam2": 0,
+        "matchMinute": 13,
+        "goalGetterID": 16143,
+        "goalGetterName": "Pavard",
+        "scoringTeamId": 40,
+        "isPenalty": false,
+        "isOwnGoal": false,
+        "isOvertime": false,
+        "comment": null
+      },
+      {
+        "goalID": 81305,
+        "scoreTeam1": 2,
+        "scoreTeam2": 0,
+        "matchMinute": 53,
+        "goalGetterID": 1478,
+        "goalGetterName": "Robert Lewandowski",
+        "scoringTeamId": 40,
+        "isPenalty": false,
+        "isOwnGoal": false,
+        "isOvertime": false,
+        "comment": null
+      },
+      {
+        "goalID": 81310,
+        "scoreTeam1": 0,
+        "scoreTeam2": 0,
+        "matchMinute": 84,
+        "goalGetterID": 1478,
+        "goalGetterName": "Robert Lewandowski",
+        "scoringTeamId": null,
+        "isPenalty": false,
+        "isOwnGoal": false,
+        "isOvertime": false,
+        "comment": null
+      },
+      {
+        "goalID": 81311,
+        "scoreTeam1": 2,
+        "scoreTeam2": 1,
+        "matchMinute": 86,
+        "goalGetterID": 3186,
+        "goalGetterName": "Sebastian Polter",
+        "scoringTeamId": 80,
+        "isPenalty": true,
+        "isOwnGoal": false,
+        "isOvertime": false,
+        "comment": null
+      }
+    ]
+  },
+  {
+    "match_id": 55463,
+    "source_file": "bl1_2019.json",
+    "match_date": "2020-02-08T15:30:00",
+    "home_team": "Hertha BSC",
+    "away_team": "1. FSV Mainz 05",
+    "match_results": [
+      {
+        "resultID": 90893,
+        "resultName": "Halbzeit",
+        "pointsTeam1": 0,
+        "pointsTeam2": 1,
+        "resultOrderID": 1,
+        "resultTypeID": 1,
+        "resultTypeKind": "HalfTime",
+        "resultDescription": "Zwischenstand zur Halbzeit"
+      },
+      {
+        "resultID": 90892,
+        "resultName": "Endergebnis",
+        "pointsTeam1": 1,
+        "pointsTeam2": 3,
+        "resultOrderID": 2,
+        "resultTypeID": 2,
+        "resultTypeKind": "After90Minutes",
+        "resultDescription": "Ergebnis nach Ende der offiziellen Spielzeit"
+      }
+    ],
+    "goals_in_original_api_order": [
+      {
+        "goalID": 82707,
+        "scoreTeam1": 1,
+        "scoreTeam2": 2,
+        "matchMinute": null,
+        "goalGetterID": 17345,
+        "goalGetterName": "Jeffrey Bruma",
+        "scoringTeamId": 54,
+        "isPenalty": false,
+        "isOwnGoal": true,
+        "isOvertime": false,
+        "comment": null
+      },
+      {
+        "goalID": 82686,
+        "scoreTeam1": 0,
+        "scoreTeam2": 1,
+        "matchMinute": 17,
+        "goalGetterID": 16356,
+        "goalGetterName": "R. Quaison",
+        "scoringTeamId": 81,
+        "isPenalty": false,
+        "isOwnGoal": false,
+        "isOvertime": false,
+        "comment": null
+      },
+      {
+        "goalID": 82706,
+        "scoreTeam1": 0,
+        "scoreTeam2": 2,
+        "matchMinute": 82,
+        "goalGetterID": 16356,
+        "goalGetterName": "R. Quaison",
+        "scoringTeamId": 81,
+        "isPenalty": false,
+        "isOwnGoal": false,
+        "isOvertime": false,
+        "comment": null
+      },
+      {
+        "goalID": 82708,
+        "scoreTeam1": 1,
+        "scoreTeam2": 3,
+        "matchMinute": 94,
+        "goalGetterID": 16356,
+        "goalGetterName": "R. Quaison",
+        "scoringTeamId": 81,
+        "isPenalty": false,
+        "isOwnGoal": false,
+        "isOvertime": false,
+        "comment": null
+      }
+    ]
+  },
+  {
+    "match_id": 59306,
+    "source_file": "bl2_2020.json",
+    "match_date": "2020-09-19T13:00:00",
+    "home_team": "SV Sandhausen",
+    "away_team": "SV Darmstadt 98",
+    "match_results": [
+      {
+        "resultID": 92148,
+        "resultName": "Endergebnis",
+        "pointsTeam1": 3,
+        "pointsTeam2": 2,
+        "resultOrderID": 1,
+        "resultTypeID": 2,
+        "resultTypeKind": "After90Minutes",
+        "resultDescription": "Ergebnis nach Ende der offiziellen Spielzeit"
+      },
+      {
+        "resultID": 92149,
+        "resultName": "Halbzeit",
+        "pointsTeam1": 2,
+        "pointsTeam2": 1,
+        "resultOrderID": 2,
+        "resultTypeID": 1,
+        "resultTypeKind": "HalfTime",
+        "resultDescription": "Zwischenstand zur Halbzeit"
+      }
+    ],
+    "goals_in_original_api_order": [
+      {
+        "goalID": 84650,
+        "scoreTeam1": 3,
+        "scoreTeam2": 1,
+        "matchMinute": 19,
+        "goalGetterID": 14754,
+        "goalGetterName": "Keita-Ruel",
+        "scoringTeamId": 119,
+        "isPenalty": false,
+        "isOwnGoal": false,
+        "isOvertime": false,
+        "comment": null
+      },
+      {
+        "goalID": 84647,
+        "scoreTeam1": 0,
+        "scoreTeam2": 1,
+        "matchMinute": 19,
+        "goalGetterID": 16861,
+        "goalGetterName": "Honsak",
+        "scoringTeamId": 118,
+        "isPenalty": false,
+        "isOwnGoal": false,
+        "isOvertime": false,
+        "comment": null
+      },
+      {
+        "goalID": 84648,
+        "scoreTeam1": 1,
+        "scoreTeam2": 1,
+        "matchMinute": 29,
+        "goalGetterID": 14754,
+        "goalGetterName": "Keita-Ruel",
+        "scoringTeamId": 119,
+        "isPenalty": false,
+        "isOwnGoal": false,
+        "isOvertime": false,
+        "comment": null
+      },
+      {
+        "goalID": 84649,
+        "scoreTeam1": 2,
+        "scoreTeam2": 1,
+        "matchMinute": 38,
+        "goalGetterID": 14754,
+        "goalGetterName": "Keita-Ruel",
+        "scoringTeamId": 119,
+        "isPenalty": true,
+        "isOwnGoal": false,
+        "isOvertime": false,
+        "comment": null
+      },
+      {
+        "goalID": 84699,
+        "scoreTeam1": 3,
+        "scoreTeam2": 2,
+        "matchMinute": 94,
+        "goalGetterID": 15497,
+        "goalGetterName": "Skarke",
+        "scoringTeamId": 118,
+        "isPenalty": false,
+        "isOwnGoal": false,
+        "isOvertime": false,
+        "comment": null
+      }
+    ]
+  },
+  {
+    "match_id": 59348,
+    "source_file": "bl2_2020.json",
+    "match_date": "2020-10-30T18:30:00",
+    "home_team": "Fortuna Düsseldorf",
+    "away_team": "1. FC Heidenheim 1846",
+    "match_results": [
+      {
+        "resultID": 92573,
+        "resultName": "Endergebnis",
+        "pointsTeam1": 1,
+        "pointsTeam2": 0,
+        "resultOrderID": 1,
+        "resultTypeID": 2,
+        "resultTypeKind": "After90Minutes",
+        "resultDescription": "Ergebnis nach Ende der offiziellen Spielzeit"
+      },
+      {
+        "resultID": 92574,
+        "resultName": "Halbzeit",
+        "pointsTeam1": 1,
+        "pointsTeam2": 0,
+        "resultOrderID": 2,
+        "resultTypeID": 1,
+        "resultTypeKind": "HalfTime",
+        "resultDescription": "Zwischenstand zur Halbzeit"
+      }
+    ],
+    "goals_in_original_api_order": [
+      {
+        "goalID": 85374,
+        "scoreTeam1": 1,
+        "scoreTeam2": 0,
+        "matchMinute": 33,
+        "goalGetterID": 16012,
+        "goalGetterName": "Sobottka",
+        "scoringTeamId": 185,
+        "isPenalty": false,
+        "isOwnGoal": false,
+        "isOvertime": false,
+        "comment": null
+      },
+      {
+        "goalID": 85380,
+        "scoreTeam1": 0,
+        "scoreTeam2": 0,
+        "matchMinute": 94,
+        "goalGetterID": 14925,
+        "goalGetterName": " Hennings",
+        "scoringTeamId": null,
+        "isPenalty": false,
+        "isOwnGoal": false,
+        "isOvertime": true,
+        "comment": null
+      }
+    ]
+  },
+  {
+    "match_id": 64059,
+    "source_file": "bl1_2022.json",
+    "match_date": "2023-02-24T20:30:00",
+    "home_team": "1. FSV Mainz 05",
+    "away_team": "Borussia Mönchengladbach",
+    "match_results": [
+      {
+        "resultID": 101483,
+        "resultName": "Endergebnis",
+        "pointsTeam1": 4,
+        "pointsTeam2": 0,
+        "resultOrderID": 1,
+        "resultTypeID": 2,
+        "resultTypeKind": "After90Minutes",
+        "resultDescription": "Ergebnis nach Ende der offiziellen Spielzeit"
+      },
+      {
+        "resultID": 101484,
+        "resultName": "Halbzeit",
+        "pointsTeam1": 1,
+        "pointsTeam2": 0,
+        "resultOrderID": 2,
+        "resultTypeID": 1,
+        "resultTypeKind": "HalfTime",
+        "resultDescription": "Zwischenstand zur Halbzeit"
+      }
+    ],
+    "goals_in_original_api_order": [
+      {
+        "goalID": 99647,
+        "scoreTeam1": 3,
+        "scoreTeam2": 0,
+        "matchMinute": null,
+        "goalGetterID": 0,
+        "goalGetterName": "",
+        "scoringTeamId": 81,
+        "isPenalty": false,
+        "isOwnGoal": false,
+        "isOvertime": false,
+        "comment": null
+      },
+      {
+        "goalID": 99574,
+        "scoreTeam1": 1,
+        "scoreTeam2": 0,
+        "matchMinute": 25,
+        "goalGetterID": 18465,
+        "goalGetterName": "J.-S. Lee",
+        "scoringTeamId": 81,
+        "isPenalty": false,
+        "isOwnGoal": false,
+        "isOvertime": false,
+        "comment": null
+      },
+      {
+        "goalID": 99581,
+        "scoreTeam1": 2,
+        "scoreTeam2": 0,
+        "matchMinute": 49,
+        "goalGetterID": 18513,
+        "goalGetterName": "M. Ingvartsen",
+        "scoringTeamId": 81,
+        "isPenalty": false,
+        "isOwnGoal": false,
+        "isOvertime": false,
+        "comment": null
+      },
+      {
+        "goalID": 99585,
+        "scoreTeam1": 4,
+        "scoreTeam2": 0,
+        "matchMinute": 94,
+        "goalGetterID": 19847,
+        "goalGetterName": "N. Weiper",
+        "scoringTeamId": 81,
+        "isPenalty": false,
+        "isOwnGoal": false,
+        "isOvertime": false,
+        "comment": null
+      }
+    ]
+  },
+  {
+    "match_id": 66924,
+    "source_file": "bl1_2023.json",
+    "match_date": "2024-05-11T15:30:00",
+    "home_team": "1. FC Köln",
+    "away_team": "1. FC Union Berlin",
+    "match_results": [
+      {
+        "resultID": 110281,
+        "resultName": "Halbzeitergebnis",
+        "pointsTeam1": 1,
+        "pointsTeam2": 2,
+        "resultOrderID": 1,
+        "resultTypeID": 1,
+        "resultTypeKind": "HalfTime",
+        "resultDescription": null
+      },
+      {
+        "resultID": 110280,
+        "resultName": "Endergebnis",
+        "pointsTeam1": 3,
+        "pointsTeam2": 2,
+        "resultOrderID": 2,
+        "resultTypeID": 2,
+        "resultTypeKind": "After90Minutes",
+        "resultDescription": "Ergebnis nach Ende der offiziellen Spielzeit"
+      }
+    ],
+    "goals_in_original_api_order": [
+      {
+        "goalID": 114186,
+        "scoreTeam1": 2,
+        "scoreTeam2": 2,
+        "matchMinute": null,
+        "goalGetterID": 0,
+        "goalGetterName": "",
+        "scoringTeamId": 65,
+        "isPenalty": false,
+        "isOwnGoal": false,
+        "isOvertime": false,
+        "comment": null
+      },
+      {
+        "goalID": 114178,
+        "scoreTeam1": 0,
+        "scoreTeam2": 1,
+        "matchMinute": 15,
+        "goalGetterID": 18545,
+        "goalGetterName": "R. Knoche",
+        "scoringTeamId": 80,
+        "isPenalty": false,
+        "isOwnGoal": false,
+        "isOvertime": false,
+        "comment": null
+      },
+      {
+        "goalID": 114179,
+        "scoreTeam1": 0,
+        "scoreTeam2": 2,
+        "matchMinute": 19,
+        "goalGetterID": 16260,
+        "goalGetterName": "Kevin Volland\r\n",
+        "scoringTeamId": 80,
+        "isPenalty": true,
+        "isOwnGoal": false,
+        "isOvertime": false,
+        "comment": null
+      },
+      {
+        "goalID": 114184,
+        "scoreTeam1": 1,
+        "scoreTeam2": 2,
+        "matchMinute": 45,
+        "goalGetterID": 18731,
+        "goalGetterName": "F. Kainz",
+        "scoringTeamId": 65,
+        "isPenalty": true,
+        "isOwnGoal": false,
+        "isOvertime": false,
+        "comment": null
+      },
+      {
+        "goalID": 114187,
+        "scoreTeam1": 3,
+        "scoreTeam2": 2,
+        "matchMinute": 90,
+        "goalGetterID": 21288,
+        "goalGetterName": "Downs",
+        "scoringTeamId": 65,
+        "isPenalty": false,
+        "isOwnGoal": false,
+        "isOvertime": true,
+        "comment": null
+      }
+    ]
+  },
+  {
+    "match_id": 77263,
+    "source_file": "bl1_2025.json",
+    "match_date": "2025-08-23T18:30:00",
+    "home_team": "FC St. Pauli",
+    "away_team": "Borussia Dortmund",
+    "match_results": [
+      {
+        "resultID": 118530,
+        "resultName": "Halbzeit",
+        "pointsTeam1": 0,
+        "pointsTeam2": 1,
+        "resultOrderID": 1,
+        "resultTypeID": 1,
+        "resultTypeKind": "HalfTime",
+        "resultDescription": "Ergebnis nach Ende der ersten Halbzeit"
+      },
+      {
+        "resultID": 118531,
+        "resultName": "Endergebnis",
+        "pointsTeam1": 3,
+        "pointsTeam2": 3,
+        "resultOrderID": 2,
+        "resultTypeID": 2,
+        "resultTypeKind": "After90Minutes",
+        "resultDescription": "Ergebnis nach Ende der offiziellen Spielzeit"
+      }
+    ],
+    "goals_in_original_api_order": [
+      {
+        "goalID": 130613,
+        "scoreTeam1": 0,
+        "scoreTeam2": 1,
+        "matchMinute": 34,
+        "goalGetterID": 19545,
+        "goalGetterName": "S. Guirassy",
+        "scoringTeamId": 7,
+        "isPenalty": false,
+        "isOwnGoal": false,
+        "isOvertime": false,
+        "comment": null
+      },
+      {
+        "goalID": 130619,
+        "scoreTeam1": 1,
+        "scoreTeam2": 1,
+        "matchMinute": 50,
+        "goalGetterID": 23653,
+        "goalGetterName": "Andréas Hountondji",
+        "scoringTeamId": 98,
+        "isPenalty": false,
+        "isOwnGoal": false,
+        "isOvertime": false,
+        "comment": null
+      },
+      {
+        "goalID": 130628,
+        "scoreTeam1": 1,
+        "scoreTeam2": 3,
+        "matchMinute": 64,
+        "goalGetterID": 15031,
+        "goalGetterName": "Julian Brandt",
+        "scoringTeamId": 7,
+        "isPenalty": false,
+        "isOwnGoal": false,
+        "isOvertime": false,
+        "comment": null
+      },
+      {
+        "goalID": 130627,
+        "scoreTeam1": 1,
+        "scoreTeam2": 2,
+        "matchMinute": 67,
+        "goalGetterID": 16929,
+        "goalGetterName": "W. Anton",
+        "scoringTeamId": 7,
+        "isPenalty": false,
+        "isOwnGoal": false,
+        "isOvertime": false,
+        "comment": null
+      },
+      {
+        "goalID": 130629,
+        "scoreTeam1": 2,
+        "scoreTeam2": 3,
+        "matchMinute": 86,
+        "goalGetterID": 20989,
+        "goalGetterName": "D. Sinani",
+        "scoringTeamId": 98,
+        "isPenalty": true,
+        "isOwnGoal": false,
+        "isOvertime": false,
+        "comment": null
+      },
+      {
+        "goalID": 130630,
+        "scoreTeam1": 3,
+        "scoreTeam2": 3,
+        "matchMinute": 89,
+        "goalGetterID": 19425,
+        "goalGetterName": "E. Smith",
+        "scoringTeamId": 98,
+        "isPenalty": false,
+        "isOwnGoal": false,
+        "isOvertime": false,
+        "comment": null
+      }
+    ]
+  }
+]

@@ -1,0 +1,19 @@
+﻿league_shortcut,season_start_year,team_id,api_team_name,api_position,api_points,api_played,api_won,api_drawn,api_lost,api_goals_for,api_goals_against,api_goal_difference,db_played,db_won,db_drawn,db_lost,db_goals_for,db_goals_against,db_goal_difference,db_points,record_status,played_difference,played_match,won_difference,won_match,drawn_difference,drawn_match,lost_difference,lost_match,goals_for_difference,goals_for_match,goals_against_difference,goals_against_match,goal_difference_difference,goal_difference_match,points_difference,points_match,all_metrics_match
+bl2,2010,23,Alemannia Aachen,2,0,0,0,0,0,0,0,0,34,13,9,12,58,60,-2,48,MATCHED_TEAM,-34,False,-13,False,-9,False,-12,False,-58,False,-60,False,2,False,-48,False,False
+bl2,2010,31,SC Paderborn 07,14,0,0,0,0,0,0,0,0,34,10,9,15,32,47,-15,39,MATCHED_TEAM,-34,False,-10,False,-9,False,-15,False,-32,False,-47,False,15,False,-39,False,False
+bl2,2010,36,VfL Osnabrück,18,0,0,0,0,0,0,0,0,34,8,7,19,40,62,-22,31,MATCHED_TEAM,-34,False,-8,False,-7,False,-19,False,-40,False,-62,False,22,False,-31,False,False
+bl2,2010,54,Hertha BSC,10,0,0,0,0,0,0,0,0,34,23,5,6,69,28,41,74,MATCHED_TEAM,-34,False,-23,False,-5,False,-6,False,-69,False,-28,False,-41,False,-74,False,False
+bl2,2010,66,Erzgebirge Aue,5,0,0,0,0,0,0,0,0,34,16,8,10,40,37,3,56,MATCHED_TEAM,-34,False,-16,False,-8,False,-10,False,-40,False,-37,False,-3,False,-56,False,False
+bl2,2010,80,1. FC Union Berlin,1,0,0,0,0,0,0,0,0,34,11,9,14,39,45,-6,42,MATCHED_TEAM,-34,False,-11,False,-9,False,-14,False,-39,False,-45,False,6,False,-42,False,False
+bl2,2010,83,DSC Arminia Bielefeld,3,0,0,0,0,0,0,0,0,34,4,8,22,28,65,-37,20,MATCHED_TEAM,-34,False,-4,False,-8,False,-22,False,-28,False,-65,False,37,False,-20,False,False
+bl2,2010,93,Energie Cottbus,4,0,0,0,0,0,0,0,0,34,16,7,11,65,52,13,55,MATCHED_TEAM,-34,False,-16,False,-7,False,-11,False,-65,False,-52,False,-13,False,-55,False,False
+bl2,2010,95,FC Augsburg,6,0,0,0,0,0,0,0,0,34,19,8,7,58,27,31,65,MATCHED_TEAM,-34,False,-19,False,-8,False,-7,False,-58,False,-27,False,-31,False,-65,False,False
+bl2,2010,105,Karlsruher SC,11,0,0,0,0,0,0,0,0,34,8,9,17,46,72,-26,33,MATCHED_TEAM,-34,False,-8,False,-9,False,-17,False,-46,False,-72,False,26,False,-33,False,False
+bl2,2010,107,MSV Duisburg,12,0,0,0,0,0,0,0,0,34,15,7,12,53,38,15,52,MATCHED_TEAM,-34,False,-15,False,-7,False,-12,False,-53,False,-38,False,-15,False,-52,False,False
+bl2,2010,115,SpVgg Greuther Fürth,15,0,0,0,0,0,0,0,0,34,17,10,7,47,27,20,61,MATCHED_TEAM,-34,False,-17,False,-10,False,-7,False,-47,False,-27,False,-20,False,-61,False,False
+bl2,2010,125,TSV 1860 München,16,0,0,0,0,0,0,0,0,34,14,10,10,50,36,14,52,MATCHED_TEAM,-34,False,-14,False,-10,False,-10,False,-50,False,-36,False,-14,False,-52,False,False
+bl2,2010,129,VfL Bochum,17,0,0,0,0,0,0,0,0,34,20,5,9,49,35,14,65,MATCHED_TEAM,-34,False,-20,False,-5,False,-9,False,-49,False,-35,False,-14,False,-65,False,False
+bl2,2010,171,FC Ingolstadt 04,7,0,0,0,0,0,0,0,0,34,9,10,15,40,46,-6,37,MATCHED_TEAM,-34,False,-9,False,-10,False,-15,False,-40,False,-46,False,6,False,-37,False,False
+bl2,2010,172,FSV Frankfurt,9,0,0,0,0,0,0,0,0,34,11,5,18,42,54,-12,38,MATCHED_TEAM,-34,False,-11,False,-5,False,-18,False,-42,False,-54,False,12,False,-38,False,False
+bl2,2010,173,Rot-Weiss Oberhausen,13,0,0,0,0,0,0,0,0,34,7,7,20,30,65,-35,28,MATCHED_TEAM,-34,False,-7,False,-7,False,-20,False,-30,False,-65,False,35,False,-28,False,False
+bl2,2010,185,Fortuna Düsseldorf,8,0,0,0,0,0,0,0,0,34,16,5,13,49,39,10,53,MATCHED_TEAM,-34,False,-16,False,-5,False,-13,False,-49,False,-39,False,-10,False,-53,False,False

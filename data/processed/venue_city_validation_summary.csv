@@ -1,0 +1,7 @@
+check,count
+total_records,274
+duplicate_venue_records,0
+missing_standardized_cities,39
+stadiums_with_multiple_cities,2
+suspicious_city_records,0
+unique_standardized_cities,50

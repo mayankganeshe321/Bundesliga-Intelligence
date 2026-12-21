@@ -1,0 +1,4 @@
+league_shortcut,matches_with_halftime_lead,maintained,lost_draw,overturned,classified_total,maintained_pct,lost_draw_pct,overturned_pct,audit_status
+bl1,3002,2266,492,244,3002,75.48,16.39,8.13,PASS
+bl2,2742,1967,555,220,2742,71.74,20.24,8.02,PASS
+(2 rows)

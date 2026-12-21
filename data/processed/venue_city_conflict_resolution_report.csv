@@ -1,0 +1,275 @@
+venue_id,city_standardized,canonical_city,canonical_stadium,city_resolution_status
+1,Regensburg,Regensburg,Jahnstadion,UNCHANGED
+2,Dresden,Dresden,Rudolf-Harbig-Stadion,UNCHANGED
+10,Aue,Aue,Erzgebirgsstadion,UNCHANGED
+13,Osnabrück,Osnabrück,osnatel Arena,UNCHANGED
+16,Sandhausen,Sandhausen,Hardtwaldstadion,UNCHANGED
+19,Kiel,Kiel,Holstein-Stadion,UNCHANGED
+20,Wolfsburg,Wolfsburg,Volkswagen Arena,UNCHANGED
+21,Nürnberg,Nürnberg,easyCredit Stadion,UNCHANGED
+22,Berlin,Berlin,Olympiastadion Berlin,UNCHANGED
+23,Mainz,Mainz,Bruchwegstadion,UNCHANGED
+24,Sinsheim,Sinsheim,Rhein Neckar Arena,UNCHANGED
+25,Bochum,Bochum,rewirpower Stadion,UNCHANGED
+26,Freiburg,Freiburg,badenova Stadion,UNCHANGED
+27,Hamburg,Hamburg,HSH Nordbank Arena,UNCHANGED
+28,Leverkusen,Leverkusen,BayArena,UNCHANGED
+29,Hannover,Hannover,AWD Arena,UNCHANGED
+30,Frankfurt,Frankfurt,Commerzbank Arena,UNCHANGED
+31,Köln,Köln,RheinEnergieStadion,UNCHANGED
+32,Mönchengladbach,Mönchengladbach,Borussia Park,UNCHANGED
+33,Gelsenkirchen,Gelsenkirchen,Veltins Arena,UNCHANGED
+34,München,München,Allianz Arena,UNCHANGED
+35,Dortmund,Dortmund,Signal Iduna Park,UNCHANGED
+36,Bremen,Bremen,Weserstadion,UNCHANGED
+37,Stuttgart,Stuttgart,Mercedes Benz Arena,UNCHANGED
+52,,,,UNCHANGED
+53,Düsseldorf,Düsseldorf,ESPRIT Arena,UNCHANGED
+57,Münster,Münster,Preußenstadion,UNCHANGED
+61,Braunschweig,Braunschweig,Eintracht-Stadion,UNCHANGED
+64,Paderborn,Paderborn,Energieteam Arena,UNCHANGED
+67,Frankfurt/Main,Frankfurt/Main,Frankfurter VB Stadion,UNCHANGED
+72,Oberhausen,Oberhausen,Stadion Niederrhein,UNCHANGED
+73,Hamburg,Hamburg,Millerntor-Stadion,UNCHANGED
+74,Karlsruhe,Karlsruhe,Wildparkstadion,UNCHANGED
+78,Fürth,Fürth,Playmobilstadion,UNCHANGED
+79,Duisburg,Duisburg,MSV Arena,UNCHANGED
+80,Berlin,Berlin,alter Försterei,UNCHANGED
+81,Rostock,Rostock,DKB-Arena,UNCHANGED
+82,Berlin,Berlin,Alte Försterei,UNCHANGED
+83,Kaiserslautern,Kaiserslautern,Fritz Walter Stadion,UNCHANGED
+84,Cottbus,Cottbus,Stadion der Freundschaft,UNCHANGED
+85,Bielefeld,Bielefeld,Schüco Arena,UNCHANGED
+87,Augsburg,Augsburg,impuls Arena,UNCHANGED
+89,Aachen,Aachen,Tivoli,UNCHANGED
+153,Mainz,Mainz,,UNCHANGED
+164,Augsburg,Augsburg,Impuls-Arena,UNCHANGED
+165,Paderborn,Paderborn,Energieteam-Arena,UNCHANGED
+166,Köln,Köln,,UNCHANGED
+167,Düsseldorf,Düsseldorf,Esprit-Arena,UNCHANGED
+168,Hamburg,Hamburg,HSH-Nordbank-Arena,UNCHANGED
+169,Oberhausen,Oberhausen,Niederrheinstadion,UNCHANGED
+170,Bielefeld,Bielefeld,Schüco-Arena,UNCHANGED
+171,Hamburg,Hamburg,Millerntor,UNCHANGED
+178,München,München,Allianz-Arena,UNCHANGED
+180,Duisburg,Duisburg,MSV-Arena,UNCHANGED
+182,Berlin,Berlin,Stadion an der Alten Försterei,UNCHANGED
+183,Frankfurt,Frankfurt,Commerzbank-Arena,UNCHANGED
+184,Dortmund,Dortmund,Signal-Iduna-Park,UNCHANGED
+185,Sinsheim,Sinsheim,Rhein-Neckar-Arena,UNCHANGED
+186,Mainz,Mainz,Stadion am Bruchweg,UNCHANGED
+188,Hoffenheim,Sinsheim,Rhein-Neckar-Arena,GEOGRAPHICAL_ALIAS_RESOLVED
+190,Bochum,Bochum,rewirpowerSTADION,UNCHANGED
+339,Aalen,Aalen,Scholz-Arena,UNCHANGED
+350,Braunschweig,Braunschweig,Eintracht-Stadion,UNCHANGED
+354,Ingolstadt,Ingolstadt,Audi-Sportpark,UNCHANGED
+356,Frankfurt,Frankfurt,Frankfurter Volksbank-Stadion,UNCHANGED
+357,Osnabrück,Osnabrück,Osnatel-Arena,UNCHANGED
+359,Braunschweig,Braunschweig,Eintracht-Stadion an der Hamburger Strasse,UNCHANGED
+362,Hamburg,Hamburg,Imtech-Arena,UNCHANGED
+366,Fürth,Fürth,Trolli-Arena,UNCHANGED
+385,Gelsenkirchen,Gelsenkirchen,Arena Auf Schalke,UNCHANGED
+403,Gelsenkirchen,Gelsenkirchen,Veltins-Arena,UNCHANGED
+404,Hamburg,Hamburg,Imtech Arena,UNCHANGED
+405,Bochum,Bochum,Ruhrstadion,UNCHANGED
+406,Duisburg,Duisburg,Schauinsland-Reisen Arena,UNCHANGED
+409,Bochum,Bochum,rewirpowerSTADION,UNCHANGED
+411,Heidenheim,Heidenheim,Voith-Arena,UNCHANGED
+412,Duisburg,Duisburg,Schauinsland-Reisen-Arena,UNCHANGED
+420,Cottbus,Cottbus,,UNCHANGED
+421,,,Stadion,UNCHANGED
+423,Dresden,Dresden,Glücksgas-Stadion,UNCHANGED
+425,Hannover,Hannover,AWD-Arena,UNCHANGED
+426,Stuttgart,Stuttgart,Mercedes-Benz Arena,UNCHANGED
+427,Köln,Köln,RheinEnergieStadion,UNCHANGED
+428,Augsburg,Augsburg,SGL-Arena,UNCHANGED
+429,Mainz,Mainz,Coface-Arena,UNCHANGED
+430,Hamburg,Hamburg,,UNCHANGED
+432,Nürnberg,Nürnberg,Max-Morlock-Stadion,UNCHANGED
+433,Freiburg,Freiburg,Badenova-Stadion,UNCHANGED
+434,Hoffenheim,Sinsheim,Wirsol Rhein-Neckar-Arena,GEOGRAPHICAL_ALIAS_RESOLVED
+435,Wolfsburg,Wolfsburg,Volkswagen Arena,UNCHANGED
+436,Mönchengladbach,Mönchengladbach,Stadion im Borussia-Park,UNCHANGED
+437,Kaiserslautern,Kaiserslautern,Fritz-Walter-Stadion,UNCHANGED
+441,Darmstadt,Darmstadt,Stadion am Böllenfalltor,UNCHANGED
+442,Frankfurt,Frankfurt,Commerzbank-Arena,UNCHANGED
+444,Mönchengladbach,Mönchengladbach,Borussia-Park,UNCHANGED
+445,Mönchengladbach,Mönchengladbach,Stadion im Borussia-Park,UNCHANGED
+465,Mainz,Mainz,Coface Arena,UNCHANGED
+467,Magdeburg,Magdeburg,MDCC-Arena,UNCHANGED
+478,Leipzig,Leipzig,Red Bull Arena,UNCHANGED
+484,Duisburg,Duisburg,Wedaustadion,UNCHANGED
+485,München,München,AA,UNCHANGED
+486,Nürnberg,Nürnberg,Max-Morlock-Stadion,UNCHANGED
+487,Wolfsburg,Wolfsburg,,UNCHANGED
+489,Leverkusen,Leverkusen,,UNCHANGED
+490,Freiburg,Freiburg,Mega Solar Stadion,UNCHANGED
+491,München,München,Allianz Arena,UNCHANGED
+492,Bremen,Bremen,Weserstadion,UNCHANGED
+493,Stuttgart,Stuttgart,Mercedes-Benz Arena,UNCHANGED
+494,Augsburg,Augsburg,SGL Arena,UNCHANGED
+495,Köln,Köln,ReinEnergieStadion,UNCHANGED
+497,Frankfurt,Frankfurt,,UNCHANGED
+498,Frankfurt,Frankfurt,Frankfurter Volksbank Stadion,UNCHANGED
+508,Stuttgart,Stuttgart,Gottlieb-Daimler-Stadion,UNCHANGED
+509,Köln,Köln,RheinEnergieStadion,UNCHANGED
+511,Sinsheim,Sinsheim,WIRSOL Rhein-Neckar-Arena,UNCHANGED
+513,Berlin,Berlin,,UNCHANGED
+514,,,ESPRIT arena,UNCHANGED
+515,,,Trolli ARENA,UNCHANGED
+516,Freiburg,Freiburg,MAGE SOLAR Stadion,UNCHANGED
+517,,,Wirsol Rhein-Neckar-Arena,UNCHANGED
+573,München,München,,UNCHANGED
+597,Ingolstadt,Ingolstadt,Audi Sportpark,UNCHANGED
+598,Aue,Aue,Sparkassen-Erzgebirgsstadion,UNCHANGED
+602,Hamburg,Hamburg,Stadion am Millerntor,UNCHANGED
+613,Stuttgart,Stuttgart,,UNCHANGED
+616,Karlsruhe,Karlsruhe,Wildparkstadion,UNCHANGED
+628,Regensburg,Regensburg,Städtisches Jahnstadion,UNCHANGED
+629,Frankfurt,Frankfurt,Frankfurter Volksbank Stadion,UNCHANGED
+630,Dresden,Dresden,Glückgas Stadion,UNCHANGED
+642,Dresden,Dresden,Glücksgas Stadion,UNCHANGED
+643,,,Mercedes-Benz-Arena,UNCHANGED
+644,,,AWD-Arena,UNCHANGED
+645,,,Stadion im Borussia-Park,UNCHANGED
+646,,,MAGE SOLAR Stadion,UNCHANGED
+648,,,SGL-Arena,UNCHANGED
+649,,,Stadion im Borussia-Park,UNCHANGED
+650,,,Ruhrstadion,UNCHANGED
+652,Wolfsburg,Wolfsburg,Volkswagen Arena,UNCHANGED
+653,,,Allianz Arena,UNCHANGED
+654,,,Mercedes-Benz Arena,UNCHANGED
+655,,,Easy-Credit-Stadion,UNCHANGED
+656,,,Imtech-Arena,UNCHANGED
+658,Cottbus,Cottbus,Stadion der Freundschaft,UNCHANGED
+659,,,Veltins-Arena,UNCHANGED
+660,,,Coface-Arena,UNCHANGED
+661,,,Trolli-Arena,UNCHANGED
+662,,,Esprit-Arena,UNCHANGED
+664,,,MAGE SOLAR Stadion,UNCHANGED
+665,München,München,Allianz Arena,UNCHANGED
+666,Frankfurt,Frankfurt,Commerzbankarena,UNCHANGED
+667,,,Weserstadion,UNCHANGED
+668,Nürnberg,Nürnberg,Frankenstadion,UNCHANGED
+669,,,Allianz-Arena,UNCHANGED
+670,,,Volkswagen-Arena,UNCHANGED
+671,,,Commerzbank-Arena,UNCHANGED
+672,,,Signal-Iduna-Park,UNCHANGED
+673,,,Stadion Nürnberg,UNCHANGED
+674,,,Imtech-Arena,UNCHANGED
+676,,,Westfalenstadion,UNCHANGED
+677,Leipzig,Leipzig,Red-Bull-Arena,UNCHANGED
+692,Wolfsburg,Wolfsburg,VW-Arena,UNCHANGED
+693,Freiburg,Freiburg,Dreisamstadion,UNCHANGED
+701,Frankfurt,Frankfurt,Volksbank-Stadion,UNCHANGED
+708,Bremen,Bremen,,UNCHANGED
+709,Stuttgart,Stuttgart,Mercedes-Benz Arena,UNCHANGED
+710,Nürnberg,Nürnberg,Stadion Nürnberg,UNCHANGED
+719,Hannover,Hannover,,UNCHANGED
+720,Nürnberg,Nürnberg,Städtisches Stadion,UNCHANGED
+721,Frankfurt,Frankfurt,Stadion am Bornheimer Hang,UNCHANGED
+722,Paderborn,Paderborn,Benteler-Arena,UNCHANGED
+723,Hamburg,Hamburg,Millerntor-Stadion,UNCHANGED
+724,Regensburg,Regensburg,Jahn-Stadion,UNCHANGED
+730,Kaiserslautern,Kaiserslautern,Betzenberg,UNCHANGED
+744,Dortmund,Dortmund,,UNCHANGED
+764,Dortmund,Dortmund,Signal-Iduna Park,UNCHANGED
+765,,,Eintracht-Stadion,UNCHANGED
+766,,,Sparkassen-Erzgebirgestadion,UNCHANGED
+767,,,Fritz-Walter-Stadion,UNCHANGED
+772,Aue,Aue,Sparkassen-Ergebirge-Stadion,UNCHANGED
+773,Bochum,Bochum,rewirpowerSTADION,UNCHANGED
+774,Bochum,Bochum,rewirpowerSTADION,UNCHANGED
+776,Freiburg,Freiburg,Mage-Solar-Stadion,UNCHANGED
+777,Hamburg,Hamburg,Millerntor-Stadion,UNCHANGED
+785,Mainz,Mainz,Coface Arena,UNCHANGED
+786,Köln,Köln,Rheinenergie Stadion (Müngersdorfer Stadion),UNCHANGED
+787,Frankfurt,Frankfurt,Volksbank Stadion,UNCHANGED
+788,Köln,Köln,Rheinenergie Stadion,UNCHANGED
+789,Köln,Köln,Müngersdorfer Stadion,UNCHANGED
+795,Aue,Aue,Sparkassenstadion,UNCHANGED
+796,Cottbus,Cottbus,St. d. Freundschaft,UNCHANGED
+797,Wolfsburg,Wolfsburg,Am Elsterweg,UNCHANGED
+798,Fürth,Fürth,Trolli Arena,UNCHANGED
+799,Aalen,Aalen,Scholz Arena,UNCHANGED
+800,Nürnberg,Nürnberg,Grundig Stadion,UNCHANGED
+810,Paderborn,Paderborn,,UNCHANGED
+815,Berlin,Berlin,An der Alten Försterei,UNCHANGED
+836,Bielefeld,Bielefeld,SchücoArena,UNCHANGED
+843,Freiburg,Freiburg,,UNCHANGED
+844,Mönchengladbach,Mönchengladbach,,UNCHANGED
+845,Hannover,Hannover,HDI Arena,UNCHANGED
+847,Aue,Aue,Erzgebirgsstadion,UNCHANGED
+881,Darmstadt,Darmstadt,Böllenfalltor,UNCHANGED
+887,Frankfurt,Frankfurt,Commerzbank-Arena,UNCHANGED
+900,Rostock,Rostock,Ostseestadion,UNCHANGED
+905,Karlsruhe,Karlsruhe,Wildparkstadion,UNCHANGED
+906,Aue,Aue,Erzgebirgsstadion,UNCHANGED
+934,Berlin,Berlin,Olympiastadion Berlin,UNCHANGED
+942,Braunschweig,Braunschweig,Eintracht-Stadion,UNCHANGED
+943,Frankfurt,Frankfurt,Frankfurter Volksbank Stadion,UNCHANGED
+944,Hannover,Hannover,HDI-Arena,UNCHANGED
+946,Würzburg,Würzburg,Flyeralarm Arena,UNCHANGED
+948,Darmstadt,Darmstadt,Merck-Stadion am Böllenfalltor,UNCHANGED
+966,Freiburg,Freiburg,Schwarzwald-Stadion,UNCHANGED
+967,Fürth,Fürth,Stadion am Laubenweg,UNCHANGED
+970,Freiburg,Freiburg,Schwarzwald-Stadion,UNCHANGED
+974,Dortmund,Dortmund,Signal Iduna Park,UNCHANGED
+977,Berlin,Berlin,Olympiastadion Berlin,UNCHANGED
+978,Köln,Köln,RheinEnergieStadion,UNCHANGED
+979,Augsburg,Augsburg,,UNCHANGED
+980,Hoffenheim,Sinsheim,,GEOGRAPHICAL_ALIAS_RESOLVED
+982,Mönchengladbach,Mönchengladbach,Borussia Park,UNCHANGED
+983,Schalke,Gelsenkirchen,Veltins Arena,GEOGRAPHICAL_ALIAS_RESOLVED
+984,Schalke,Gelsenkirchen,Veltins Arena,GEOGRAPHICAL_ALIAS_RESOLVED
+985,Mönchengladbach,Mönchengladbach,Borussia Park,UNCHANGED
+986,Schalke,Gelsenkirchen,,GEOGRAPHICAL_ALIAS_RESOLVED
+997,Regensburg,Regensburg,Continental Arena,UNCHANGED
+1002,Elversberg,Elversberg,Ursapharm-Arena an der Kaiserlinde,UNCHANGED
+1010,Paderborn,Paderborn,Benteler Arena,UNCHANGED
+1029,Augsburg,Augsburg,WWK Arena,UNCHANGED
+1030,Hamburg,Hamburg,Volksparkstadion,UNCHANGED
+1079,Augsburg,Augsburg,WWK-Arena,UNCHANGED
+1080,Darmstadt,Darmstadt,Jonathan-Heimes-Stadion am Böllenfalltor,UNCHANGED
+1081,Mainz,Mainz,Opel-Arena,UNCHANGED
+1082,Sinsheim,Sinsheim,,UNCHANGED
+1084,Darmstadt,Darmstadt,Jonathan-Heimes-Stadion am Böllenfalltor,UNCHANGED
+1085,Freiburg,Freiburg,Schwarzwald-Stadion,UNCHANGED
+1086,Leipzig,Leipzig,Red Bull Arena,UNCHANGED
+1091,,,,UNCHANGED
+1092,Fürth,Fürth,Sportpark Ronhof Thomas Sommer,UNCHANGED
+1093,Bochum,Bochum,Vonovia Ruhrstadion,UNCHANGED
+1094,Dresden,Dresden,DDV-Stadion,UNCHANGED
+1095,Stuttgart,Stuttgart,Neckarstadion,UNCHANGED
+1096,Leverkusen,Leverkusen,BayArena,UNCHANGED
+1098,Volksparkstadion,Volksparkstadion,Hamburg,UNCHANGED
+1103,Mainz,Mainz,Opel Arena,UNCHANGED
+1104,Sandhausen,Sandhausen,BWT-Stadion am Hardtwald,UNCHANGED
+1106,Hamburg,Hamburg,Millerntor-Stadion,UNCHANGED
+1107,Fürth,Fürth,Sportpark Ronhof | Thomas Sommer,UNCHANGED
+1111,Nürnberg,Nürnberg,Max-Morlock-Stadion,UNCHANGED
+1113,Nürnberg,Nürnberg,Max Morlock Stadion,UNCHANGED
+1151,Hamburg,Hamburg,Millerntor-Stadion,UNCHANGED
+1169,Stuttgart,Stuttgart,,UNCHANGED
+1172,Osnabrück,Osnabrück,Bremer Brücke,UNCHANGED
+1202,München,München,,UNCHANGED
+1217,Mönchengladbach,Mönchengladbach,,UNCHANGED
+1279,,,Schauinsland-Reisen-Arena,UNCHANGED
+1291,Sinsheim,Sinsheim,PreZero Arena,UNCHANGED
+1294,Sinsheim,Sinsheim,PreZero-Arena,UNCHANGED
+1295,Düsseldorf,Düsseldorf,Merkur Spiel-Arena,UNCHANGED
+1296,,,,UNCHANGED
+1314,Aue,Aue,Sparkassen-Erzgebirgstadion,UNCHANGED
+1315,Düsseldorf,Düsseldorf,Merkur Spiel-Arena,UNCHANGED
+1316,Gelsenkirchen,Gelsenkirchen,Veltins Arena,UNCHANGED
+1344,Aue,Aue,Erzgebirgsstadion,UNCHANGED
+1345,Berlin,Berlin,Zur alten Försterei,UNCHANGED
+1346,Frankfurt,Frankfurt,Deutsche Bank Park,UNCHANGED
+1362,,,,UNCHANGED
+1461,,,,UNCHANGED
+1474,,,,UNCHANGED
+1475,,,,UNCHANGED
+1482,Paderborn,Paderborn,Home Deluxe Arena,UNCHANGED
+1483,Fürth,Fürth,Sportpark Ronhof,UNCHANGED
+1742,Magdeburg,Magdeburg,Avnet Arena,UNCHANGED
+1821,Hannover,Hannover,Heinz-von-Heiden-Arena,UNCHANGED
