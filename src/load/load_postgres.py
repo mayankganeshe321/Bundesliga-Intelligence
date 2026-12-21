@@ -5,6 +5,7 @@ from pathlib import Path
 import pandas as pd
 import psycopg2
 from psycopg2.extras import execute_values
+from psycopg2 import sql
 
 
 # ============================================================
@@ -63,48 +64,64 @@ def clean_dataframe(df):
 
 
 def convert_nullable_integer(df, columns):
-    """Convert nullable numeric columns into integer or None."""
+    """Convert nullable numeric columns into Python integers or None."""
 
     for column in columns:
-        df[column] = pd.to_numeric(df[column], errors="raise")
+        numeric = pd.to_numeric(df[column], errors="raise")
 
-        df[column] = df[column].map(
-            lambda value: None if pd.isna(value) else int(value)
+        df[column] = pd.Series(
+            [None if pd.isna(value) else int(value) for value in numeric],
+            index=df.index,
+            dtype=object,
         )
 
     return df
 
 
 def insert_dataframe(cursor, table, df, primary_key):
-    columns = list(df.columns)
+    """Insert records using safely quoted PostgreSQL identifiers."""
 
+    columns = list(df.columns)
     records = clean_dataframe(df)
 
     if not records:
         print(f"{table}: no records to insert")
         return 0
 
-    column_sql = ", ".join(columns)
+    if primary_key not in columns:
+        raise ValueError(f"Primary key column missing: {primary_key}")
 
-    update_sql = ", ".join(
-        f"{column} = EXCLUDED.{column}"
-        for column in columns
-        if column != primary_key
-    )
+    update_columns = [
+        column for column in columns if column != primary_key
+    ]
 
-    query = f"""
-        INSERT INTO {SCHEMA}.{table} ({column_sql})
+    if update_columns:
+        conflict_action = sql.SQL("DO UPDATE SET {}").format(
+            sql.SQL(", ").join(
+                sql.SQL("{} = EXCLUDED.{}").format(
+                    sql.Identifier(column),
+                    sql.Identifier(column),
+                )
+                for column in update_columns
+            )
+        )
+    else:
+        conflict_action = sql.SQL("DO NOTHING")
+
+    query = sql.SQL("""
+        INSERT INTO {}.{} ({})
         VALUES %s
-        ON CONFLICT ({primary_key})
-        DO UPDATE SET {update_sql}
-    """
-
-    execute_values(
-        cursor,
-        query,
-        records,
-        page_size=1000
+        ON CONFLICT ({})
+        {}
+    """).format(
+        sql.Identifier(SCHEMA),
+        sql.Identifier(table),
+        sql.SQL(", ").join(map(sql.Identifier, columns)),
+        sql.Identifier(primary_key),
+        conflict_action,
     )
+
+    execute_values(cursor, query, records, page_size=1000)
 
     print(f"{table}: {len(records):,} records processed")
 
