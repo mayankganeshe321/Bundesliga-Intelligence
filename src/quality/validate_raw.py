@@ -1,8 +1,8 @@
-
+﻿import argparse
 import json
 from pathlib import Path
 
-RAW_DIR = Path("data/raw")
+RAW_DIR = Path(__file__).resolve().parents[2] / "data" / "raw"
 
 EXPECTED_MATCHES = 306
 
@@ -17,19 +17,22 @@ REQUIRED_FIELDS = [
     "matchIsFinished",
 ]
 
-all_files = sorted(RAW_DIR.glob("*.json"))
 
-print("=" * 75)
-print("BUNDESLIGA RAW DATA VALIDATION")
-print("=" * 75)
+def validate_file(file_path, expected_matches=EXPECTED_MATCHES,
+                  require_all_finished=True):
 
-total_files = len(all_files)
-valid_files = 0
-problem_files = 0
+    file_path = Path(file_path)
 
-for file_path in all_files:
-
-    print(f"\nChecking: {file_path.name}")
+    result = {
+        "file": file_path.name,
+        "status": "ERROR",
+        "total_matches": 0,
+        "finished_matches": 0,
+        "duplicate_ids": 0,
+        "missing_fields": [],
+        "missing_ft_results": [],
+        "errors": [],
+    }
 
     try:
         with file_path.open("r", encoding="utf-8") as file:
@@ -38,88 +41,229 @@ for file_path in all_files:
         if not isinstance(matches, list):
             raise ValueError("JSON root is not a list")
 
-        total_matches = len(matches)
+        result["total_matches"] = len(matches)
 
-        finished_matches = sum(
-            1 for match in matches
-            if match.get("matchIsFinished") is True
-        )
-
-        match_ids = [
-            match.get("matchID")
-            for match in matches
-        ]
-
-        duplicate_ids = (
-            len(match_ids) - len(set(match_ids))
-        )
-
-        missing_fields = []
+        match_ids = []
 
         for index, match in enumerate(matches):
+
+            if not isinstance(match, dict):
+                result["errors"].append(
+                    f"Match index {index} is not a JSON object"
+                )
+                continue
+
             for field in REQUIRED_FIELDS:
-                if field not in match:
-                    missing_fields.append(
+                if field not in match or match[field] is None:
+                    result["missing_fields"].append(
                         f"Match index {index}: {field}"
                     )
 
-        missing_ft_results = []
+            match_id = match.get("matchID")
 
-        for match in matches:
+            if match_id is not None:
+                match_ids.append(match_id)
+
             if match.get("matchIsFinished") is True:
+                result["finished_matches"] += 1
+
+                match_results = match.get("matchResults")
+
+                if not isinstance(match_results, list):
+                    result["missing_ft_results"].append(match_id)
+                    continue
 
                 has_ft = any(
-                result.get("resultTypeID") == 2
-                or result.get("resultName", "").strip().lower() == "endergebnis"
-                for result in match.get("matchResults", [])
+                    isinstance(item, dict)
+                    and (
+                        item.get("resultTypeID") == 2
+                        or (
+                            isinstance(item.get("resultName"), str)
+                            and item["resultName"].strip().lower()
+                            == "endergebnis"
+                        )
                     )
-    
-                if not has_ft:
-                    missing_ft_results.append(
-                        match.get("matchID")
-                    )
+                    for item in match_results
+                )
 
-        checks_passed = (
-            total_matches == EXPECTED_MATCHES
-            and finished_matches == EXPECTED_MATCHES
-            and duplicate_ids == 0
-            and len(missing_fields) == 0
-            and len(missing_ft_results) == 0
+                if not has_ft:
+                    result["missing_ft_results"].append(match_id)
+
+        result["duplicate_ids"] = (
+            len(match_ids) - len(set(match_ids))
         )
 
-        print(f"Total matches: {total_matches}")
-        print(f"Finished matches: {finished_matches}")
-        print(f"Duplicate match IDs: {duplicate_ids}")
-        print(f"Missing required fields: {len(missing_fields)}")
-        print(f"Finished matches without FT result: {len(missing_ft_results)}")
+        if expected_matches is not None:
+            if result["total_matches"] != expected_matches:
+                result["errors"].append(
+                    f"Expected {expected_matches} matches, "
+                    f"found {result['total_matches']}"
+                )
 
-        if checks_passed:
-            print("STATUS: PASS")
-            valid_files += 1
+        if (
+            require_all_finished
+            and result["finished_matches"] != result["total_matches"]
+        ):
+            result["errors"].append(
+                "Not all matches are finished"
+            )
+
+        if result["duplicate_ids"] > 0:
+            result["errors"].append("Duplicate match IDs found")
+
+        if result["missing_fields"]:
+            result["errors"].append("Required fields are missing")
+
+        if result["missing_ft_results"]:
+            result["errors"].append(
+                "Finished matches without full-time results"
+            )
+
+        if result["errors"]:
+            result["status"] = "FAIL"
         else:
-            print("STATUS: FAIL")
-            problem_files += 1
-
-            if missing_fields:
-                print("Missing field examples:", missing_fields[:5])
-
-            if missing_ft_results:
-                print("Missing FT result IDs:", missing_ft_results[:5])
+            result["status"] = "PASS"
 
     except (json.JSONDecodeError, OSError, ValueError, TypeError) as error:
-        print(f"STATUS: ERROR")
-        print(f"Reason: {error}")
-        problem_files += 1
+        result["errors"].append(str(error))
+        result["status"] = "ERROR"
 
-print("\n" + "=" * 75)
-print("FINAL VALIDATION SUMMARY")
-print("=" * 75)
+    return result
 
-print(f"Total files: {total_files}")
-print(f"Valid files: {valid_files}")
-print(f"Problem files: {problem_files}")
 
-if total_files == 32 and valid_files == 32:
-    print("\nALL RAW FILES PASSED VALIDATION.")
-else:
-    print("\nRAW DATA VALIDATION NEEDS ATTENTION.")
+def validate_raw_files(raw_dir=RAW_DIR, files=None,
+                       expected_matches=EXPECTED_MATCHES,
+                       require_all_finished=True):
+
+    raw_dir = Path(raw_dir)
+
+    if files:
+        file_paths = [
+            raw_dir / filename
+            for filename in files
+        ]
+    else:
+        file_paths = sorted(raw_dir.glob("*.json"))
+
+    results = []
+
+    for file_path in file_paths:
+        results.append(
+            validate_file(
+                file_path,
+                expected_matches=expected_matches,
+                require_all_finished=require_all_finished,
+            )
+        )
+
+    return results
+
+
+def print_summary(results):
+
+    print("=" * 75)
+    print("BUNDESLIGA RAW DATA VALIDATION")
+    print("=" * 75)
+
+    for result in results:
+        print(f"\nChecking: {result['file']}")
+        print(f"Total matches: {result['total_matches']}")
+        print(f"Finished matches: {result['finished_matches']}")
+        print(f"Duplicate match IDs: {result['duplicate_ids']}")
+        print(f"Missing required fields: {len(result['missing_fields'])}")
+        print(
+            "Finished matches without FT result: "
+            f"{len(result['missing_ft_results'])}"
+        )
+        print(f"STATUS: {result['status']}")
+
+        if result["errors"]:
+            for error in result["errors"]:
+                print(f" - {error}")
+
+        if result["missing_fields"]:
+            print("Missing field examples:", result["missing_fields"][:5])
+
+        if result["missing_ft_results"]:
+            print(
+                "Missing FT result IDs:",
+                result["missing_ft_results"][:5],
+            )
+
+    passed = sum(r["status"] == "PASS" for r in results)
+    failed = sum(r["status"] == "FAIL" for r in results)
+    errors = sum(r["status"] == "ERROR" for r in results)
+
+    print("\n" + "=" * 75)
+    print("FINAL VALIDATION SUMMARY")
+    print("=" * 75)
+    print(f"Total files: {len(results)}")
+    print(f"Passed: {passed}")
+    print(f"Failed: {failed}")
+    print(f"Errors: {errors}")
+
+    if results and passed == len(results):
+        print("\nALL SELECTED RAW FILES PASSED VALIDATION.")
+    else:
+        print("\nRAW DATA VALIDATION NEEDS ATTENTION.")
+
+
+def main():
+
+    parser = argparse.ArgumentParser(
+        description="Validate raw OpenLigaDB JSON files."
+    )
+
+    parser.add_argument(
+        "--raw-dir",
+        type=Path,
+        default=RAW_DIR,
+    )
+
+    parser.add_argument(
+        "--files",
+        nargs="+",
+        help="Specific JSON filenames to validate.",
+    )
+
+    parser.add_argument(
+        "--no-expected-count",
+        action="store_true",
+        help="Disable the expected match count check.",
+    )
+
+    parser.add_argument(
+        "--expected-matches",
+        type=int,
+        default=EXPECTED_MATCHES,
+    )
+
+    parser.add_argument(
+        "--allow-unfinished",
+        action="store_true",
+        help="Allow matches that are not yet finished.",
+    )
+
+    args = parser.parse_args()
+
+    results = validate_raw_files(
+        raw_dir=args.raw_dir,
+        files=args.files,
+        expected_matches=(
+            None if args.no_expected_count
+            else args.expected_matches
+        ),
+        require_all_finished=not args.allow_unfinished,
+    )
+
+    print_summary(results)
+
+    if not results or any(
+        result["status"] != "PASS"
+        for result in results
+    ):
+        raise SystemExit(1)
+
+
+if __name__ == "__main__":
+    main()
