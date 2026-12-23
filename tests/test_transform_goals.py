@@ -83,6 +83,7 @@ def test_load_raw_matches_rejects_non_list_json(tmp_path):
 
 def test_extract_goal_data_preserves_goal_fields():
     goal = make_goal(101, 10, 1, 0)
+    goal["comment"] = "  Test comment  "
     matches = [make_match(goals=[goal])]
 
     goals_df, matches_df, issues = extract_goal_data(matches)
@@ -91,6 +92,7 @@ def test_extract_goal_data_preserves_goal_fields():
     assert goals_df.iloc[0]["goal_id"] == 101
     assert goals_df.iloc[0]["scoring_team_id"] == 10
     assert goals_df.iloc[0]["goal_getter_name"] == "Test Player"
+    assert goals_df.iloc[0]["comment"] == "Test comment"
     assert str(goals_df["goal_id"].dtype) == "Int64"
     assert matches_df.iloc[0]["home_goals_ft"] == 1
     assert issues == []

@@ -1,11 +1,14 @@
 
 import getpass
 from pathlib import Path
+import os
+from urllib.parse import urlparse, parse_qs
 
 import pandas as pd
 import psycopg2
 from psycopg2.extras import execute_values
 from psycopg2 import sql
+from dotenv import load_dotenv
 
 
 # ============================================================
@@ -138,18 +141,33 @@ def main():
     print("BUNDESLIGA POSTGRESQL ETL PIPELINE")
     print("=" * 65)
 
-    password = getpass.getpass("PostgreSQL password: ")
+    load_dotenv()
+    database_url = os.getenv("DATABASE_URL")
 
-    connection = psycopg2.connect(
-        **DB_CONFIG,
-        password=password
-    )
+    if database_url:
+        database_url = database_url.replace(
+            "postgresql+psycopg2://",
+            "postgresql://",
+        )
+        connection = psycopg2.connect(database_url)
+    else:
+        password = getpass.getpass("PostgreSQL password: ")
+        connection = psycopg2.connect(
+            **DB_CONFIG,
+            password=password
+        )
 
     cursor = connection.cursor()
 
     run_id = None
 
     try:
+        cursor.execute(
+            (PROJECT_ROOT / "sql" / "01_schema.sql").read_text(
+                encoding="utf-8"
+            )
+        )
+        connection.commit()
 
         # ----------------------------------------------------
         # START ETL LOG

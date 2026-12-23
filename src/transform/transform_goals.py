@@ -145,6 +145,10 @@ def extract_goal_data(matches):
     goals_df = pd.DataFrame(goal_rows, columns=GOAL_COLUMNS)
     matches_df = pd.DataFrame(match_rows, columns=MATCH_COLUMNS)
 
+    goals_df["comment"] = goals_df["comment"].map(
+        lambda value: value.strip() if isinstance(value, str) else value
+    )
+
     for column in INTEGER_COLUMNS:
         goals_df[column] = pd.to_numeric(
             goals_df[column], errors="coerce"

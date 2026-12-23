@@ -1,0 +1,655 @@
+{
+  "run_id": "6330e1f1-3500-4266-9a2e-62b73ff547ba",
+  "checked_at": "2026-12-22T17:04:08.744752+00:00",
+  "total_checks": 30,
+  "error_checks": 24,
+  "warning_checks": 6,
+  "total_issues": 14198,
+  "results": [
+    {
+      "check_name": "team_primary_key_missing",
+      "table_name": "dim_team",
+      "severity": "ERROR",
+      "issue_count": 0,
+      "details": {
+        "run_id": "6330e1f1-3500-4266-9a2e-62b73ff547ba",
+        "checked_at": "2026-12-22T17:04:08.744752+00:00",
+        "sample": []
+      },
+      "checked_at": "2026-12-22T17:04:08.744752+00:00"
+    },
+    {
+      "check_name": "team_primary_key_duplicate",
+      "table_name": "dim_team",
+      "severity": "ERROR",
+      "issue_count": 0,
+      "details": {
+        "run_id": "6330e1f1-3500-4266-9a2e-62b73ff547ba",
+        "checked_at": "2026-12-22T17:04:08.744752+00:00",
+        "sample": []
+      },
+      "checked_at": "2026-12-22T17:04:08.744752+00:00"
+    },
+    {
+      "check_name": "team_required_names_missing",
+      "table_name": "dim_team",
+      "severity": "ERROR",
+      "issue_count": 0,
+      "details": {
+        "run_id": "6330e1f1-3500-4266-9a2e-62b73ff547ba",
+        "checked_at": "2026-12-22T17:04:08.744752+00:00",
+        "sample": []
+      },
+      "checked_at": "2026-12-22T17:04:08.744752+00:00"
+    },
+    {
+      "check_name": "venue_primary_key_missing",
+      "table_name": "dim_venue",
+      "severity": "ERROR",
+      "issue_count": 0,
+      "details": {
+        "run_id": "6330e1f1-3500-4266-9a2e-62b73ff547ba",
+        "checked_at": "2026-12-22T17:04:08.744752+00:00",
+        "sample": []
+      },
+      "checked_at": "2026-12-22T17:04:08.744752+00:00"
+    },
+    {
+      "check_name": "venue_primary_key_duplicate",
+      "table_name": "dim_venue",
+      "severity": "ERROR",
+      "issue_count": 0,
+      "details": {
+        "run_id": "6330e1f1-3500-4266-9a2e-62b73ff547ba",
+        "checked_at": "2026-12-22T17:04:08.744752+00:00",
+        "sample": []
+      },
+      "checked_at": "2026-12-22T17:04:08.744752+00:00"
+    },
+    {
+      "check_name": "match_primary_key_missing",
+      "table_name": "fact_match",
+      "severity": "ERROR",
+      "issue_count": 0,
+      "details": {
+        "run_id": "6330e1f1-3500-4266-9a2e-62b73ff547ba",
+        "checked_at": "2026-12-22T17:04:08.744752+00:00",
+        "sample": []
+      },
+      "checked_at": "2026-12-22T17:04:08.744752+00:00"
+    },
+    {
+      "check_name": "match_primary_key_duplicate",
+      "table_name": "fact_match",
+      "severity": "ERROR",
+      "issue_count": 0,
+      "details": {
+        "run_id": "6330e1f1-3500-4266-9a2e-62b73ff547ba",
+        "checked_at": "2026-12-22T17:04:08.744752+00:00",
+        "sample": []
+      },
+      "checked_at": "2026-12-22T17:04:08.744752+00:00"
+    },
+    {
+      "check_name": "match_invalid_league",
+      "table_name": "fact_match",
+      "severity": "ERROR",
+      "issue_count": 0,
+      "details": {
+        "run_id": "6330e1f1-3500-4266-9a2e-62b73ff547ba",
+        "checked_at": "2026-12-22T17:04:08.744752+00:00",
+        "sample": []
+      },
+      "checked_at": "2026-12-22T17:04:08.744752+00:00"
+    },
+    {
+      "check_name": "match_invalid_season",
+      "table_name": "fact_match",
+      "severity": "ERROR",
+      "issue_count": 0,
+      "details": {
+        "run_id": "6330e1f1-3500-4266-9a2e-62b73ff547ba",
+        "checked_at": "2026-12-22T17:04:08.744752+00:00",
+        "sample": []
+      },
+      "checked_at": "2026-12-22T17:04:08.744752+00:00"
+    },
+    {
+      "check_name": "match_same_home_away_team",
+      "table_name": "fact_match",
+      "severity": "ERROR",
+      "issue_count": 0,
+      "details": {
+        "run_id": "6330e1f1-3500-4266-9a2e-62b73ff547ba",
+        "checked_at": "2026-12-22T17:04:08.744752+00:00",
+        "sample": []
+      },
+      "checked_at": "2026-12-22T17:04:08.744752+00:00"
+    },
+    {
+      "check_name": "match_team_foreign_key_invalid",
+      "table_name": "fact_match",
+      "severity": "ERROR",
+      "issue_count": 0,
+      "details": {
+        "run_id": "6330e1f1-3500-4266-9a2e-62b73ff547ba",
+        "checked_at": "2026-12-22T17:04:08.744752+00:00",
+        "sample": []
+      },
+      "checked_at": "2026-12-22T17:04:08.744752+00:00"
+    },
+    {
+      "check_name": "match_venue_foreign_key_invalid",
+      "table_name": "fact_match",
+      "severity": "ERROR",
+      "issue_count": 0,
+      "details": {
+        "run_id": "6330e1f1-3500-4266-9a2e-62b73ff547ba",
+        "checked_at": "2026-12-22T17:04:08.744752+00:00",
+        "sample": []
+      },
+      "checked_at": "2026-12-22T17:04:08.744752+00:00"
+    },
+    {
+      "check_name": "match_negative_score",
+      "table_name": "fact_match",
+      "severity": "ERROR",
+      "issue_count": 0,
+      "details": {
+        "run_id": "6330e1f1-3500-4266-9a2e-62b73ff547ba",
+        "checked_at": "2026-12-22T17:04:08.744752+00:00",
+        "sample": []
+      },
+      "checked_at": "2026-12-22T17:04:08.744752+00:00"
+    },
+    {
+      "check_name": "finished_match_missing_full_time_score",
+      "table_name": "fact_match",
+      "severity": "ERROR",
+      "issue_count": 0,
+      "details": {
+        "run_id": "6330e1f1-3500-4266-9a2e-62b73ff547ba",
+        "checked_at": "2026-12-22T17:04:08.744752+00:00",
+        "sample": []
+      },
+      "checked_at": "2026-12-22T17:04:08.744752+00:00"
+    },
+    {
+      "check_name": "match_kickoff_missing",
+      "table_name": "fact_match",
+      "severity": "WARNING",
+      "issue_count": 0,
+      "details": {
+        "run_id": "6330e1f1-3500-4266-9a2e-62b73ff547ba",
+        "checked_at": "2026-12-22T17:04:08.744752+00:00",
+        "sample": []
+      },
+      "checked_at": "2026-12-22T17:04:08.744752+00:00"
+    },
+    {
+      "check_name": "match_kickoff_invalid",
+      "table_name": "fact_match",
+      "severity": "ERROR",
+      "issue_count": 0,
+      "details": {
+        "run_id": "6330e1f1-3500-4266-9a2e-62b73ff547ba",
+        "checked_at": "2026-12-22T17:04:08.744752+00:00",
+        "sample": []
+      },
+      "checked_at": "2026-12-22T17:04:08.744752+00:00"
+    },
+    {
+      "check_name": "goal_primary_key_missing",
+      "table_name": "fact_goal",
+      "severity": "ERROR",
+      "issue_count": 0,
+      "details": {
+        "run_id": "6330e1f1-3500-4266-9a2e-62b73ff547ba",
+        "checked_at": "2026-12-22T17:04:08.744752+00:00",
+        "sample": []
+      },
+      "checked_at": "2026-12-22T17:04:08.744752+00:00"
+    },
+    {
+      "check_name": "goal_primary_key_duplicate",
+      "table_name": "fact_goal",
+      "severity": "ERROR",
+      "issue_count": 0,
+      "details": {
+        "run_id": "6330e1f1-3500-4266-9a2e-62b73ff547ba",
+        "checked_at": "2026-12-22T17:04:08.744752+00:00",
+        "sample": []
+      },
+      "checked_at": "2026-12-22T17:04:08.744752+00:00"
+    },
+    {
+      "check_name": "goal_match_foreign_key_invalid",
+      "table_name": "fact_goal",
+      "severity": "ERROR",
+      "issue_count": 0,
+      "details": {
+        "run_id": "6330e1f1-3500-4266-9a2e-62b73ff547ba",
+        "checked_at": "2026-12-22T17:04:08.744752+00:00",
+        "sample": []
+      },
+      "checked_at": "2026-12-22T17:04:08.744752+00:00"
+    },
+    {
+      "check_name": "goal_match_team_foreign_key_invalid",
+      "table_name": "fact_goal",
+      "severity": "ERROR",
+      "issue_count": 0,
+      "details": {
+        "run_id": "6330e1f1-3500-4266-9a2e-62b73ff547ba",
+        "checked_at": "2026-12-22T17:04:08.744752+00:00",
+        "sample": []
+      },
+      "checked_at": "2026-12-22T17:04:08.744752+00:00"
+    },
+    {
+      "check_name": "goal_scoring_team_missing",
+      "table_name": "fact_goal",
+      "severity": "WARNING",
+      "issue_count": 220,
+      "details": {
+        "run_id": "6330e1f1-3500-4266-9a2e-62b73ff547ba",
+        "checked_at": "2026-12-22T17:04:08.744752+00:00",
+        "sample": [
+          {
+            "goal_id": 4140,
+            "match_id": 10130,
+            "scoring_team_id": null
+          },
+          {
+            "goal_id": 4380,
+            "match_id": 10173,
+            "scoring_team_id": null
+          },
+          {
+            "goal_id": 25633,
+            "match_id": 24019,
+            "scoring_team_id": null
+          },
+          {
+            "goal_id": 26672,
+            "match_id": 24099,
+            "scoring_team_id": null
+          },
+          {
+            "goal_id": 26899,
+            "match_id": 24118,
+            "scoring_team_id": null
+          },
+          {
+            "goal_id": 26898,
+            "match_id": 24124,
+            "scoring_team_id": null
+          },
+          {
+            "goal_id": 27053,
+            "match_id": 24134,
+            "scoring_team_id": null
+          },
+          {
+            "goal_id": 27054,
+            "match_id": 24134,
+            "scoring_team_id": null
+          },
+          {
+            "goal_id": 27251,
+            "match_id": 24142,
+            "scoring_team_id": null
+          },
+          {
+            "goal_id": 27255,
+            "match_id": 24142,
+            "scoring_team_id": null
+          }
+        ]
+      },
+      "checked_at": "2026-12-22T17:04:08.744752+00:00"
+    },
+    {
+      "check_name": "goal_scoring_team_foreign_key_invalid",
+      "table_name": "fact_goal",
+      "severity": "ERROR",
+      "issue_count": 0,
+      "details": {
+        "run_id": "6330e1f1-3500-4266-9a2e-62b73ff547ba",
+        "checked_at": "2026-12-22T17:04:08.744752+00:00",
+        "sample": []
+      },
+      "checked_at": "2026-12-22T17:04:08.744752+00:00"
+    },
+    {
+      "check_name": "goal_scoring_team_not_in_match",
+      "table_name": "fact_goal",
+      "severity": "ERROR",
+      "issue_count": 0,
+      "details": {
+        "run_id": "6330e1f1-3500-4266-9a2e-62b73ff547ba",
+        "checked_at": "2026-12-22T17:04:08.744752+00:00",
+        "sample": []
+      },
+      "checked_at": "2026-12-22T17:04:08.744752+00:00"
+    },
+    {
+      "check_name": "goal_negative_match_minute",
+      "table_name": "fact_goal",
+      "severity": "ERROR",
+      "issue_count": 0,
+      "details": {
+        "run_id": "6330e1f1-3500-4266-9a2e-62b73ff547ba",
+        "checked_at": "2026-12-22T17:04:08.744752+00:00",
+        "sample": []
+      },
+      "checked_at": "2026-12-22T17:04:08.744752+00:00"
+    },
+    {
+      "check_name": "goal_negative_score_state",
+      "table_name": "fact_goal",
+      "severity": "ERROR",
+      "issue_count": 0,
+      "details": {
+        "run_id": "6330e1f1-3500-4266-9a2e-62b73ff547ba",
+        "checked_at": "2026-12-22T17:04:08.744752+00:00",
+        "sample": []
+      },
+      "checked_at": "2026-12-22T17:04:08.744752+00:00"
+    },
+    {
+      "check_name": "goal_match_league_season_mismatch",
+      "table_name": "fact_goal",
+      "severity": "ERROR",
+      "issue_count": 0,
+      "details": {
+        "run_id": "6330e1f1-3500-4266-9a2e-62b73ff547ba",
+        "checked_at": "2026-12-22T17:04:08.744752+00:00",
+        "sample": []
+      },
+      "checked_at": "2026-12-22T17:04:08.744752+00:00"
+    },
+    {
+      "check_name": "finished_match_goal_count_reconciliation",
+      "table_name": "fact_goal",
+      "severity": "WARNING",
+      "issue_count": 368,
+      "details": {
+        "run_id": "6330e1f1-3500-4266-9a2e-62b73ff547ba",
+        "checked_at": "2026-12-22T17:04:08.744752+00:00",
+        "sample": [
+          {
+            "match_id": 10126,
+            "goal_event_count": 0,
+            "home_goals_ft": 1,
+            "away_goals_ft": 1,
+            "goal_count_matches_score": false
+          },
+          {
+            "match_id": 10128,
+            "goal_event_count": 0,
+            "home_goals_ft": 2,
+            "away_goals_ft": 1,
+            "goal_count_matches_score": false
+          },
+          {
+            "match_id": 10129,
+            "goal_event_count": 0,
+            "home_goals_ft": 1,
+            "away_goals_ft": 2,
+            "goal_count_matches_score": false
+          },
+          {
+            "match_id": 10130,
+            "goal_event_count": 2,
+            "home_goals_ft": 1,
+            "away_goals_ft": 0,
+            "goal_count_matches_score": false
+          },
+          {
+            "match_id": 10124,
+            "goal_event_count": 0,
+            "home_goals_ft": 2,
+            "away_goals_ft": 0,
+            "goal_count_matches_score": false
+          },
+          {
+            "match_id": 10197,
+            "goal_event_count": 1,
+            "home_goals_ft": 2,
+            "away_goals_ft": 0,
+            "goal_count_matches_score": false
+          },
+          {
+            "match_id": 10198,
+            "goal_event_count": 0,
+            "home_goals_ft": 4,
+            "away_goals_ft": 0,
+            "goal_count_matches_score": false
+          },
+          {
+            "match_id": 10200,
+            "goal_event_count": 0,
+            "home_goals_ft": 1,
+            "away_goals_ft": 1,
+            "goal_count_matches_score": false
+          },
+          {
+            "match_id": 10202,
+            "goal_event_count": 1,
+            "home_goals_ft": 2,
+            "away_goals_ft": 1,
+            "goal_count_matches_score": false
+          },
+          {
+            "match_id": 10203,
+            "goal_event_count": 1,
+            "home_goals_ft": 3,
+            "away_goals_ft": 0,
+            "goal_count_matches_score": false
+          }
+        ]
+      },
+      "checked_at": "2026-12-22T17:04:08.744752+00:00"
+    },
+    {
+      "check_name": "finished_match_last_goal_score_reconciliation",
+      "table_name": "fact_goal",
+      "severity": "WARNING",
+      "issue_count": 282,
+      "details": {
+        "run_id": "6330e1f1-3500-4266-9a2e-62b73ff547ba",
+        "checked_at": "2026-12-22T17:04:08.744752+00:00",
+        "sample": [
+          {
+            "match_id": 10126,
+            "home_goals_ft": 1,
+            "away_goals_ft": 1,
+            "last_event_score_matches_ft": false
+          },
+          {
+            "match_id": 10128,
+            "home_goals_ft": 2,
+            "away_goals_ft": 1,
+            "last_event_score_matches_ft": false
+          },
+          {
+            "match_id": 10129,
+            "home_goals_ft": 1,
+            "away_goals_ft": 2,
+            "last_event_score_matches_ft": false
+          },
+          {
+            "match_id": 10124,
+            "home_goals_ft": 2,
+            "away_goals_ft": 0,
+            "last_event_score_matches_ft": false
+          },
+          {
+            "match_id": 10173,
+            "home_goals_ft": 0,
+            "away_goals_ft": 3,
+            "last_event_score_matches_ft": false
+          },
+          {
+            "match_id": 10197,
+            "home_goals_ft": 2,
+            "away_goals_ft": 0,
+            "last_event_score_matches_ft": false
+          },
+          {
+            "match_id": 10198,
+            "home_goals_ft": 4,
+            "away_goals_ft": 0,
+            "last_event_score_matches_ft": false
+          },
+          {
+            "match_id": 10200,
+            "home_goals_ft": 1,
+            "away_goals_ft": 1,
+            "last_event_score_matches_ft": false
+          },
+          {
+            "match_id": 10202,
+            "home_goals_ft": 2,
+            "away_goals_ft": 1,
+            "last_event_score_matches_ft": false
+          },
+          {
+            "match_id": 10203,
+            "home_goals_ft": 3,
+            "away_goals_ft": 0,
+            "last_event_score_matches_ft": false
+          }
+        ]
+      },
+      "checked_at": "2026-12-22T17:04:08.744752+00:00"
+    },
+    {
+      "check_name": "match_attendance_missing",
+      "table_name": "fact_match",
+      "severity": "WARNING",
+      "issue_count": 7220,
+      "details": {
+        "run_id": "6330e1f1-3500-4266-9a2e-62b73ff547ba",
+        "checked_at": "2026-12-22T17:04:08.744752+00:00",
+        "sample": [
+          {
+            "match_id": 10025,
+            "league_shortcut": "bl1",
+            "season_start_year": 2010
+          },
+          {
+            "match_id": 10027,
+            "league_shortcut": "bl1",
+            "season_start_year": 2010
+          },
+          {
+            "match_id": 10029,
+            "league_shortcut": "bl1",
+            "season_start_year": 2010
+          },
+          {
+            "match_id": 10030,
+            "league_shortcut": "bl1",
+            "season_start_year": 2010
+          },
+          {
+            "match_id": 10032,
+            "league_shortcut": "bl1",
+            "season_start_year": 2010
+          },
+          {
+            "match_id": 10033,
+            "league_shortcut": "bl1",
+            "season_start_year": 2010
+          },
+          {
+            "match_id": 10026,
+            "league_shortcut": "bl1",
+            "season_start_year": 2010
+          },
+          {
+            "match_id": 10028,
+            "league_shortcut": "bl1",
+            "season_start_year": 2010
+          },
+          {
+            "match_id": 10041,
+            "league_shortcut": "bl1",
+            "season_start_year": 2010
+          },
+          {
+            "match_id": 10034,
+            "league_shortcut": "bl1",
+            "season_start_year": 2010
+          }
+        ]
+      },
+      "checked_at": "2026-12-22T17:04:08.744752+00:00"
+    },
+    {
+      "check_name": "match_venue_missing",
+      "table_name": "fact_match",
+      "severity": "WARNING",
+      "issue_count": 6108,
+      "details": {
+        "run_id": "6330e1f1-3500-4266-9a2e-62b73ff547ba",
+        "checked_at": "2026-12-22T17:04:08.744752+00:00",
+        "sample": [
+          {
+            "match_id": 10025,
+            "league_shortcut": "bl1",
+            "season_start_year": 2010
+          },
+          {
+            "match_id": 10027,
+            "league_shortcut": "bl1",
+            "season_start_year": 2010
+          },
+          {
+            "match_id": 10029,
+            "league_shortcut": "bl1",
+            "season_start_year": 2010
+          },
+          {
+            "match_id": 10030,
+            "league_shortcut": "bl1",
+            "season_start_year": 2010
+          },
+          {
+            "match_id": 10032,
+            "league_shortcut": "bl1",
+            "season_start_year": 2010
+          },
+          {
+            "match_id": 10033,
+            "league_shortcut": "bl1",
+            "season_start_year": 2010
+          },
+          {
+            "match_id": 10026,
+            "league_shortcut": "bl1",
+            "season_start_year": 2010
+          },
+          {
+            "match_id": 10028,
+            "league_shortcut": "bl1",
+            "season_start_year": 2010
+          },
+          {
+            "match_id": 10041,
+            "league_shortcut": "bl1",
+            "season_start_year": 2010
+          },
+          {
+            "match_id": 10034,
+            "league_shortcut": "bl1",
+            "season_start_year": 2010
+          }
+        ]
+      },
+      "checked_at": "2026-12-22T17:04:08.744752+00:00"
+    }
+  ]
+}
