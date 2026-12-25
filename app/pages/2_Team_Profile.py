@@ -1,61 +1,81 @@
+"""Team Profile: Elo history, win/draw/loss splits, unbeaten streaks and recent form."""
+
 import plotly.express as px
 import streamlit as st
 
 from db import query
-from ui import guard, section, setup, show_table
+from ui import (
+    chart_layout, format_season, guard, polish, section, setup, show_table,
+    team_choices, where_clause,
+)
 
 
 f = setup(
     "Team Profile",
-    "Club-level Elo history, season-by-season performance, scoring timing and top marksmen.",
+    "Club strength over sixteen seasons: Elo trajectory, home and away form, results and unbeaten runs.",
 )
 
 teams = query("SELECT team_id, team_name FROM bundesliga.dim_team ORDER BY team_name")
 guard(teams)
+canonical = team_choices(teams)
 if f["team_id"] is not None:
     team_id = int(f["team_id"])
     team_name = f["team_name"]
 else:
-    team_name = st.selectbox("Select club", teams["team_name"].tolist())
-    team_id = int(teams.loc[teams["team_name"] == team_name, "team_id"].iloc[0])
+    team_name = st.selectbox("Choose a club", sorted(canonical), key="tp_team")
+    team_id = canonical[team_name]
 
-elo = query("""
-    SELECT fm.kickoff_utc::date AS match_date, fm.season_start_year,
-           fm.league_shortcut, er.rating_after AS elo,
-           er.rating_change
+col_where, col_params = where_clause(f, alias="tm")
+ft_where, ft_params = where_clause(f, alias="fm", team=True)
+elo_params = {"team_id": team_id, **ft_params}
+
+current = query(f"""
+    SELECT ROUND(er.rating_after, 1) AS elo,
+           fm.kickoff_utc::date AS match_date
     FROM bundesliga.elo_rating er
     JOIN bundesliga.fact_match fm ON fm.match_id = er.match_id
-    WHERE er.team_id = :team_id
+    WHERE er.team_id = :team_id AND {ft_where}
+    ORDER BY fm.kickoff_utc DESC, fm.match_id DESC
+    LIMIT 1
+""", elo_params)
+guard(current)
+
+elo = query(f"""
+    SELECT fm.kickoff_utc::date AS match_date, fm.season_start_year,
+           fm.league_shortcut, er.rating_after AS elo, er.rating_change
+    FROM bundesliga.elo_rating er
+    JOIN bundesliga.fact_match fm ON fm.match_id = er.match_id
+    WHERE er.team_id = :team_id AND {ft_where}
     ORDER BY fm.kickoff_utc, fm.match_id
-""", {"team_id": team_id})
+""", elo_params)
 guard(elo)
 
 if elo.empty:
-    st.info("No Elo history available for this club.")
+    st.info("No matches or Elo ratings match the active slicers for this club.")
 else:
-    current = float(elo["elo"].iloc[-1])
-    peak = float(elo["elo"].max())
-    k1, k2, k3 = st.columns(3)
-    k1.metric("Latest Elo", f"{current:.1f}")
-    k2.metric("Peak Elo", f"{peak:.1f}")
-    k3.metric("Rating transitions", f"{len(elo):,}")
+    current_elo = float(current.iloc[0]["elo"]) if not current.empty else float(elo["elo"].iloc[-1])
+    peak_elo = float(elo["elo"].max())
+    k1, k2, k3, k4 = st.columns(4)
+    k1.metric("Current Elo Rating", f"{current_elo:.1f}")
+    k2.metric("Peak Elo Rating", f"{peak_elo:.1f}")
+    k3.metric("Matches In View", f"{len(elo):,}")
+    k4.metric("Latest Rating Date", str(current.iloc[0]["match_date"]) if not current.empty else "—")
 
-    section("Elo trajectory", "Every match updates the rating after kickoff, with zero-sum transfers")
+    elo_view = polish(elo)
+    elo_view["Season"] = elo_view["Season"].map(format_season)
+    section(
+        f"{team_name} · Elo rating trajectory",
+        "Post-match Elo rating across the selected seasons and competitions",
+    )
     fig = px.line(
-        elo, x="match_date", y="elo", color="league_shortcut",
-        hover_data=["season_start_year", "rating_change"],
+        elo_view, x="Match Date", y="Elo Rating", color="Competition",
+        hover_data=["Season", "Elo Change"],
     )
+    chart_layout(fig, 360)
     fig.update_traces(line_width=2)
-    fig.update_layout(
-        height=360, paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="rgba(0,0,0,0)",
-        margin=dict(l=8, r=8, t=8, b=8), font=dict(color="#334155", size=11),
-        legend=dict(orientation="h", y=1.02, x=0),
-    )
-    fig.update_yaxes(gridcolor="#E2E8F0", title="Elo rating")
-    fig.update_xaxes(gridcolor="#E2E8F0", title="Match date")
-    st.plotly_chart(fig, use_container_width=True)
+    st.plotly_chart(fig, width="stretch")
 
-season_table = query("""
+season_table = query(f"""
     SELECT fm.league_shortcut, fm.season_start_year,
            COUNT(*)::int AS matches,
            COUNT(*) FILTER (
@@ -80,33 +100,141 @@ season_table = query("""
     LEFT JOIN bundesliga.elo_rating er
       ON er.match_id = fm.match_id AND er.team_id = :team_id
     WHERE fm.is_finished
-      AND (fm.home_team_id = :team_id OR fm.away_team_id = :team_id)
+      AND {ft_where}
     GROUP BY fm.league_shortcut, fm.season_start_year
     ORDER BY fm.season_start_year DESC, fm.league_shortcut
-""", {"team_id": team_id})
+""", elo_params)
 guard(season_table)
-section("Season record", "Points rebuilt from full-time scores and average post-match Elo")
-show_table(season_table, f"team_{team_id}_seasons", height=360)
+if not season_table.empty:
+    season_view = polish(season_table)
+    season_view["Season"] = season_view["Season"].map(format_season)
+    section("Season by season results", "Wins, draws and losses stacked per season with points in the tooltip")
+    wdl_season = season_view.melt(
+        id_vars=["Season", "Competition", "Points", "Average Elo", "Matches"],
+        value_vars=["Wins", "Draws", "Losses"], var_name="Outcome", value_name="Matches Played",
+    )
+    fig = px.bar(
+        wdl_season, x="Season", y="Matches Played", color="Outcome", barmode="stack",
+        color_discrete_map={"Wins": "#16A34A", "Draws": "#94A3B8", "Losses": "#EF4444"},
+        hover_data=["Points", "Average Elo", "Competition"],
+    )
+    chart_layout(fig, 380, x_angle=-35, bottom=90)
+    st.plotly_chart(fig, width="stretch")
 
-home_away = query("""
-    SELECT match_role,
+home_away = query(f"""
+    SELECT tm.match_role,
            COUNT(*)::int AS matches,
-           COUNT(*) FILTER (WHERE result = 'WIN')::int AS wins,
-           COUNT(*) FILTER (WHERE result = 'DRAW')::int AS draws,
-           COUNT(*) FILTER (WHERE result = 'LOSS')::int AS losses,
-           SUM(points)::int AS points,
-           ROUND(AVG(goals_scored), 2) AS goals_per_match,
-           ROUND(AVG(goals_conceded), 2) AS goals_conceded_per_match
-    FROM bundesliga.fact_team_match
-    WHERE team_id = :team_id AND result <> 'UNKNOWN'
-    GROUP BY match_role
-    ORDER BY match_role
-""", {"team_id": team_id})
+           COUNT(*) FILTER (WHERE tm.result = 'WIN')::int AS wins,
+           COUNT(*) FILTER (WHERE tm.result = 'DRAW')::int AS draws,
+           COUNT(*) FILTER (WHERE tm.result = 'LOSS')::int AS losses,
+           SUM(tm.points)::int AS points,
+           ROUND(AVG(tm.points), 2) AS points_per_match,
+           ROUND(AVG(tm.goals_scored), 2) AS goals_per_match,
+           ROUND(AVG(tm.goals_conceded), 2) AS goals_conceded_per_match
+    FROM bundesliga.fact_team_match tm
+    WHERE tm.team_id = :team_id AND tm.result <> 'UNKNOWN' AND {col_where}
+    GROUP BY tm.match_role
+    ORDER BY tm.match_role
+""", {"team_id": team_id, **col_params})
 guard(home_away)
-section("Home vs away record", "Results and scoring rates split by match role")
-show_table(home_away, f"team_{team_id}_home_away", height=190)
 
-recent = query("""
+section("Home versus away record", "Results and points split by venue — shown as interactive charts")
+if not home_away.empty:
+    ha = polish(home_away)
+    totals = {
+        "Wins": int(ha["Wins"].sum()),
+        "Draws": int(ha["Draws"].sum()),
+        "Losses": int(ha["Losses"].sum()),
+    }
+    completed = sum(totals.values())
+    k1, k2, k3, k4 = st.columns(4)
+    k1.metric("Wins", totals["Wins"], delta=f"{totals['Wins'] / max(completed, 1):.1%} of matches")
+    k2.metric("Draws", totals["Draws"], delta=f"{totals['Draws'] / max(completed, 1):.1%} of matches")
+    k3.metric("Losses", totals["Losses"], delta=f"{totals['Losses'] / max(completed, 1):.1%} of matches")
+    k4.metric("Points Per Match", f"{ha['Points'].sum() / max(completed, 1):.2f}")
+
+    left, right = st.columns(2)
+    with left:
+        wdl_melted = ha.melt(
+            id_vars="Venue", value_vars=["Wins", "Draws", "Losses"],
+            var_name="Outcome", value_name="Result Count",
+        )
+        fig = px.bar(
+            wdl_melted, x="Venue", y="Result Count", color="Outcome", barmode="stack",
+            color_discrete_map={"Wins": "#16A34A", "Draws": "#94A3B8", "Losses": "#EF4444"},
+        )
+        chart_layout(fig, 340)
+        st.plotly_chart(fig, width="stretch")
+    with right:
+        fig = px.bar(
+            ha, x="Venue", y="Points Per Match", color="Venue",
+            color_discrete_map={"Home": "#16A34A", "Away": "#2563EB"},
+            text="Points Per Match",
+            hover_data=["Points", "Goals Per Match", "Goals Conceded Per Match", "Matches"],
+        )
+        chart_layout(fig, 340, legend=False, top=58)
+        fig.update_traces(texttemplate="%{text:.2f}", textposition="outside", textfont=dict(size=11))
+        fig.update_yaxes(range=[0, max(float(ha["Points Per Match"].max()) * 1.3, 3)])
+        st.plotly_chart(fig, width="stretch")
+
+    section("Win, draw and loss statistics", "Overall result distribution across the selected slice")
+    wdl_summary = px.pie(
+        names=list(totals), values=list(totals.values()),
+        color=list(totals),
+        color_discrete_map={"Wins": "#16A34A", "Draws": "#94A3B8", "Losses": "#EF4444"},
+        hole=0.55,
+    )
+    chart_layout(wdl_summary, 320)
+    st.plotly_chart(wdl_summary, width="stretch")
+
+streaks = query(f"""
+    WITH ordered AS (
+        SELECT tm.match_id, tm.kickoff_utc, tm.result,
+               ROW_NUMBER() OVER (ORDER BY tm.kickoff_utc, tm.match_id) AS rn,
+               ROW_NUMBER() OVER (ORDER BY tm.kickoff_utc, tm.match_id)
+                 - ROW_NUMBER() OVER (
+                     PARTITION BY (tm.result <> 'LOSS')
+                     ORDER BY tm.kickoff_utc, tm.match_id
+                   ) AS island
+        FROM bundesliga.fact_team_match tm
+        WHERE tm.team_id = :team_id AND tm.result <> 'UNKNOWN' AND {col_where}
+    ),
+    runs AS (
+        SELECT island, COUNT(*)::int AS streak,
+               MIN(kickoff_utc)::date AS start_date,
+               MAX(kickoff_utc)::date AS end_date
+        FROM ordered
+        WHERE result <> 'LOSS'
+        GROUP BY island
+    )
+    SELECT streak, start_date, end_date
+    FROM runs
+    ORDER BY streak DESC, end_date DESC
+    LIMIT 10
+""", {"team_id": team_id, **col_params})
+guard(streaks)
+
+section("Longest unbeaten streak", "Consecutive matches without defeat found with gaps-and-islands SQL")
+if not streaks.empty:
+    best = streaks.iloc[0]
+    k1, k2, k3 = st.columns(3)
+    k1.metric("Longest Unbeaten Run", f"{int(best['streak'])} matches")
+    k2.metric("Run Started", str(best["start_date"]))
+    k3.metric("Run Ended", str(best["end_date"]))
+    streak_view = polish(streaks).sort_values("Matches", ascending=True)
+    fig = px.bar(
+        streak_view, x="Matches", y="Streak Start", orientation="h",
+        color="Matches", color_continuous_scale=["#BBF7D0", "#15803D"],
+        hover_data=["Streak End"],
+    )
+    chart_layout(fig, 330, legend=False, left=130, right=60)
+    fig.update_layout(coloraxis_showscale=False)
+    fig.update_traces(text=streak_view["Matches"], textposition="outside", textfont=dict(size=10))
+    st.plotly_chart(fig, width="stretch")
+else:
+    st.info("No completed matches match the active slicers.")
+
+recent = query(f"""
     SELECT tm.kickoff_utc::date AS match_date,
            tm.league_shortcut,
            tm.matchday,
@@ -117,61 +245,58 @@ recent = query("""
            tm.points
     FROM bundesliga.fact_team_match tm
     JOIN bundesliga.dim_team opponent ON opponent.team_id = tm.opponent_team_id
-    WHERE tm.team_id = :team_id AND tm.result <> 'UNKNOWN'
+    WHERE tm.team_id = :team_id AND tm.result <> 'UNKNOWN' AND {col_where}
     ORDER BY tm.kickoff_utc DESC, tm.match_id DESC
     LIMIT 10
-""", {"team_id": team_id})
+""", {"team_id": team_id, **col_params})
 guard(recent)
-section("Last 10 results", "Most recent finished matches across both competitions")
+section("Last ten matches", "Most recent results across the selected slice")
 show_table(recent, f"team_{team_id}_last_10", height=360)
 
-minute_buckets = query("""
+minute_buckets = query(f"""
     SELECT ((COALESCE(g.minute, 0) / 15) * 15) AS minute_bucket,
            COUNT(*) FILTER (WHERE g.scoring_team_id = :team_id) AS team_goals,
-           COUNT(*) FILTER (WHERE g.scoring_team_id IS DISTINCT FROM :team_id) AS opponent_goals,
-           COUNT(*) FILTER (WHERE g.is_penalty AND g.scoring_team_id = :team_id) AS penalties
+           COUNT(*) FILTER (WHERE g.scoring_team_id IS DISTINCT FROM :team_id) AS opponent_goals
     FROM bundesliga.fact_goal g
     JOIN bundesliga.fact_match fm ON fm.match_id = g.match_id
-    WHERE fm.is_finished
-      AND (fm.home_team_id = :team_id OR fm.away_team_id = :team_id)
+    WHERE fm.is_finished AND {ft_where}
     GROUP BY 1
     ORDER BY 1
-""", {"team_id": team_id})
+""", elo_params)
 guard(minute_buckets)
-section("Scoring by 15-minute interval", "Goals scored and conceded by the club across the match clock")
+section("Scoring by 15-minute interval", "Goals scored and conceded across the match clock")
 if not minute_buckets.empty:
-    melted = minute_buckets.melt(
-        id_vars="minute_bucket",
-        value_vars=["team_goals", "opponent_goals"],
-        var_name="side", value_name="goals",
+    melted = polish(minute_buckets).melt(
+        id_vars="Minute Interval", value_vars=["Club Goals", "Opponent Goals"],
+        var_name="Side", value_name="Goals",
     )
     fig = px.bar(
-        melted, x="minute_bucket", y="goals", color="side", barmode="group",
-        color_discrete_map={"team_goals": "#16A34A", "opponent_goals": "#EF4444"},
+        melted, x="Minute Interval", y="Goals", color="Side", barmode="group",
+        color_discrete_map={"Club Goals": "#16A34A", "Opponent Goals": "#EF4444"},
     )
-    fig.update_layout(
-        height=320, paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="rgba(0,0,0,0)",
-        margin=dict(l=8, r=8, t=8, b=8), font=dict(color="#334155", size=11),
-        legend=dict(orientation="h", y=1.02, x=0),
-    )
-    fig.update_xaxes(gridcolor="#E2E8F0", title="Minute bucket")
-    fig.update_yaxes(gridcolor="#E2E8F0", title="Goals")
-    st.plotly_chart(fig, use_container_width=True)
+    chart_layout(fig, 320)
+    fig.update_xaxes(title="Match Minute")
+    st.plotly_chart(fig, width="stretch")
 
-scorers = query("""
+scorers = query(f"""
     SELECT COALESCE(g.scorer_name, 'Unknown') AS scorer,
            COUNT(*)::int AS goals,
-           COUNT(*) FILTER (WHERE g.is_penalty)::int AS penalties,
-           COUNT(*) FILTER (WHERE g.is_own_goal)::int AS own_goals,
-           MIN(fm.season_start_year) AS first_season,
-           MAX(fm.season_start_year) AS last_season
+           COUNT(*) FILTER (WHERE g.is_penalty)::int AS penalties
     FROM bundesliga.fact_goal g
     JOIN bundesliga.fact_match fm ON fm.match_id = g.match_id
-    WHERE g.scoring_team_id = :team_id
+    WHERE g.scoring_team_id = :team_id AND {ft_where}
     GROUP BY 1
     ORDER BY goals DESC, scorer
-    LIMIT 15
-""", {"team_id": team_id})
+    LIMIT 12
+""", elo_params)
 guard(scorers)
-section("Club top scorers", "Goals attributed to the club in fact_goal")
-show_table(scorers, f"team_{team_id}_scorers", height=340)
+section("Leading club goalscorers", "Goals attributed to the club in the selected slice")
+if not scorers.empty:
+    sc = polish(scorers).sort_values("Goals", ascending=True)
+    fig = px.bar(
+        sc, x="Goals", y="Scorer", orientation="h",
+        hover_data=["Penalties"], text="Goals",
+    )
+    chart_layout(fig, 400, legend=False, left=170, right=56)
+    fig.update_traces(marker_color="#16A34A", textposition="outside", textfont=dict(size=10))
+    st.plotly_chart(fig, width="stretch")

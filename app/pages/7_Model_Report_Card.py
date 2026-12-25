@@ -1,14 +1,18 @@
+"""Model Report Card: honest train/test metrics, calibration and predicted-versus-actual diagnostics."""
+
 import plotly.express as px
 import plotly.graph_objects as go
 import streamlit as st
 
 from db import query
-from ui import guard, section, setup, show_table
+from ui import (
+    chart_layout, guard, polish, section, setup, show_table, team_scope_note, where_clause,
+)
 
 
-setup(
+f = setup(
     "Model Report Card",
-    "Honest 2010–2018 training / 2019–2025 untouched test evaluation, calibration and fitted parameters.",
+    "Honest 2010–2018 training and 2019–2025 untouched test evaluation: Brier score, log loss, accuracy and calibration.",
     badge="NO LEAKAGE · MULTI-CLASS BRIER",
 )
 
@@ -22,84 +26,232 @@ metrics = query("""
 """)
 guard(metrics)
 if metrics.empty:
-    st.info("No model metrics loaded. Run `python -m src.pipeline --mode full`.")
+    st.info("No stored model metrics are loaded. Run the full pipeline first.")
     st.stop()
 
 test = metrics.loc[metrics["data_split"] == "TEST"].set_index("model_name")
 elo_brier = float(test.loc["ELO_DAVIDSON", "brier_score"])
 base_brier = float(test.loc["HISTORICAL_BASELINE", "brier_score"])
-improvement = (base_brier - elo_brier) / base_brier * 100
-k1, k2, k3, k4 = st.columns(4)
-k1.metric("Test Brier (Elo)", f"{elo_brier:.4f}")
-k2.metric("Test Brier (baseline)", f"{base_brier:.4f}")
-k3.metric("Brier improvement", f"{improvement:.1f}%", delta="vs expanding H/D/A baseline")
-k4.metric("Test accuracy", f"{float(test.loc['ELO_DAVIDSON', 'accuracy']):.1%}")
+elo_logloss = float(test.loc["ELO_DAVIDSON", "log_loss"])
+base_logloss = float(test.loc["HISTORICAL_BASELINE", "log_loss"])
+elo_accuracy = float(test.loc["ELO_DAVIDSON", "accuracy"])
+base_accuracy = float(test.loc["HISTORICAL_BASELINE", "accuracy"])
 
-section("Train / test comparison", "Davidson three-outcome Elo vs strictly earlier historical frequencies")
-show_table(metrics, "model_metrics", height=220)
+k1, k2, k3, k4, k5, k6 = st.columns(6)
+k1.metric("Test Brier · Elo", f"{elo_brier:.4f}", delta=f"{(base_brier - elo_brier) / base_brier * 100:.1f}% better")
+k2.metric("Test Brier · Baseline", f"{base_brier:.4f}")
+k3.metric("Test Log Loss · Elo", f"{elo_logloss:.4f}", delta=f"{(base_logloss - elo_logloss) / base_logloss * 100:.1f}% better")
+k4.metric("Test Log Loss · Baseline", f"{base_logloss:.4f}")
+k5.metric("Prediction Accuracy · Elo", f"{elo_accuracy:.1%}", delta=f"+{(elo_accuracy - base_accuracy) * 100:.1f} pts")
+k6.metric("Prediction Accuracy · Baseline", f"{base_accuracy:.1%}")
 
-cal = query("""
-    SELECT model_name, outcome, probability_bin, matches,
-           ROUND(mean_predicted_prob::numeric, 4) AS mean_predicted_prob,
-           ROUND(observed_frequency::numeric, 4) AS observed_frequency,
-           ROUND(absolute_gap::numeric, 4) AS absolute_gap
-    FROM bundesliga.calibration_bins
-    ORDER BY outcome, probability_bin
-""")
+metric_view = polish(metrics)
+long_metrics = metric_view.melt(
+    id_vars=["Model", "Evaluation Split", "Matches"],
+    value_vars=["Brier Score", "Log Loss", "Accuracy"],
+    var_name="Metric", value_name="Value",
+)
+section("Elo model performance versus baseline", "Brier score, log loss and prediction accuracy on training and untouched test seasons")
+fig = px.bar(
+    long_metrics, x="Metric", y="Value", color="Model", barmode="group",
+    color_discrete_map={"Elo Model": "#16A34A", "Historical Baseline": "#94A3B8"},
+    text="Value", hover_data=["Evaluation Split", "Matches"],
+    facet_col="Evaluation Split",
+)
+chart_layout(fig, 360, top=60)
+fig.update_traces(texttemplate="%{text:.3f}", textposition="outside", textfont=dict(size=9))
+st.plotly_chart(fig, width="stretch")
+show_table(metrics, "model_metrics", height=200)
+
+where, params = where_clause(f, alias="fm", team=True)
+live_metrics = query(f"""
+    WITH p AS (
+        SELECT bp.actual,
+               bp.elo_home_probability AS eh, bp.elo_draw_probability AS ed, bp.elo_away_probability AS ea,
+               bp.baseline_home_probability AS bh, bp.baseline_draw_probability AS bd, bp.baseline_away_probability AS ba
+        FROM bundesliga.backtest_predictions bp
+        JOIN bundesliga.fact_match fm ON fm.match_id = bp.match_id
+        WHERE fm.is_finished AND {where}
+    ),
+    scores AS (
+        SELECT
+            COUNT(*)::int AS matches,
+            AVG(POWER(eh - (actual = 0)::int, 2) + POWER(ed - (actual = 1)::int, 2)
+                + POWER(ea - (actual = 2)::int, 2)) AS elo_brier,
+            -AVG(LN(GREATEST(
+                CASE actual WHEN 0 THEN eh WHEN 1 THEN ed ELSE ea END, 0.000000001
+            ))) AS elo_logloss,
+            AVG((
+                CASE WHEN eh >= ed AND eh >= ea THEN 0 WHEN ed >= ea THEN 1 ELSE 2 END = actual
+            )::int) AS elo_accuracy,
+            AVG(POWER(bh - (actual = 0)::int, 2) + POWER(bd - (actual = 1)::int, 2)
+                + POWER(ba - (actual = 2)::int, 2)) AS base_brier,
+            -AVG(LN(GREATEST(
+                CASE actual WHEN 0 THEN bh WHEN 1 THEN bd ELSE ba END, 0.000000001
+            ))) AS base_logloss,
+            AVG((
+                CASE WHEN bh >= bd AND bh >= ba THEN 0 WHEN bd >= ba THEN 1 ELSE 2 END = actual
+            )::int) AS base_accuracy
+        FROM p
+    )
+    SELECT 'Elo Model' AS model, matches,
+           ROUND(elo_brier::numeric, 4) AS brier_score,
+           ROUND(elo_logloss::numeric, 4) AS log_loss,
+           ROUND(elo_accuracy::numeric, 4) AS accuracy
+    FROM scores
+    UNION ALL
+    SELECT 'Historical Baseline' AS model, matches,
+           ROUND(base_brier::numeric, 4) AS brier_score,
+           ROUND(base_logloss::numeric, 4) AS log_loss,
+           ROUND(base_accuracy::numeric, 4) AS accuracy
+    FROM scores
+""", params)
+guard(live_metrics)
+team_scope_note(f, "filtered to the active slicers")
+
+if not live_metrics.empty and int(live_metrics.iloc[0]["matches"]) > 0:
+    section("Performance on the active slice", "Metrics recomputed on the test predictions matching the sidebar slicers")
+    live_view = polish(live_metrics).melt(
+        id_vars="Model", value_vars=["Brier Score", "Log Loss", "Accuracy"],
+        var_name="Metric", value_name="Value",
+    )
+    fig = px.bar(
+        live_view, x="Metric", y="Value", color="Model", barmode="group",
+        color_discrete_map={"Elo Model": "#16A34A", "Historical Baseline": "#94A3B8"},
+        text="Value",
+    )
+    chart_layout(fig, 340, top=60)
+    fig.update_traces(texttemplate="%{text:.3f}", textposition="outside", textfont=dict(size=9))
+    st.plotly_chart(fig, width="stretch")
+
+cal = query(f"""
+    WITH outcomes AS (
+        SELECT v.outcome, v.actual_code, v.match_code, v.pred
+        FROM bundesliga.backtest_predictions bp
+        JOIN bundesliga.fact_match fm ON fm.match_id = bp.match_id
+        CROSS JOIN LATERAL (
+            VALUES (0, 'Home Win', bp.actual, bp.elo_home_probability),
+                   (1, 'Draw', bp.actual, bp.elo_draw_probability),
+                   (2, 'Away Win', bp.actual, bp.elo_away_probability)
+        ) AS v(actual_code, outcome, match_code, pred)
+        WHERE fm.is_finished AND {where}
+    )
+    SELECT outcome,
+           (FLOOR(pred * 10) / 10)::text || ' - ' || (FLOOR(pred * 10) / 10 + 0.1)::text AS probability_bin,
+           ROUND(AVG(pred)::numeric, 4) AS mean_predicted_prob,
+           ROUND(AVG((match_code = actual_code)::int)::numeric, 4) AS observed_frequency,
+           COUNT(*)::int AS matches
+    FROM outcomes
+    GROUP BY outcome, FLOOR(pred * 10) / 10
+    HAVING COUNT(*) >= 10
+    ORDER BY outcome, FLOOR(pred * 10) / 10
+""", params)
 guard(cal)
-section("Reliability diagram", "Ten equal-width bins per outcome on the untouched 2019–2025 test window")
+section("Calibration curve", "Reliability diagram on the active slice — predicted probability against observed frequency")
 if not cal.empty:
+    cal_view = polish(cal)
     fig = px.scatter(
-        cal, x="mean_predicted_prob", y="observed_frequency",
-        color="outcome", size="matches", hover_data=["probability_bin", "absolute_gap"],
-        color_discrete_map={
-            "HOME_WIN": "#16A34A", "DRAW": "#64748B", "AWAY_WIN": "#EF4444",
-        },
+        cal_view, x="Predicted Probability", y="Observed Frequency",
+        color="Outcome", size="Matches", hover_data=["Probability Bin"],
+        color_discrete_map={"Home Win": "#16A34A", "Draw": "#64748B", "Away Win": "#EF4444"},
     )
     fig.add_trace(go.Scatter(
         x=[0, 1], y=[0, 1], mode="lines",
         line=dict(color="#0F172A", dash="dash", width=1.5),
         name="Perfect calibration",
     ))
-    fig.update_layout(
-        height=400, paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="rgba(0,0,0,0)",
-        margin=dict(l=8, r=8, t=8, b=8), font=dict(color="#334155", size=11),
-        legend=dict(orientation="h", y=1.02, x=0),
-    )
-    fig.update_xaxes(gridcolor="#E2E8F0", title="Mean predicted probability")
-    fig.update_yaxes(gridcolor="#E2E8F0", title="Observed frequency")
-    st.plotly_chart(fig, use_container_width=True)
-    show_table(cal, "calibration_bins", height=340)
+    chart_layout(fig, 420)
+    fig.update_xaxes(title="Predicted Probability")
+    fig.update_yaxes(title="Observed Frequency")
+    st.plotly_chart(fig, width="stretch")
+    show_table(cal, "calibration_bins", height=320)
 
-params = query("""
+actual_vs_pred = query(f"""
+    WITH p AS (
+        SELECT bp.actual,
+               bp.elo_home_probability AS eh, bp.elo_draw_probability AS ed, bp.elo_away_probability AS ea,
+               bp.baseline_home_probability AS bh, bp.baseline_draw_probability AS bd, bp.baseline_away_probability AS ba
+        FROM bundesliga.backtest_predictions bp
+        JOIN bundesliga.fact_match fm ON fm.match_id = bp.match_id
+        WHERE fm.is_finished AND {where}
+    )
+    SELECT 'Home Win' AS outcome,
+           ROUND(AVG(eh)::numeric, 4) AS elo_predicted,
+           ROUND(AVG(bh)::numeric, 4) AS baseline_predicted,
+           ROUND(AVG((actual = 0)::int)::numeric, 4) AS actual_share
+    FROM p
+    UNION ALL
+    SELECT 'Draw' AS outcome,
+           ROUND(AVG(ed)::numeric, 4), ROUND(AVG(bd)::numeric, 4),
+           ROUND(AVG((actual = 1)::int)::numeric, 4)
+    FROM p
+    UNION ALL
+    SELECT 'Away Win' AS outcome,
+           ROUND(AVG(ea)::numeric, 4), ROUND(AVG(ba)::numeric, 4),
+           ROUND(AVG((actual = 2)::int)::numeric, 4)
+    FROM p
+""", params)
+guard(actual_vs_pred)
+section("Predicted probability versus actual results", "Average predicted probabilities compared with the share of outcomes that really happened")
+if not actual_vs_pred.empty:
+    pred_view = polish(actual_vs_pred).melt(
+        id_vars="Outcome",
+        value_vars=["Elo Predicted", "Baseline Predicted", "Actual Share"],
+        var_name="Series", value_name="Share",
+    )
+    fig = px.bar(
+        pred_view, x="Outcome", y="Share", color="Series", barmode="group",
+        text="Share",
+        color_discrete_map={
+            "Elo Predicted": "#16A34A", "Baseline Predicted": "#94A3B8", "Actual Share": "#0F172A",
+        },
+    )
+    chart_layout(fig, 360, top=60)
+    fig.update_traces(texttemplate="%{text:.1%}", textposition="outside", textfont=dict(size=9))
+    fig.update_yaxes(title="Probability / Share")
+    st.plotly_chart(fig, width="stretch")
+
+params_table = query("""
     SELECT param_key, ROUND(param_value::numeric, 6) AS param_value, notes, fitted_at
     FROM bundesliga.model_params
     ORDER BY param_key
 """)
-guard(params)
-section("Fitted parameters", "All parameters estimated on 2010–2018 only; test seasons were never used for fitting")
-show_table(params, "model_params", height=360)
+guard(params_table)
+section("Fitted parameters", "Estimated exclusively on the 2010–2018 training seasons; test seasons were never used for fitting")
+show_table(params_table, "model_params", height=360)
 
 peaks = query("""
     SELECT e.team_id, dt.team_name,
            ROUND(e.rating_after, 1) AS peak_elo,
            fm.kickoff_utc::date AS achieved_date,
-           fm.league_shortcut, fm.season_start_year, fm.match_id
+           fm.league_shortcut, fm.season_start_year
     FROM bundesliga.elo_rating e
     JOIN bundesliga.fact_match fm ON fm.match_id = e.match_id
     JOIN bundesliga.dim_team dt ON dt.team_id = e.team_id
+    WHERE (CAST(:team_id AS integer) IS NULL OR e.team_id = :team_id)
     ORDER BY e.rating_after DESC, fm.kickoff_utc
     LIMIT 10
-""")
+""", {"team_id": f["team_id"]})
 guard(peaks)
-section("Top 10 Elo peaks in history", "Highest post-match ratings across all 16 seasons")
-show_table(peaks, "elo_peaks", height=320)
+section("Highest Elo ratings ever reached", "Top ten post-match ratings across all sixteen seasons")
+if not peaks.empty:
+    pk = polish(peaks).sort_values("Peak Elo", ascending=True)
+    pk["Season"] = pk["Season"].map(lambda y: f"{int(y)}/{str(int(y) + 1)[-2:]}")
+    fig = px.bar(
+        pk, x="Peak Elo", y="Club", orientation="h",
+        color="Peak Elo", color_continuous_scale=["#BBF7D0", "#15803D"],
+        hover_data=["Date Reached", "Season", "Competition"],
+    )
+    chart_layout(fig, 400, legend=False, left=190, right=64)
+    fig.update_layout(coloraxis_showscale=False)
+    fig.update_traces(text=pk["Peak Elo"].round(1), textposition="outside", textfont=dict(size=10))
+    st.plotly_chart(fig, width="stretch")
 
 st.markdown(
     '<div class="block"><b>Leakage controls</b><br>'
     '<span style="color:#475569;font-size:.86rem;">'
     'Simultaneous kickoffs resolve against the same pre-kickoff rating state; '
-    'promoted clubs are seeded to the incumbent Bundesliga average; K-factor, home advantage, '
+    'promoted clubs are seeded to the incumbent Bundesliga average; the K-factor, home advantage, '
     'Davidson nu and Poisson coefficients are fitted exclusively on 2010–2018. '
     'The 2019–2025 backtest is evaluated once, untouched, and verified by pytest.'
     '</span></div>',

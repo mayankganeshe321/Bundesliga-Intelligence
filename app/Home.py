@@ -1,18 +1,21 @@
+"""Overview landing page: warehouse KPIs, Elo leaders, goal trends and latest table."""
+
 import plotly.express as px
 import streamlit as st
 
-from db import has_error, query
-from ui import guard, section, setup, show_table, where_clause
+from db import query
+from ui import (
+    chart_layout, format_season, guard, polish, section, setup, show_table, where_clause,
+)
 
 
 f = setup(
     "Match Intelligence Overview",
-    "Sixteen seasons of Bundesliga and 2. Bundesliga, rebuilt from raw API data into an audited PostgreSQL warehouse.",
-    badge="LIVE WAREHOUSE · 2010–2025",
+    "Sixteen seasons of Bundesliga and 2. Bundesliga, rebuilt from cached API data into an audited SQL warehouse.",
+    badge="LIVE SQL WAREHOUSE · 2010–2025",
 )
 
-where, params = where_clause(f)
-
+where, params = where_clause(f, team=True)
 summary = query(f"""
     SELECT COUNT(*) AS matches,
            COUNT(*) FILTER (WHERE fm.is_finished) AS finished,
@@ -23,59 +26,65 @@ summary = query(f"""
 """, params)
 teams = query("SELECT COUNT(*) AS teams FROM bundesliga.dim_team")
 quality = query("""
-    SELECT COUNT(*) FILTER (WHERE severity = 'ERROR' AND issue_count > 0) AS errors,
-           COUNT(*) FILTER (WHERE severity = 'WARNING' AND issue_count > 0) AS warnings,
+    SELECT COUNT(*) FILTER (WHERE severity = 'ERROR' AND NOT passed) AS errors,
+           COUNT(*) FILTER (WHERE severity = 'WARN' AND NOT passed) AS warnings,
            COUNT(*) AS checks
     FROM bundesliga.dq_results
+    WHERE run_id = (SELECT MAX(run_id) FROM bundesliga.dq_results)
 """)
-
 for df in (summary, teams, quality):
     guard(df)
 
 s = summary.iloc[0]
 q = quality.iloc[0]
 k1, k2, k3, k4, k5, k6 = st.columns(6)
-k1.metric("Matches", f"{int(s['matches']):,}")
-k2.metric("Finished", f"{int(s['finished']):,}")
-k3.metric("Goals", f"{int(s['goals']):,}")
-k4.metric("League-Seasons", f"{int(s['league_seasons'])}")
-k5.metric("Clubs", f"{int(teams.iloc[0]['teams'])}")
-k6.metric("DQ Errors", f"{int(q['errors'])}",
+k1.metric("Matches In View", f"{int(s['matches']):,}")
+k2.metric("Completed Matches", f"{int(s['finished']):,}")
+k3.metric("Goals Scored", f"{int(s['goals']):,}")
+k4.metric("League Seasons", f"{int(s['league_seasons'])}")
+k5.metric("Clubs Tracked", f"{int(teams.iloc[0]['teams'])}")
+k6.metric("Failed Critical Checks", f"{int(q['errors'])}",
           delta=f"{int(q['checks'])} checks · {int(q['warnings'])} warnings",
           delta_color="inverse" if int(q["errors"]) == 0 else "normal")
 
 st.divider()
 
-section("Latest Elo standings", "Pre-kickoff Elo rating average from the final matchday in the warehouse")
+section("Strongest clubs by Elo", "Average post-match Elo rating in the latest season matching the active slice")
 elo_leaders = query("""
     SELECT dt.team_name, fm.league_shortcut, fm.season_start_year,
            ROUND(AVG(er.rating_after), 1) AS elo_rating
     FROM bundesliga.elo_rating er
     JOIN bundesliga.dim_team dt ON dt.team_id = er.team_id
     JOIN bundesliga.fact_match fm ON fm.match_id = er.match_id
-    WHERE fm.season_start_year = (SELECT MAX(season_start_year) FROM bundesliga.fact_match)
+    WHERE fm.season_start_year = (
+        SELECT MAX(season_start_year) FROM bundesliga.fact_match
+        WHERE (:league = 'ALL' OR league_shortcut = :league)
+    )
       AND (:league = 'ALL' OR fm.league_shortcut = :league)
+      AND (CAST(:matchday AS smallint) IS NULL OR fm.matchday <= :matchday)
+      AND (CAST(:team_id AS integer) IS NULL OR er.team_id = :team_id)
     GROUP BY dt.team_name, fm.league_shortcut, fm.season_start_year
     ORDER BY elo_rating DESC
     LIMIT 12
-""", {"league": f["league"]})
+""", {
+    "league": f["league"],
+    "matchday": None if f["matchday"] == "ALL" else int(f["matchday"]),
+    "team_id": f["team_id"],
+})
 guard(elo_leaders)
 if not elo_leaders.empty:
+    data = polish(elo_leaders)
     fig = px.bar(
-        elo_leaders, x="elo_rating", y="team_name", orientation="h",
-        color="elo_rating", color_continuous_scale=["#BAE6FD", "#1D4ED8"],
-        hover_data=["league_shortcut", "season_start_year"],
+        data, x="Elo Rating", y="Club", orientation="h",
+        color="Elo Rating", color_continuous_scale=["#BAE6FD", "#1D4ED8"],
+        hover_data=["Competition", "Season"],
     )
-    fig.update_layout(
-        height=400, yaxis={"categoryorder": "total ascending"},
-        paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="rgba(0,0,0,0)",
-        margin=dict(l=8, r=8, t=8, b=8), coloraxis_showscale=False,
-        font=dict(color="#334155", size=11),
-    )
-    fig.update_xaxes(gridcolor="#E2E8F0", title="Elo rating")
-    st.plotly_chart(fig, use_container_width=True)
+    chart_layout(fig, 420, legend=False, left=190, right=64)
+    fig.update_layout(yaxis={"categoryorder": "total ascending"}, coloraxis_showscale=False)
+    fig.update_traces(text=data["Elo Rating"].round(1), textposition="outside")
+    st.plotly_chart(fig, width="stretch")
 
-section("Goals per season", "Total goals across both competitions by season")
+section("Goals across seasons", "Total goals by season for the selected competition and club")
 goal_trend = query("""
     SELECT fm.season_start_year,
            COUNT(*) FILTER (WHERE fm.league_shortcut = 'bl1') AS bl1_matches,
@@ -84,55 +93,60 @@ goal_trend = query("""
            ROUND(AVG(fm.home_goals_ft + fm.away_goals_ft), 2) AS goals_per_match
     FROM bundesliga.fact_match fm
     WHERE fm.is_finished AND (:league = 'ALL' OR fm.league_shortcut = :league)
+      AND (CAST(:matchday AS smallint) IS NULL OR fm.matchday <= :matchday)
+      AND (CAST(:team_id AS integer) IS NULL OR fm.home_team_id = :team_id OR fm.away_team_id = :team_id)
     GROUP BY fm.season_start_year
     ORDER BY fm.season_start_year
-""", {"league": f["league"]})
+""", {
+    "league": f["league"],
+    "matchday": None if f["matchday"] == "ALL" else int(f["matchday"]),
+    "team_id": f["team_id"],
+})
 guard(goal_trend)
 if not goal_trend.empty:
-    fig = px.line(
-        goal_trend, x="season_start_year", y="goals", markers=True,
-        hover_data=["goals_per_match", "bl1_matches", "bl2_matches"],
-    )
+    data = polish(goal_trend)
+    data["Season"] = data["Season"].map(format_season)
+    fig = px.line(data, x="Season", y="Goals", markers=True, hover_data=["Goals Per Match"])
+    chart_layout(fig, 320, legend=False)
     fig.update_traces(line_color="#16A34A", line_width=3, marker_size=7)
-    fig.update_layout(
-        height=320, paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="rgba(0,0,0,0)",
-        margin=dict(l=8, r=8, t=8, b=8), font=dict(color="#334155", size=11),
-    )
-    fig.update_xaxes(gridcolor="#E2E8F0", title="Season start year")
-    fig.update_yaxes(gridcolor="#E2E8F0", title="Goals")
-    st.plotly_chart(fig, use_container_width=True)
+    st.plotly_chart(fig, width="stretch")
 
-section("Latest published table", "Computed standings from the warehouse mart")
 latest_season = query("""
     SELECT MAX(season_start_year) AS season FROM bundesliga.mart_standings
     WHERE (:league = 'ALL' OR league_shortcut = :league)
 """, {"league": f["league"]})
 guard(latest_season)
 if latest_season.empty or latest_season.iloc[0]["season"] is None:
-    st.info("Standings mart is empty. Run the pipeline to publish standings.")
-    st.stop()
-season_val = int(latest_season.iloc[0]["season"])
-standings = query("""
-    SELECT position, dt.team_name, played,
-           won AS wins, drawn AS draws, lost AS losses,
-           goals_for, goals_against, goal_difference AS goal_diff, points
-    FROM bundesliga.mart_standings ms
-    JOIN bundesliga.dim_team dt ON dt.team_id = ms.team_id
-    WHERE season_start_year = :season AND (:league = 'ALL' OR league_shortcut = :league)
-    ORDER BY league_shortcut, position
-""", {"season": season_val, "league": f["league"]})
-guard(standings)
-show_table(standings, "latest_standings")
+    st.info("Final standings are not published yet.")
+else:
+    season_val = int(latest_season.iloc[0]["season"])
+    standings = query("""
+        SELECT ms.position, dt.team_name, ms.played,
+               ms.won, ms.drawn, ms.lost,
+               ms.goals_for, ms.goals_against, ms.goal_difference, ms.points
+        FROM bundesliga.mart_standings ms
+        JOIN bundesliga.dim_team dt ON dt.team_id = ms.team_id
+        WHERE ms.season_start_year = :season
+          AND (:league = 'ALL' OR ms.league_shortcut = :league)
+          AND (CAST(:team_id AS integer) IS NULL OR ms.team_id = :team_id)
+        ORDER BY ms.league_shortcut, ms.position
+    """, {"season": season_val, "league": f["league"], "team_id": f["team_id"]})
+    guard(standings)
+    section(
+        f"Final table · {format_season(season_val)}",
+        "Official standings reconstructed from match results in the warehouse",
+    )
+    show_table(standings, "final_standings", height=520)
 
-section("Explore the intelligence layers")
+section("Explore the intelligence layers", "Seven analyst workspaces driven by the same SQL warehouse")
 pages = [
-    ("1 · Time Machine Table", "Rebuild any table at any matchday with rolling form."),
-    ("2 · Team Profile", "Elo trajectory, season splits and goal-minute heatmap."),
-    ("3 · Match Predictor", "Three-way Davidson probabilities and Poisson goal forecast."),
-    ("4 · Title Race", "10,000-run Monte Carlo title, top-4 and relegation odds."),
-    ("5 · Home Advantage", "Home/draw/away splits, COVID season and late drama."),
-    ("6 · Data Health", "ETL run log, 47 quality checks and documented warnings."),
-    ("7 · Model Report Card", "Honest 2019–2025 backtest, calibration and fitted parameters."),
+    ("01 · Time Machine Table", "Rebuild any historical table at any matchday."),
+    ("02 · Team Profile", "Elo trajectory, splits, streaks and form."),
+    ("03 · Match Predictor", "Win, draw and loss odds plus scoreline heatmap."),
+    ("04 · Title & Relegation Race", "10,000-run Monte Carlo season projections."),
+    ("05 · Home Advantage Lab", "Home, draw and away trends through COVID."),
+    ("06 · Data Health", "Pipeline runs, quality checks and validation."),
+    ("07 · Model Report Card", "Honest backtest, calibration and diagnostics."),
 ]
 cols = st.columns(4)
 for idx, (name, desc) in enumerate(pages):

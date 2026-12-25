@@ -1,23 +1,37 @@
+"""Time Machine Table: rebuild the standings as of any matchday from finished matches."""
+
 import plotly.express as px
 import streamlit as st
 
 from db import query
-from ui import guard, section, setup, show_table
+from ui import (
+    chart_layout, format_season, guard, polish, section, setup, show_table,
+    sync_matchday_to_sidebar, team_scope_note,
+)
 
 
 f = setup(
     "Time Machine Table",
-    "Rebuild the league table at any historical matchday directly from finished match rows — no stored snapshots.",
+    "Reconstruct the exact league standings at any matchday directly from finished match results.",
 )
 
-league = f["league"] if f["league"] != "ALL" else st.selectbox("Competition", ["bl1", "bl2"])
+if f["league"] != "ALL":
+    league = f["league"]
+else:
+    chosen = st.selectbox("Choose competition", ["Bundesliga 1", "Bundesliga 2"], key="tm_league")
+    league = {"Bundesliga 1": "bl1", "Bundesliga 2": "bl2"}[chosen]
+league_label = "Bundesliga 1" if league == "bl1" else "Bundesliga 2"
+
 season = f["season"] if f["season"] != "ALL" else st.selectbox(
-    "Season", list(range(2025, 2009, -1))
+    "Choose season", list(range(2025, 2009, -1)),
+    format_func=format_season, key="tm_season",
 )
+initial_md = int(f["matchday"]) if f["matchday"] != "ALL" else 34
 matchday = st.slider(
-    "Cut-off matchday", 1, 34,
-    int(f["matchday"]) if f["matchday"] != "ALL" else 34,
+    "Cut-off matchday", 1, 34, initial_md,
+    key="tm_slider", on_change=sync_matchday_to_sidebar,
 )
+team_scope_note(f, "full standings remain visible; the selected club is highlighted")
 
 table = query("""
     WITH per_team AS (
@@ -66,25 +80,42 @@ table = query("""
 guard(table)
 
 section(
-    f"{league.upper()} {season} — table after matchday {matchday}",
-    "Points, goal difference and recent form (newest first) computed on the fly from PostgreSQL",
+    f"{league_label} · {format_season(season)} · after matchday {matchday}",
+    "Standings, goal difference and recent form computed live from the match warehouse",
 )
 if table.empty:
     st.info("No matches found for this combination.")
 else:
+    k1, k2, k3, k4 = st.columns(4)
+    leader = table.iloc[0]
+    k1.metric("Leading Club", leader["team_name"], delta=f"{int(leader['points'])} points")
+    k2.metric("Matches Played", f"{int(table['played'].iloc[0])} per club")
+    k3.metric("Goals Scored", f"{int(table['goals_for'].sum()):,}")
+    k4.metric("Average Goals Per Match", f"{table['goals_for'].sum() / max(table['played'].sum(), 1):.2f}")
+
     show_table(table, f"table_{league}_{season}_md{matchday}", height=560)
+
+    data = polish(table)
+    ordered = data.sort_values("Points", ascending=True)
     fig = px.bar(
-        table.sort_values("points", ascending=True),
-        x="points", y="team_name", orientation="h",
-        color="goal_diff", color_continuous_scale=["#FCA5A5", "#E2E8F0", "#4ADE80"],
-        text="points",
+        ordered, x="Points", y="Club", orientation="h",
+        color="Goal Difference", color_continuous_scale=["#FCA5A5", "#E2E8F0", "#4ADE80"],
+        text="Points", hover_data=["Played", "Wins", "Draws", "Losses", "Goals For", "Goals Against"],
     )
-    fig.update_layout(
-        height=520, yaxis={"categoryorder": "total ascending"},
-        paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="rgba(0,0,0,0)",
-        margin=dict(l=8, r=8, t=8, b=8), font=dict(color="#334155", size=11),
-        coloraxis_showscale=False,
+    chart_layout(fig, 520, legend=False, left=190, right=60)
+    fig.update_layout(yaxis={"categoryorder": "total ascending"}, coloraxis_showscale=False)
+    fig.update_traces(textposition="outside", textfont=dict(size=10))
+    st.plotly_chart(fig, width="stretch")
+
+    section("Results breakdown by club", "Wins, draws and losses stacked for every club at this cut-off")
+    wdl = polish(table).sort_values("Points", ascending=False)
+    wdl_melted = wdl.melt(
+        id_vars="Club", value_vars=["Wins", "Draws", "Losses"],
+        var_name="Outcome", value_name="Matches",
     )
-    fig.update_traces(textposition="outside")
-    fig.update_xaxes(gridcolor="#E2E8F0", title="Points")
-    st.plotly_chart(fig, use_container_width=True)
+    fig = px.bar(
+        wdl_melted, x="Club", y="Matches", color="Outcome", barmode="stack",
+        color_discrete_map={"Wins": "#16A34A", "Draws": "#94A3B8", "Losses": "#EF4444"},
+    )
+    chart_layout(fig, 460, x_angle=-45, bottom=120, left=56)
+    st.plotly_chart(fig, width="stretch")
