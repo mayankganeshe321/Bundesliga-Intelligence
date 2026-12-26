@@ -19,7 +19,9 @@ def get_database_url():
         raise EnvironmentError(
             "DATABASE_URL is missing. Copy .env.example to .env and set it."
         )
-    return url.replace("postgresql+psycopg2://", "postgresql://")
+    return url.replace("postgresql+psycopg2://", "postgresql://").replace(
+        "postgresql+pg8000://", "postgresql://"
+    )
 
 
 def connect():

@@ -13,19 +13,60 @@ PROJECT_ROOT = Path(__file__).resolve().parents[1]
 load_dotenv(PROJECT_ROOT / ".env")
 
 
+def _candidate_urls(url: str) -> list[str]:
+    """Return driver URL candidates, preferring the configured one."""
+    candidates = [url]
+    if url.startswith("postgresql+psycopg2://"):
+        pg8000_url = url.replace(
+            "postgresql+psycopg2://", "postgresql+pg8000://", 1
+        )
+        candidates.append(pg8000_url)
+    elif url.startswith("postgresql://"):
+        base = url[len("postgresql://"):]
+        candidates = [
+            f"postgresql+psycopg2://{base}",
+            f"postgresql+pg8000://{base}",
+        ]
+    return candidates
+
+
 @st.cache_resource
+def _get_engine_cached(url: str):
+    last_error = None
+    for candidate in _candidate_urls(url):
+        try:
+            engine = create_engine(candidate, pool_pre_ping=True)
+            with engine.connect() as connection:
+                connection.execute(text("SELECT 1"))
+            return engine, ""
+        except Exception as error:
+            last_error = error
+            continue
+    return None, str(last_error)
+
+
 def get_engine():
     url = os.getenv("DATABASE_URL")
     if not url:
+        st.session_state.pop("_db_last_error", None)
         return None
-    return create_engine(url, pool_pre_ping=True)
+    engine, error = _get_engine_cached(url)
+    if engine is None:
+        st.session_state["_db_last_error"] = error
+        return None
+    st.session_state.pop("_db_last_error", None)
+    return engine
 
 
 @st.cache_data(ttl=300)
 def query(sql: str, params: dict | None = None) -> pd.DataFrame:
     engine = get_engine()
     if engine is None:
-        return pd.DataFrame()
+        message = st.session_state.get(
+            "_db_last_error",
+            "DATABASE_URL is missing from .env or no working DB driver is available.",
+        )
+        return pd.DataFrame({"error": [message]})
     try:
         with engine.connect() as connection:
             return pd.read_sql(text(sql), connection, params=params)
@@ -40,10 +81,8 @@ def has_error(df: pd.DataFrame) -> bool:
 def database_status() -> str:
     engine = get_engine()
     if engine is None:
-        return "DATABASE_URL is missing from .env"
-    try:
-        with engine.connect() as connection:
-            connection.execute(text("SELECT 1"))
-        return ""
-    except Exception as error:
-        return str(error)
+        return st.session_state.get(
+            "_db_last_error",
+            "DATABASE_URL is missing from .env or no working DB driver is available.",
+        )
+    return ""

@@ -148,6 +148,9 @@ def main():
         database_url = database_url.replace(
             "postgresql+psycopg2://",
             "postgresql://",
+        ).replace(
+            "postgresql+pg8000://",
+            "postgresql://",
         )
         connection = psycopg2.connect(database_url)
     else:
