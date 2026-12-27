@@ -12,7 +12,7 @@ from ui import (
 f = setup(
     "Match Intelligence Overview",
     "Sixteen seasons of Bundesliga and 2. Bundesliga, rebuilt from cached API data into an audited SQL warehouse.",
-    badge="LIVE SQL WAREHOUSE · 2010–2025",
+    badge="LIVE SQL WAREHOUSE - 2010-2025",
 )
 
 where, params = where_clause(f, team=True)
@@ -44,8 +44,57 @@ k3.metric("Goals Scored", f"{int(s['goals']):,}")
 k4.metric("League Seasons", f"{int(s['league_seasons'])}")
 k5.metric("Clubs Tracked", f"{int(teams.iloc[0]['teams'])}")
 k6.metric("Failed Critical Checks", f"{int(q['errors'])}",
-          delta=f"{int(q['checks'])} checks · {int(q['warnings'])} warnings",
+          delta=f"{int(q['checks'])} checks - {int(q['warnings'])} warnings",
           delta_color="inverse" if int(q["errors"]) == 0 else "normal")
+
+st.divider()
+
+section("Season winner predictor (latest season in DB)", "Checks latest available season and shows title winner / projected winner from simulation snapshot.")
+latest_season_row = query("SELECT MAX(season_start_year) AS season FROM bundesliga.fact_match")
+guard(latest_season_row)
+latest_season = int(latest_season_row.iloc[0]["season"])
+for lg, lg_label in [("bl1", "Bundesliga 1"), ("bl2", "Bundesliga 2")]:
+    season_status = query("""
+        SELECT COUNT(*)::int AS total, COUNT(*) FILTER (WHERE is_finished)::int AS finished,
+               COUNT(*) FILTER (WHERE is_finished AND home_goals_ft IS NOT NULL AND away_goals_ft IS NOT NULL)::int AS scored
+        FROM bundesliga.fact_match
+        WHERE league_shortcut=:league AND season_start_year=:season
+    """, {"league": lg, "season": latest_season})
+    if season_status.empty:
+        continue
+    total = int(season_status.iloc[0]["total"])
+    finished = int(season_status.iloc[0]["finished"])
+    winner = query("""
+        SELECT dt.team_name, ms.points, ms.goal_difference, ms.played
+        FROM bundesliga.mart_standings ms
+        JOIN bundesliga.dim_team dt ON dt.team_id=ms.team_id
+        WHERE ms.league_shortcut=:league AND ms.season_start_year=:season
+        ORDER BY ms.position
+        LIMIT 1
+    """, {"league": lg, "season": latest_season})
+    sim_winner = query("""
+        SELECT dt.team_name, ROUND((sr.p_title*100)::numeric,2) AS title_pct, sr.expected_points, sr.as_of_matchday, sr.n_sims
+        FROM bundesliga.sim_results sr
+        JOIN bundesliga.dim_team dt ON dt.team_id=sr.team_id
+        WHERE sr.league_shortcut=:league AND sr.season_start_year=:season
+          AND sr.as_of_matchday = (SELECT MAX(as_of_matchday) FROM bundesliga.sim_results WHERE league_shortcut=:league AND season_start_year=:season)
+        ORDER BY sr.p_title DESC, sr.expected_points DESC
+        LIMIT 1
+    """, {"league": lg, "season": latest_season})
+    c1, c2, c3, c4 = st.columns(4)
+    c1.metric(f"{lg_label} {format_season(latest_season)} status", "Completed" if finished == total and total > 0 else "In progress")
+    c2.metric("Matches finished", f"{finished}/{total}")
+    if not winner.empty:
+        c3.metric("Season leader / winner (standings)", str(winner.iloc[0]["team_name"]))
+        c4.metric("Points (GD)", f"{int(winner.iloc[0]['points'])} ({int(winner.iloc[0]['goal_difference']):+d})")
+    elif not sim_winner.empty:
+        c3.metric("Projected winner (simulation)", str(sim_winner.iloc[0]["team_name"]))
+        c4.metric("Title probability", f"{float(sim_winner.iloc[0]['title_pct']):.1f}%")
+    else:
+        c3.metric("Winner in DB", "Not available")
+        c4.metric("Prediction", "Not available")
+    if not sim_winner.empty:
+        st.caption(f"{lg_label} {format_season(latest_season)} simulation (matchday {int(sim_winner.iloc[0]['as_of_matchday'])}, {int(sim_winner.iloc[0]['n_sims']):,} runs): {sim_winner.iloc[0]['team_name']} title {float(sim_winner.iloc[0]['title_pct']):.1f}%, expected points {float(sim_winner.iloc[0]['expected_points']):.1f}.")
 
 st.divider()
 
@@ -111,15 +160,15 @@ if not goal_trend.empty:
     fig.update_traces(line_color="#16A34A", line_width=3, marker_size=7)
     st.plotly_chart(fig, width="stretch")
 
-latest_season = query("""
+latest_season_table = query("""
     SELECT MAX(season_start_year) AS season FROM bundesliga.mart_standings
     WHERE (:league = 'ALL' OR league_shortcut = :league)
 """, {"league": f["league"]})
-guard(latest_season)
-if latest_season.empty or latest_season.iloc[0]["season"] is None:
+guard(latest_season_table)
+if latest_season_table.empty or latest_season_table.iloc[0]["season"] is None:
     st.info("Final standings are not published yet.")
 else:
-    season_val = int(latest_season.iloc[0]["season"])
+    season_val = int(latest_season_table.iloc[0]["season"])
     standings = query("""
         SELECT ms.position, dt.team_name, ms.played,
                ms.won, ms.drawn, ms.lost,
@@ -133,20 +182,20 @@ else:
     """, {"season": season_val, "league": f["league"], "team_id": f["team_id"]})
     guard(standings)
     section(
-        f"Final table · {format_season(season_val)}",
+        f"Final table - {format_season(season_val)}",
         "Official standings reconstructed from match results in the warehouse",
     )
     show_table(standings, "final_standings", height=520)
 
 section("Explore the intelligence layers", "Seven analyst workspaces driven by the same SQL warehouse")
 pages = [
-    ("01 · Time Machine Table", "Rebuild any historical table at any matchday."),
-    ("02 · Team Profile", "Elo trajectory, splits, streaks and form."),
-    ("03 · Match Predictor", "Win, draw and loss odds plus scoreline heatmap."),
-    ("04 · Title & Relegation Race", "10,000-run Monte Carlo season projections."),
-    ("05 · Home Advantage Lab", "Home, draw and away trends through COVID."),
-    ("06 · Data Health", "Pipeline runs, quality checks and validation."),
-    ("07 · Model Report Card", "Honest backtest, calibration and diagnostics."),
+    ("01 - Time Machine Table", "Rebuild any historical table at any matchday."),
+    ("02 - Team Profile", "Elo trajectory, splits, streaks and form."),
+    ("03 - Match Predictor", "Win, draw and loss odds plus scoreline heatmap."),
+    ("04 - Title & Relegation Race", "10,000-run Monte Carlo season projections."),
+    ("05 - Home Advantage Lab", "Home, draw and away trends through COVID."),
+    ("06 - Data Health", "Pipeline runs, quality checks and validation."),
+    ("07 - Model Report Card", "Honest backtest, calibration and diagnostics."),
 ]
 cols = st.columns(4)
 for idx, (name, desc) in enumerate(pages):

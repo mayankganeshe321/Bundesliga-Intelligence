@@ -5,15 +5,54 @@ import streamlit as st
 
 from db import query
 from ui import (
-    chart_layout, guard, polish, section, setup, show_table, where_clause,
+    chart_layout, format_season, guard, polish, section, setup, show_table, where_clause,
 )
 
 
 f = setup(
     "Match Predictor",
     "Win, draw and loss probabilities plus a full scoreline probability heatmap from the fitted Elo and goal model.",
-    badge="MODEL INFERENCE · SQL ONLY",
+    badge="MODEL INFERENCE - SQL ONLY",
 )
+
+section("Season winner predictor (latest season in DB)", "Checks latest DB season and shows winner/leader plus simulation projection.")
+latest_season_row = query("SELECT MAX(season_start_year) AS season FROM bundesliga.fact_match")
+guard(latest_season_row)
+latest_season = int(latest_season_row.iloc[0]["season"])
+for lg, lg_label in [("bl1", "Bundesliga 1"), ("bl2", "Bundesliga 2")]:
+    season_status = query("""
+        SELECT COUNT(*)::int AS total, COUNT(*) FILTER (WHERE is_finished)::int AS finished
+        FROM bundesliga.fact_match WHERE league_shortcut=:league AND season_start_year=:season
+    """, {"league": lg, "season": latest_season})
+    if season_status.empty:
+        continue
+    total = int(season_status.iloc[0]["total"]); finished = int(season_status.iloc[0]["finished"])
+    winner = query("""
+        SELECT dt.team_name, ms.points, ms.goal_difference
+        FROM bundesliga.mart_standings ms JOIN bundesliga.dim_team dt ON dt.team_id=ms.team_id
+        WHERE ms.league_shortcut=:league AND ms.season_start_year=:season
+        ORDER BY ms.position LIMIT 1
+    """, {"league": lg, "season": latest_season})
+    sim_winner = query("""
+        SELECT dt.team_name, ROUND((sr.p_title*100)::numeric,2) AS title_pct, sr.expected_points, sr.as_of_matchday, sr.n_sims
+        FROM bundesliga.sim_results sr JOIN bundesliga.dim_team dt ON dt.team_id=sr.team_id
+        WHERE sr.league_shortcut=:league AND sr.season_start_year=:season
+          AND sr.as_of_matchday = (SELECT MAX(as_of_matchday) FROM bundesliga.sim_results WHERE league_shortcut=:league AND season_start_year=:season)
+        ORDER BY sr.p_title DESC, sr.expected_points DESC LIMIT 1
+    """, {"league": lg, "season": latest_season})
+    c1,c2,c3,c4 = st.columns(4)
+    c1.metric(f"{lg_label} {format_season(latest_season)}", "Completed" if total>0 and finished==total else "In progress")
+    c2.metric("Finished matches", f"{finished}/{total}")
+    if not winner.empty:
+        c3.metric("Winner / leader (standings)", str(winner.iloc[0]["team_name"]))
+        c4.metric("Points (GD)", f"{int(winner.iloc[0]['points'])} ({int(winner.iloc[0]['goal_difference']):+d})")
+    elif not sim_winner.empty:
+        c3.metric("Projected winner (model)", str(sim_winner.iloc[0]["team_name"]))
+        c4.metric("Title probability", f"{float(sim_winner.iloc[0]['title_pct']):.1f}%")
+    if not sim_winner.empty:
+        st.caption(f"{lg_label} projection: {sim_winner.iloc[0]['team_name']} | title {float(sim_winner.iloc[0]['title_pct']):.1f}% | expected points {float(sim_winner.iloc[0]['expected_points']):.1f} | MD {int(sim_winner.iloc[0]['as_of_matchday'])} | {int(sim_winner.iloc[0]['n_sims']):,} sims")
+
+st.divider()
 
 base_where, base_params = where_clause(f, alias="fm")
 cutoff_row = query(f"""
@@ -103,7 +142,7 @@ p = prediction.iloc[0]
 home_bonus = p["adjusted_diff"] - (p["home_elo"] - p["away_elo"])
 section(
     f"{home} at home versus {away}",
-    f"Elo as of {str(cutoff)[:10] if cutoff else 'latest match'} · {p['home_elo']:.1f} vs {p['away_elo']:.1f} · home advantage +{home_bonus:.0f} Elo points",
+    f"Elo as of {str(cutoff)[:10] if cutoff else 'latest match'} - {p['home_elo']:.1f} vs {p['away_elo']:.1f} - home advantage +{home_bonus:.0f} Elo points",
 )
 k1, k2, k3, k4, k5 = st.columns(5)
 k1.metric(f"{home} win probability", f"{p['home_win_pct']:.1f}%")

@@ -312,33 +312,51 @@ def db_conn():
     conn.close()
 
 
+def _fetchall(conn, query, params=None):
+    cur = conn.cursor()
+    if params is None:
+        cur.execute(query)
+    else:
+        cur.execute(query, params)
+    rows = cur.fetchall()
+    cur.close()
+    return rows
+
+
+def _fetchone(conn, query, params=None):
+    cur = conn.cursor()
+    if params is None:
+        cur.execute(query)
+    else:
+        cur.execute(query, params)
+    row = cur.fetchone()
+    cur.close()
+    return row
+
+
 def test_database_quality_results_have_no_error_failures(db_conn):
-    with db_conn.cursor() as cur:
-        cur.execute(
-            "SELECT COUNT(*) FROM bundesliga.dq_results "
-            "WHERE run_id = (SELECT MAX(run_id) FROM bundesliga.dq_results) "
-            "AND severity = 'ERROR' AND NOT passed"
-        )
-        assert cur.fetchone()[0] == 0
-        cur.execute("SELECT COUNT(*) FROM bundesliga.dq_results")
-        assert cur.fetchone()[0] >= 12
+    row = _fetchone(
+        db_conn,
+        "SELECT COUNT(*) FROM bundesliga.dq_results "
+        "WHERE run_id = (SELECT MAX(run_id) FROM bundesliga.dq_results) "
+        "AND severity = 'ERROR' AND NOT passed",
+    )
+    assert row[0] == 0
+    row = _fetchone(db_conn, "SELECT COUNT(*) FROM bundesliga.dq_results")
+    assert row[0] >= 12
 
 
 def test_database_test_metrics_beat_baseline(db_conn):
-    with db_conn.cursor() as cur:
-        cur.execute(
-            "SELECT model_name, brier_score FROM bundesliga.model_metrics "
-            "WHERE data_split = 'TEST'"
-        )
-        scores = dict(cur.fetchall())
+    rows = _fetchall(
+        db_conn,
+        "SELECT model_name, brier_score FROM bundesliga.model_metrics "
+        "WHERE data_split = 'TEST'",
+    )
+    scores = dict(rows)
     assert scores["ELO_DAVIDSON"] < scores["HISTORICAL_BASELINE"]
 
 
 def test_database_model_and_mart_row_counts(db_conn):
-    with db_conn.cursor() as cur:
-        cur.execute("SELECT COUNT(*) FROM bundesliga.sim_results")
-        assert cur.fetchone()[0] == 2448
-        cur.execute("SELECT COUNT(*) FROM bundesliga.mart_elo_latest")
-        assert cur.fetchone()[0] == 55
-        cur.execute("SELECT COUNT(*) FROM bundesliga.elo_rating")
-        assert cur.fetchone()[0] == 19584
+    assert _fetchone(db_conn, "SELECT COUNT(*) FROM bundesliga.sim_results")[0] == 2448
+    assert _fetchone(db_conn, "SELECT COUNT(*) FROM bundesliga.mart_elo_latest")[0] == 55
+    assert _fetchone(db_conn, "SELECT COUNT(*) FROM bundesliga.elo_rating")[0] == 19584

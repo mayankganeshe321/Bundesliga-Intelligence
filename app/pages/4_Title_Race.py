@@ -1,6 +1,7 @@
 """Title Race & Relegation Race: Monte Carlo season projections across matchdays."""
 
 import plotly.express as px
+import plotly.graph_objects as go
 import streamlit as st
 
 from db import query
@@ -12,8 +13,8 @@ from ui import (
 
 f = setup(
     "Title Race & Relegation Race",
-    "10,000 vectorised Monte Carlo simulations show how title, top-four and relegation odds evolve after every matchday.",
-    badge="10,000 RUNS · MONTE CARLO",
+    "10,000 Monte Carlo simulations (vectorized Poisson goals + Elo) show title, top-4 and relegation probabilities after every matchday.",
+    badge="10,000 RUNS - MONTE CARLO",
 )
 
 options = query("""
@@ -80,69 +81,72 @@ sim = query("""
 """, {"league": league, "season": int(season)})
 guard(sim)
 
-snapshot = sim.loc[sim["as_of_matchday"] == matchday].sort_values("title_pct", ascending=False)
+snapshot = sim.loc[sim["as_of_matchday"] == matchday].copy()
 if snapshot.empty:
     st.info("No simulation snapshot exists for this cut-off.")
     st.stop()
+snapshot = snapshot.sort_values(["title_pct", "top4_pct", "expected_points"], ascending=False)
 
 k1, k2, k3, k4 = st.columns(4)
-k1.metric("Title Favourite", snapshot.iloc[0]["team_name"],
-          delta=f"{snapshot.iloc[0]['title_pct']:.1f}% title")
-k2.metric("Cut-off Matchday", matchday)
-k3.metric("Simulations Per Scenario", f"{int(snapshot.iloc[0]['n_sims']):,}")
-k4.metric("Top Four Probability Sum", f"{snapshot['top4_pct'].sum():.1f}%")
+k1.metric("Title Favourite", snapshot.iloc[0]["team_name"])
+k2.metric("Title Probability (Favourite)", f"{float(snapshot.iloc[0]['title_pct']):.1f}%")
+k3.metric("Cut-off Matchday", int(matchday))
+k4.metric("Simulations Per Scenario", f"{int(snapshot.iloc[0]['n_sims']):,}")
 
-for metric, title, subtitle, color in [
-    ("title_pct", "Title probability line chart",
-     "Chance of finishing first across matchdays for the leading contenders", "#16A34A"),
-    ("top4_pct", "Top four probability line chart",
-     "Chance of finishing in the UEFA Champions League places across matchdays", "#2563EB"),
-    ("relegation_pct", "Relegation probability line chart",
-     "Chance of finishing in the bottom three across matchdays", "#DC2626"),
-]:
-    top_teams = snapshot.sort_values(metric, ascending=False).head(8)["team_name"].tolist()
-    if f["team_id"] is not None and f["team_name"] not in top_teams:
-        top_teams.append(f["team_name"])
-    trend = polish(sim.loc[sim["team_name"].isin(top_teams)])
-    col_name = {"title_pct": "Title Probability %",
-                "top4_pct": "Top Four Probability %",
-                "relegation_pct": "Relegation Probability %"}[metric]
-    section(f"{league_label} · {format_season(season)} · {title}", subtitle)
-    fig = px.line(
-        trend, x="Matchday", y=col_name, color="Club", markers=True,
-        hover_data=["Expected Final Points"],
-        color_discrete_sequence=[color, "#0EA5E9", "#F59E0B", "#8B5CF6",
-                                 "#14B8A6", "#EC4899", "#64748B", "#84CC16"],
-    )
-    chart_layout(fig, 390, top=92)
-    fig.update_traces(line_width=2.2)
-    fig.update_yaxes(title="Probability (%)")
-    if f["team_id"] is not None:
-        for trace in fig.data:
-            if trace.name != f["team_name"]:
-                trace.opacity = 0.45
-    st.plotly_chart(fig, width="stretch")
+section(
+    f"{league_label} - {format_season(season)} - Race snapshot (after matchday {matchday})",
+    "Easy view: who is most likely to win title / finish top-4 / face relegation at this cut-off.",
+)
+
+# Clean grouped-bar snapshot (more readable than dense multi-line chart)
+top = snapshot.head(10).copy()
+top = top.sort_values("title_pct", ascending=True)
+fig = go.Figure()
+fig.add_trace(go.Bar(y=top["team_name"], x=top["title_pct"], orientation="h", name="Title %", marker_color="#16A34A", text=top["title_pct"].round(1), textposition="outside"))
+fig.add_trace(go.Bar(y=top["team_name"], x=top["top4_pct"], orientation="h", name="Top 4 %", marker_color="#2563EB", text=top["top4_pct"].round(1), textposition="outside"))
+fig.add_trace(go.Bar(y=top["team_name"], x=top["relegation_pct"], orientation="h", name="Relegation %", marker_color="#DC2626", text=top["relegation_pct"].round(1), textposition="outside"))
+fig.update_layout(barmode="group", height=520, margin=dict(l=170, r=50, t=30, b=40), legend=dict(orientation="h", y=1.08, x=0), paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="rgba(0,0,0,0)")
+fig.update_xaxes(title="Probability (%)", range=[0, max(100, float(top[["title_pct","top4_pct","relegation_pct"]].max().max()) * 1.15)], gridcolor="#E2E8F0")
+fig.update_yaxes(title="Club", gridcolor="#E2E8F0")
+st.plotly_chart(fig, width="stretch")
+
+# Trend chart (formatted, limited teams)
+focus_options = snapshot["team_name"].tolist()
+default_focus = snapshot.head(6)["team_name"].tolist()
+if f.get("team_id") is not None and f["team_name"] in focus_options and f["team_name"] not in default_focus:
+    default_focus = default_focus[:5] + [f["team_name"]]
+focus = st.multiselect("Teams to show in trend chart", focus_options, default=default_focus, key="tr_focus")
+
+metric_label = st.selectbox("Trend metric", ["Title Probability %", "Top 4 Probability %", "Relegation Probability %"], key="tr_metric")
+metric_col = {"Title Probability %": "title_pct", "Top 4 Probability %": "top4_pct", "Relegation Probability %": "relegation_pct"}[metric_label]
+trend = sim[sim["team_name"].isin(focus)].copy() if focus else sim[sim["team_name"].isin(default_focus)].copy()
+trend = polish(trend)
+section(f"Probability trend across matchdays ({metric_label})", "Line trend is filtered to selected teams so it stays readable.")
+fig = px.line(trend, x="Matchday", y=metric_label, color="Club", markers=True, hover_data=["Expected Final Points"])
+chart_layout(fig, 420, top=70)
+fig.update_yaxes(title="Probability (%)", rangemode="tozero")
+fig.update_xaxes(dtick=2)
+st.plotly_chart(fig, width="stretch")
 
 points_view = polish(snapshot).sort_values("Expected Final Points", ascending=True)
-section("Expected final points", f"Mean points at the end of the season after matchday {matchday}")
+section("Expected final points", f"Mean simulated final points after matchday {matchday} (10,000 simulations).")
 fig = px.bar(
     points_view, x="Expected Final Points", y="Club", orientation="h",
     color="Expected Final Points", color_continuous_scale=["#FEF08A", "#16A34A"],
     hover_data=["Title Probability %", "Top Four Probability %", "Relegation Probability %"],
+    text="Expected Final Points",
 )
-chart_layout(fig, 500, legend=False, left=190, right=70)
+chart_layout(fig, 520, legend=False, left=190, right=70)
 fig.update_layout(coloraxis_showscale=False)
-fig.update_traces(text=points_view["Expected Final Points"].round(1), textposition="outside", textfont=dict(size=10))
+fig.update_traces(texttemplate="%{text:.1f}", textposition="outside")
 st.plotly_chart(fig, width="stretch")
 
 section(
-    f"Team-wise race snapshot · matchday {matchday}",
-    "Title, top-four and relegation probability with expected final points for every club",
+    f"Team-wise race snapshot - matchday {matchday}",
+    "Title, top-four and relegation probability with expected final points for every club.",
 )
 show_table(
-    snapshot[[
-        "team_name", "expected_points", "title_pct", "top4_pct", "relegation_pct",
-    ]].reset_index(drop=True),
+    snapshot[["team_name", "expected_points", "title_pct", "top4_pct", "relegation_pct"]].reset_index(drop=True),
     f"sim_{league}_{season}_md{matchday}",
     height=520,
 )

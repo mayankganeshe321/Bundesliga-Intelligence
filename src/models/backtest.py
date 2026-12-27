@@ -105,6 +105,69 @@ def calibration_table(actual, probabilities, model_name):
     return rows
 
 
+def _rolling_form_features(data):
+    """Leakage-free rolling form (last 5 matches) per team, shifted by 1 match."""
+    rows = []
+    for row in data.itertuples(index=False):
+        rows.append({
+            "match_id": row.match_id, "kickoff_utc": row.kickoff_utc,
+            "match_order": row.match_id, "team": row.home_team_id,
+            "gf": row.home_goals_ft, "ga": row.away_goals_ft,
+            "pts": 3 if row.home_goals_ft > row.away_goals_ft else (1 if row.home_goals_ft == row.away_goals_ft else 0),
+            "is_home": 1,
+        })
+        rows.append({
+            "match_id": row.match_id, "kickoff_utc": row.kickoff_utc,
+            "match_order": row.match_id, "team": row.away_team_id,
+            "gf": row.away_goals_ft, "ga": row.home_goals_ft,
+            "pts": 3 if row.away_goals_ft > row.home_goals_ft else (1 if row.home_goals_ft == row.away_goals_ft else 0),
+            "is_home": 0,
+        })
+    tm = pd.DataFrame(rows).sort_values(["team", "kickoff_utc", "match_order"], kind="mergesort")
+    grouped = tm.groupby("team", sort=False)
+    for col, src in [("form_pts5", "pts"), ("form_gf5", "gf"), ("form_ga5", "ga")]:
+        tm[col] = grouped[src].transform(lambda s: s.shift(1).rolling(5, min_periods=1).mean())
+    home = tm[tm["is_home"] == 1].rename(columns={"team": "home_team_id"})[
+        ["match_id", "home_team_id", "form_pts5", "form_gf5", "form_ga5"]
+    ].rename(columns={"form_pts5": "h_pts5", "form_gf5": "h_gf5", "form_ga5": "h_ga5"})
+    away = tm[tm["is_home"] == 0].rename(columns={"team": "away_team_id"})[
+        ["match_id", "away_team_id", "form_pts5", "form_gf5", "form_ga5"]
+    ].rename(columns={"form_pts5": "a_pts5", "form_gf5": "a_gf5", "form_ga5": "a_ga5"})
+    out = data.merge(home, on=["match_id", "home_team_id"], how="left")
+    out = out.merge(away, on=["match_id", "away_team_id"], how="left")
+    for col in ["h_pts5", "h_gf5", "h_ga5", "a_pts5", "a_gf5", "a_ga5"]:
+        out[col] = out[col].fillna(out[col].median())
+    return out
+
+
+def _softmax(z):
+    z = z - z.max(axis=1, keepdims=True)
+    e = np.exp(z)
+    return e / e.sum(axis=1, keepdims=True)
+
+
+def fit_stacked_model(data, feature_cols):
+    """Train multinomial logistic stack on TRAIN only; return probs for all rows."""
+    train = data[data["season_start_year"].between(TRAIN_START, TRAIN_END)]
+    Xtr = train[feature_cols].to_numpy(dtype=float)
+    ytr = train["actual"].to_numpy(dtype=int)
+    Xall = data[feature_cols].to_numpy(dtype=float)
+    mu = Xtr.mean(axis=0)
+    sd = Xtr.std(axis=0)
+    sd[sd == 0] = 1.0
+    Xtr = (Xtr - mu) / sd
+    Xall = (Xall - mu) / sd
+    Xtr = np.hstack([np.ones((len(Xtr), 1)), Xtr])
+    Xall = np.hstack([np.ones((len(Xall), 1)), Xall])
+    W = np.zeros((Xtr.shape[1], 3), dtype=float)
+    Y = np.eye(3)[ytr]
+    for _ in range(5000):
+        P = _softmax(Xtr @ W)
+        grad = Xtr.T @ (P - Y) / len(Xtr) + 0.001 * W
+        W -= 0.1 * grad
+    return _softmax(Xall @ W), {"stack_mu": mu.tolist(), "stack_sd": sd.tolist()}
+
+
 def build_backtest(matches, elo, home_advantage):
     """Fit on 2010-2018 and evaluate untouched 2019-2025 seasons.
 
@@ -128,6 +191,7 @@ def build_backtest(matches, elo, home_advantage):
     data["rating_difference"] = (
         data["home_rating"] + home_advantage - data["away_rating"]
     )
+
     train = data[data["season_start_year"].between(TRAIN_START, TRAIN_END)]
     test = data[data["season_start_year"].between(TEST_START, TEST_END)]
 
@@ -151,6 +215,19 @@ def build_backtest(matches, elo, home_advantage):
     data["baseline_draw_probability"] = baseline[:, 1]
     data["baseline_away_probability"] = baseline[:, 2]
 
+    # Leakage-free stacked model (Elo diff + rolling form), trained on TRAIN only.
+    data = _rolling_form_features(data)
+    data["diff_scaled"] = data["rating_difference"] / ELO_SCALE
+    data["is_bl1"] = (data["league_shortcut"] == "bl1").astype(float)
+    stack_features = [
+        "diff_scaled", "h_pts5", "h_gf5", "h_ga5", "a_pts5", "a_gf5", "a_ga5", "is_bl1",
+        "elo_home_probability", "elo_draw_probability", "elo_away_probability",
+    ]
+    stack_probs, _ = fit_stacked_model(data, stack_features)
+    data["stack_home_probability"] = stack_probs[:, 0]
+    data["stack_draw_probability"] = stack_probs[:, 1]
+    data["stack_away_probability"] = stack_probs[:, 2]
+
     train = data[data["season_start_year"].between(TRAIN_START, TRAIN_END)]
     test = data[data["season_start_year"].between(TEST_START, TEST_END)]
 
@@ -165,8 +242,12 @@ def build_backtest(matches, elo, home_advantage):
             "baseline_home_probability", "baseline_draw_probability",
             "baseline_away_probability"
         ]].to_numpy(dtype=float)
+        stack_p = frame[[
+            "stack_home_probability", "stack_draw_probability", "stack_away_probability"
+        ]].to_numpy(dtype=float)
         for model_name, probs in [("ELO_DAVIDSON", elo_p),
-                                  ("HISTORICAL_BASELINE", base_p)]:
+                                  ("HISTORICAL_BASELINE", base_p),
+                                  ("ELO_STACKED", stack_p)]:
             metric_rows.append({
                 "model_name": model_name,
                 "data_split": split_name,

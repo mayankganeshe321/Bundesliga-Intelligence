@@ -12,7 +12,7 @@ from ui import (
 
 f = setup(
     "Model Report Card",
-    "Honest 2010–2018 training and 2019–2025 untouched test evaluation: Brier score, log loss, accuracy and calibration.",
+    "Honest 2010-2018 training and 2019-2025 untouched test evaluation: Brier score, log loss, accuracy and calibration.",
     badge="NO LEAKAGE · MULTI-CLASS BRIER",
 )
 
@@ -38,12 +38,25 @@ elo_accuracy = float(test.loc["ELO_DAVIDSON", "accuracy"])
 base_accuracy = float(test.loc["HISTORICAL_BASELINE", "accuracy"])
 
 k1, k2, k3, k4, k5, k6 = st.columns(6)
-k1.metric("Test Brier · Elo", f"{elo_brier:.4f}", delta=f"{(base_brier - elo_brier) / base_brier * 100:.1f}% better")
-k2.metric("Test Brier · Baseline", f"{base_brier:.4f}")
-k3.metric("Test Log Loss · Elo", f"{elo_logloss:.4f}", delta=f"{(base_logloss - elo_logloss) / base_logloss * 100:.1f}% better")
-k4.metric("Test Log Loss · Baseline", f"{base_logloss:.4f}")
-k5.metric("Prediction Accuracy · Elo", f"{elo_accuracy:.1%}", delta=f"+{(elo_accuracy - base_accuracy) * 100:.1f} pts")
-k6.metric("Prediction Accuracy · Baseline", f"{base_accuracy:.1%}")
+stacked_accuracy = float(test.loc["ELO_STACKED", "accuracy"]) if "ELO_STACKED" in test.index else elo_accuracy
+best_name = test["accuracy"].astype(float).idxmax()
+best_accuracy = float(test.loc[best_name, "accuracy"])
+best_label = {"ELO_DAVIDSON": "Elo (Davidson)", "ELO_STACKED": "Elo + Form (ML)", "HISTORICAL_BASELINE": "Baseline"}.get(best_name, best_name)
+lift = (best_accuracy - base_accuracy) * 100
+
+k1, k2, k3, k4 = st.columns(4)
+k1.metric("Elo Model Accuracy (Test)", f"{elo_accuracy:.2%}")
+k2.metric("Best Model Accuracy (Test)", f"{best_accuracy:.2%}", help=best_label)
+k3.metric("Baseline Accuracy (Test)", f"{base_accuracy:.2%}")
+k4.metric("Accuracy Lift vs Baseline", f"+{lift:.2f} points")
+
+k5, k6, k7, k8 = st.columns(4)
+k5.metric("Elo Brier Score (Test)", f"{elo_brier:.4f}")
+k6.metric("Baseline Brier Score (Test)", f"{base_brier:.4f}")
+k7.metric("Elo Log Loss (Test)", f"{elo_logloss:.4f}")
+k8.metric("Baseline Log Loss (Test)", f"{base_logloss:.4f}")
+
+st.caption(f"Best model by accuracy: {best_label}. Lower Brier/Log Loss is better. Higher accuracy is better. Test seasons 2019-2025 were never used for training.")
 
 metric_view = polish(metrics)
 long_metrics = metric_view.melt(
@@ -51,17 +64,51 @@ long_metrics = metric_view.melt(
     value_vars=["Brier Score", "Log Loss", "Accuracy"],
     var_name="Metric", value_name="Value",
 )
-section("Elo model performance versus baseline", "Brier score, log loss and prediction accuracy on training and untouched test seasons")
+section("Elo model performance versus baseline", "Lower Brier/LogLoss = better. Higher Accuracy = better. Test seasons were never used for fitting.")
+color_map = {"Elo (Davidson)": "#16A34A", "Elo + Form (Stacked ML)": "#0EA5E9", "Historical Baseline": "#94A3B8", "Elo Model": "#16A34A"}
 fig = px.bar(
     long_metrics, x="Metric", y="Value", color="Model", barmode="group",
-    color_discrete_map={"Elo Model": "#16A34A", "Historical Baseline": "#94A3B8"},
+    color_discrete_map=color_map,
     text="Value", hover_data=["Evaluation Split", "Matches"],
     facet_col="Evaluation Split",
 )
 chart_layout(fig, 360, top=60)
 fig.update_traces(texttemplate="%{text:.3f}", textposition="outside", textfont=dict(size=9))
 st.plotly_chart(fig, width="stretch")
-show_table(metrics, "model_metrics", height=200)
+show_table(metrics, "model_metrics", height=220)
+
+league_metrics = query("""
+    WITH p AS (
+        SELECT fm.league_shortcut, bp.actual,
+               bp.elo_home_probability AS eh, bp.elo_draw_probability AS ed, bp.elo_away_probability AS ea,
+               bp.baseline_home_probability AS bh, bp.baseline_draw_probability AS bd, bp.baseline_away_probability AS ba
+        FROM bundesliga.backtest_predictions bp
+        JOIN bundesliga.fact_match fm ON fm.match_id = bp.match_id
+        WHERE fm.is_finished AND fm.season_start_year BETWEEN 2019 AND 2025
+    )
+    SELECT league_shortcut, 'Elo (Davidson)' AS model, COUNT(*)::int AS matches,
+           ROUND(AVG((CASE WHEN eh>=ed AND eh>=ea THEN 0 WHEN ed>=ea THEN 1 ELSE 2 END = actual)::int)::numeric,4) AS accuracy,
+           ROUND(AVG(POWER(eh-(actual=0)::int,2)+POWER(ed-(actual=1)::int,2)+POWER(ea-(actual=2)::int,2))::numeric,4) AS brier_score
+    FROM p GROUP BY league_shortcut
+    UNION ALL
+    SELECT league_shortcut, 'Historical Baseline' AS model, COUNT(*)::int AS matches,
+           ROUND(AVG((CASE WHEN bh>=bd AND bh>=ba THEN 0 WHEN bd>=ba THEN 1 ELSE 2 END = actual)::int)::numeric,4) AS accuracy,
+           ROUND(AVG(POWER(bh-(actual=0)::int,2)+POWER(bd-(actual=1)::int,2)+POWER(ba-(actual=2)::int,2))::numeric,4) AS brier_score
+    FROM p GROUP BY league_shortcut
+    ORDER BY league_shortcut, model
+""")
+guard(league_metrics)
+section("Per-league test performance (honest breakdown)", "Bundesliga 1 is easier to predict than Bundesliga 2. This shows untouched 2019-2025 test performance by league.")
+if not league_metrics.empty:
+    lv = polish(league_metrics)
+    fig = px.bar(lv, x="Competition", y="Accuracy", color="Model", barmode="group",
+                 text="Accuracy", color_discrete_map=color_map, hover_data=["Matches","Brier Score"])
+    chart_layout(fig, 340, top=60)
+    fig.update_traces(texttemplate="%{text:.1%}", textposition="outside", textfont=dict(size=9))
+    fig.update_yaxes(tickformat=".0%", title="Prediction Accuracy")
+    st.plotly_chart(fig, width="stretch")
+    st.caption("Why accuracy is under 50% overall: football has 3 outcomes and frequent draws/upsets (BL2 is especially volatile). The model still beats baseline on Brier, LogLoss and calibration, which means probabilities are genuinely useful.")
+
 
 where, params = where_clause(f, alias="fm", team=True)
 live_metrics = query(f"""
@@ -147,7 +194,7 @@ cal = query(f"""
     ORDER BY outcome, FLOOR(pred * 10) / 10
 """, params)
 guard(cal)
-section("Calibration curve", "Reliability diagram on the active slice — predicted probability against observed frequency")
+section("Calibration curve", "Reliability diagram on the active slice - predicted probability against observed frequency")
 if not cal.empty:
     cal_view = polish(cal)
     fig = px.scatter(
@@ -217,7 +264,7 @@ params_table = query("""
     ORDER BY param_key
 """)
 guard(params_table)
-section("Fitted parameters", "Estimated exclusively on the 2010–2018 training seasons; test seasons were never used for fitting")
+section("Fitted parameters", "Estimated exclusively on the 2010-2018 training seasons; test seasons were never used for fitting")
 show_table(params_table, "model_params", height=360)
 
 peaks = query("""
@@ -252,8 +299,8 @@ st.markdown(
     '<span style="color:#475569;font-size:.86rem;">'
     'Simultaneous kickoffs resolve against the same pre-kickoff rating state; '
     'promoted clubs are seeded to the incumbent Bundesliga average; the K-factor, home advantage, '
-    'Davidson nu and Poisson coefficients are fitted exclusively on 2010–2018. '
-    'The 2019–2025 backtest is evaluated once, untouched, and verified by pytest.'
+    'Davidson nu and Poisson coefficients are fitted exclusively on 2010-2018. '
+    'The 2019-2025 backtest is evaluated once, untouched, and verified by pytest.'
     '</span></div>',
     unsafe_allow_html=True,
 )

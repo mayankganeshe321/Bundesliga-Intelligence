@@ -172,7 +172,9 @@ def side_rating_before(elo, matches, side):
 def fit_parameters(matches, k_grid=None, home_grid=None):
     """Fit K and home-advantage bonus on training seasons only.
 
-    The test seasons (2019-2025) never participate in the objective.
+    Objective minimizes MSE between Elo expected home score and actual
+    home score (1/0.5/0) on 2010-2018 training seasons only.
+    Test seasons (2019-2025) are never used.
     """
     train = matches.loc[
         (matches["season_start_year"] >= TRAIN_START)
@@ -213,9 +215,7 @@ def fit_parameters(matches, k_grid=None, home_grid=None):
                 }
 
     # Local refinement around the coarse optimum.
-    for k in np.arange(
-        max(1, best["k_factor"] - 5), best["k_factor"] + 5.1, 1
-    ):
+    for k in np.arange(max(1, best["k_factor"] - 5), best["k_factor"] + 5.1, 1):
         for bonus in np.arange(
             max(0, best["home_advantage"] - 20),
             best["home_advantage"] + 20.1,

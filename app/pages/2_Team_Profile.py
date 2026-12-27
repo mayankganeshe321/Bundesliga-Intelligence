@@ -1,4 +1,4 @@
-"""Team Profile: Elo history, win/draw/loss splits, unbeaten streaks and recent form."""
+"""Team Profile: Elo history, cumulative points, splits, streaks and recent form."""
 
 import plotly.express as px
 import streamlit as st
@@ -12,7 +12,7 @@ from ui import (
 
 f = setup(
     "Team Profile",
-    "Club strength over sixteen seasons: Elo trajectory, home and away form, results and unbeaten runs.",
+    "Club strength over sixteen seasons: Elo trajectory, cumulative points, home/away splits, results and unbeaten runs.",
 )
 
 teams = query("SELECT team_id, team_name FROM bundesliga.dim_team ORDER BY team_name")
@@ -28,6 +28,15 @@ else:
 col_where, col_params = where_clause(f, alias="tm")
 ft_where, ft_params = where_clause(f, alias="fm", team=True)
 elo_params = {"team_id": team_id, **ft_params}
+
+# League / season selectors for cumulative chart (allow All)
+cum_league = st.selectbox("League (cumulative chart)", ["All", "Bundesliga 1", "Bundesliga 2"], key="tp_cum_league")
+cum_league_code = {"All": None, "Bundesliga 1": "bl1", "Bundesliga 2": "bl2"}[cum_league]
+season_rows = query("SELECT DISTINCT season_start_year FROM bundesliga.fact_match ORDER BY season_start_year DESC")
+guard(season_rows)
+season_options = ["All"] + [format_season(int(y)) for y in season_rows["season_start_year"].tolist()]
+cum_season_label = st.selectbox("Season (cumulative chart)", season_options, key="tp_cum_season")
+cum_season = None if cum_season_label == "All" else int(cum_season_label.split("/")[0])
 
 current = query(f"""
     SELECT ROUND(er.rating_after, 1) AS elo,
@@ -59,13 +68,13 @@ else:
     k1.metric("Current Elo Rating", f"{current_elo:.1f}")
     k2.metric("Peak Elo Rating", f"{peak_elo:.1f}")
     k3.metric("Matches In View", f"{len(elo):,}")
-    k4.metric("Latest Rating Date", str(current.iloc[0]["match_date"]) if not current.empty else "—")
+    k4.metric("Latest Rating Date", str(current.iloc[0]["match_date"]) if not current.empty else "-")
 
     elo_view = polish(elo)
     elo_view["Season"] = elo_view["Season"].map(format_season)
     section(
-        f"{team_name} · Elo rating trajectory",
-        "Post-match Elo rating across the selected seasons and competitions",
+        f"{team_name} - Elo rating trajectory",
+        "Post-match Elo rating across the selected seasons and competitions (Elo formula: R' = R + K * G * (S - E), K=14, home advantage=60, G=goal-diff multiplier).",
     )
     fig = px.line(
         elo_view, x="Match Date", y="Elo Rating", color="Competition",
@@ -75,51 +84,61 @@ else:
     fig.update_traces(line_width=2)
     st.plotly_chart(fig, width="stretch")
 
-season_table = query(f"""
-    SELECT fm.league_shortcut, fm.season_start_year,
-           COUNT(*)::int AS matches,
-           COUNT(*) FILTER (
-               WHERE (fm.home_team_id = :team_id AND fm.home_goals_ft > fm.away_goals_ft)
-                  OR (fm.away_team_id = :team_id AND fm.away_goals_ft > fm.home_goals_ft)
-           )::int AS wins,
-           COUNT(*) FILTER (WHERE fm.home_goals_ft = fm.away_goals_ft)::int AS draws,
-           COUNT(*) FILTER (
-               WHERE (fm.home_team_id = :team_id AND fm.home_goals_ft < fm.away_goals_ft)
-                  OR (fm.away_team_id = :team_id AND fm.away_goals_ft < fm.home_goals_ft)
-           )::int AS losses,
-           SUM(CASE WHEN fm.home_team_id = :team_id THEN fm.home_goals_ft
-                    ELSE fm.away_goals_ft END)::int AS goals_for,
-           SUM(CASE WHEN fm.home_team_id = :team_id THEN fm.away_goals_ft
-                    ELSE fm.home_goals_ft END)::int AS goals_against,
-           SUM(CASE
-                 WHEN (fm.home_team_id = :team_id AND fm.home_goals_ft > fm.away_goals_ft)
-                   OR (fm.away_team_id = :team_id AND fm.away_goals_ft > fm.home_goals_ft) THEN 3
-                 WHEN fm.home_goals_ft = fm.away_goals_ft THEN 1 ELSE 0 END)::int AS points,
-           ROUND(AVG(er.rating_after), 1) AS avg_elo
-    FROM bundesliga.fact_match fm
-    LEFT JOIN bundesliga.elo_rating er
-      ON er.match_id = fm.match_id AND er.team_id = :team_id
-    WHERE fm.is_finished
-      AND {ft_where}
-    GROUP BY fm.league_shortcut, fm.season_start_year
-    ORDER BY fm.season_start_year DESC, fm.league_shortcut
-""", elo_params)
-guard(season_table)
-if not season_table.empty:
-    season_view = polish(season_table)
-    season_view["Season"] = season_view["Season"].map(format_season)
-    section("Season by season results", "Wins, draws and losses stacked per season with points in the tooltip")
-    wdl_season = season_view.melt(
-        id_vars=["Season", "Competition", "Points", "Average Elo", "Matches"],
-        value_vars=["Wins", "Draws", "Losses"], var_name="Outcome", value_name="Matches Played",
+# Cumulative league points line chart (replaces season-by-season bar chart)
+cum_where = ["tm.team_id = :team_id", "tm.result <> 'UNKNOWN'"]
+cum_params = {"team_id": team_id}
+if cum_league_code:
+    cum_where.append("tm.league_shortcut = :league")
+    cum_params["league"] = cum_league_code
+if cum_season is not None:
+    cum_where.append("tm.season_start_year = :season")
+    cum_params["season"] = int(cum_season)
+
+cum = query(f"""
+    SELECT tm.season_start_year, tm.league_shortcut, tm.matchday,
+           tm.kickoff_utc::date AS match_date,
+           tm.points,
+           SUM(tm.points) OVER (
+               PARTITION BY tm.season_start_year, tm.league_shortcut
+               ORDER BY tm.matchday, tm.kickoff_utc, tm.match_id
+               ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW
+           )::int AS cumulative_points
+    FROM bundesliga.fact_team_match tm
+    WHERE {' AND '.join(cum_where)}
+    ORDER BY tm.season_start_year, tm.league_shortcut, tm.matchday, tm.kickoff_utc, tm.match_id
+""", cum_params)
+guard(cum)
+
+section(
+    "Cumulative league points by matchday",
+    "X-axis = matchday, Y-axis = cumulative league points. Use League/Season selectors above (All supported).",
+)
+if cum.empty:
+    st.info("No completed matches found for the selected league/season.")
+else:
+    cv = cum.copy()
+    cv["Season"] = cv["season_start_year"].map(format_season)
+    cv["Competition"] = cv["league_shortcut"].map({"bl1": "Bundesliga 1", "bl2": "Bundesliga 2"})
+    cv["Series"] = cv["Competition"] + " " + cv["Season"]
+    cv = cv.sort_values(["season_start_year", "league_shortcut", "matchday", "match_date"])
+    fig = px.line(
+        cv, x="matchday", y="cumulative_points", color="Series",
+        markers=True,
+        hover_data={"Season": True, "Competition": True, "match_date": True, "points": True, "matchday": True, "cumulative_points": True, "Series": False},
+        labels={"matchday": "Matchday", "cumulative_points": "Cumulative Points", "match_date": "Match Date", "points": "Points (Match)"},
     )
-    fig = px.bar(
-        wdl_season, x="Season", y="Matches Played", color="Outcome", barmode="stack",
-        color_discrete_map={"Wins": "#16A34A", "Draws": "#94A3B8", "Losses": "#EF4444"},
-        hover_data=["Points", "Average Elo", "Competition"],
-    )
-    chart_layout(fig, 380, x_angle=-35, bottom=90)
+    chart_layout(fig, 420)
+    fig.update_xaxes(dtick=2, title="Matchday")
+    fig.update_yaxes(title="Cumulative League Points")
     st.plotly_chart(fig, width="stretch")
+
+    # quick summary for selected cumulative slice
+    last = cv.sort_values(["season_start_year", "league_shortcut", "matchday"]).groupby(["Series"]).tail(1)
+    if not last.empty:
+        s1, s2, s3 = st.columns(3)
+        s1.metric("Series Shown", f"{cv['Series'].nunique()}")
+        s2.metric("Latest Matchday (max)", int(cv["matchday"].max()))
+        s3.metric("Max Cumulative Points", int(last["cumulative_points"].max()))
 
 home_away = query(f"""
     SELECT tm.match_role,
@@ -138,7 +157,7 @@ home_away = query(f"""
 """, {"team_id": team_id, **col_params})
 guard(home_away)
 
-section("Home versus away record", "Results and points split by venue — shown as interactive charts")
+section("Home versus away record", "Results and points split by venue - shown as interactive charts")
 if not home_away.empty:
     ha = polish(home_away)
     totals = {
@@ -166,15 +185,17 @@ if not home_away.empty:
         chart_layout(fig, 340)
         st.plotly_chart(fig, width="stretch")
     with right:
+        ha_plot = ha.copy()
+        ha_plot["Label"] = ha_plot.apply(lambda r: f"{float(r['Points Per Match']):.2f} pts/match<br>{int(r['Points'])} pts", axis=1)
         fig = px.bar(
-            ha, x="Venue", y="Points Per Match", color="Venue",
+            ha_plot, x="Venue", y="Points Per Match", color="Venue",
             color_discrete_map={"Home": "#16A34A", "Away": "#2563EB"},
-            text="Points Per Match",
-            hover_data=["Points", "Goals Per Match", "Goals Conceded Per Match", "Matches"],
+            text="Label",
+            hover_data=["Points", "Matches", "Goals Per Match", "Goals Conceded Per Match"],
         )
-        chart_layout(fig, 340, legend=False, top=58)
-        fig.update_traces(texttemplate="%{text:.2f}", textposition="outside", textfont=dict(size=11))
-        fig.update_yaxes(range=[0, max(float(ha["Points Per Match"].max()) * 1.3, 3)])
+        chart_layout(fig, 360, legend=False, top=58)
+        fig.update_traces(textposition="outside", textfont=dict(size=10))
+        fig.update_yaxes(range=[0, max(float(ha_plot["Points Per Match"].max()) * 1.45, 3)], title="Points Per Match")
         st.plotly_chart(fig, width="stretch")
 
     section("Win, draw and loss statistics", "Overall result distribution across the selected slice")
@@ -253,18 +274,36 @@ guard(recent)
 section("Last ten matches", "Most recent results across the selected slice")
 show_table(recent, f"team_{team_id}_last_10", height=360)
 
+# Correct scoring-by-interval: attribute own goals to the benefiting team
 minute_buckets = query(f"""
-    SELECT ((COALESCE(g.minute, 0) / 15) * 15) AS minute_bucket,
-           COUNT(*) FILTER (WHERE g.scoring_team_id = :team_id) AS team_goals,
-           COUNT(*) FILTER (WHERE g.scoring_team_id IS DISTINCT FROM :team_id) AS opponent_goals
-    FROM bundesliga.fact_goal g
-    JOIN bundesliga.fact_match fm ON fm.match_id = g.match_id
-    WHERE fm.is_finished AND {ft_where}
-    GROUP BY 1
-    ORDER BY 1
+    WITH goal_events AS (
+        SELECT g.goal_id, g.match_id,
+               CASE
+                   WHEN g.minute IS NULL THEN 90
+                   WHEN g.minute > 90 THEN 90
+                   ELSE ((g.minute / 15) * 15)
+               END AS minute_bucket,
+               CASE
+                   WHEN g.is_own_goal THEN CASE
+                       WHEN g.scoring_team_id = fm.home_team_id THEN fm.away_team_id
+                       WHEN g.scoring_team_id = fm.away_team_id THEN fm.home_team_id
+                       ELSE NULL
+                   END
+                   ELSE g.scoring_team_id
+               END AS credited_team_id
+        FROM bundesliga.fact_goal g
+        JOIN bundesliga.fact_match fm ON fm.match_id = g.match_id
+        WHERE fm.is_finished AND {ft_where}
+    )
+    SELECT minute_bucket,
+           COUNT(*) FILTER (WHERE credited_team_id = :team_id)::int AS team_goals,
+           COUNT(*) FILTER (WHERE credited_team_id IS NOT NULL AND credited_team_id <> :team_id)::int AS opponent_goals
+    FROM goal_events
+    GROUP BY minute_bucket
+    ORDER BY minute_bucket
 """, elo_params)
 guard(minute_buckets)
-section("Scoring by 15-minute interval", "Goals scored and conceded across the match clock")
+section("Scoring by 15-minute interval", "Goals scored and conceded across the match clock (own goals credited to benefiting team).")
 if not minute_buckets.empty:
     melted = polish(minute_buckets).melt(
         id_vars="Minute Interval", value_vars=["Club Goals", "Opponent Goals"],
@@ -274,9 +313,11 @@ if not minute_buckets.empty:
         melted, x="Minute Interval", y="Goals", color="Side", barmode="group",
         color_discrete_map={"Club Goals": "#16A34A", "Opponent Goals": "#EF4444"},
     )
-    chart_layout(fig, 320)
-    fig.update_xaxes(title="Match Minute")
+    chart_layout(fig, 340)
+    fig.update_xaxes(title="Match Minute (15-min buckets, 90 = 76+ / extra time)", dtick=15)
+    fig.update_yaxes(title="Goals")
     st.plotly_chart(fig, width="stretch")
+    st.caption("Data note: goal rows come from OpenLigaDB goal events. Own goals are counted for the team that benefited.")
 
 scorers = query(f"""
     SELECT COALESCE(g.scorer_name, 'Unknown') AS scorer,
