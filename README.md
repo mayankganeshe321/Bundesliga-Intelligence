@@ -25,6 +25,18 @@ with a local PostgreSQL service. Change `POSTGRES_PORT` in `.env` if needed.
 To use an existing PostgreSQL server instead, set `DATABASE_URL` in `.env` to
 that server and skip `docker compose up -d`.
 
+## Streamlit Community Cloud
+
+In the app's **Settings → Secrets**, add the PostgreSQL connection string as a
+root-level secret. Keep the URL private and do not commit it to the repository:
+
+```toml
+DATABASE_URL = "postgresql://USER:PASSWORD@HOST:PORT/DATABASE"
+```
+
+The app reads `DATABASE_URL` from Streamlit secrets on Cloud and from `.env`
+when running locally.
+
 ## Data pipeline
 
 ```powershell

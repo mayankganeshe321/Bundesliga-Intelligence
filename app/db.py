@@ -13,6 +13,16 @@ PROJECT_ROOT = Path(__file__).resolve().parents[1]
 load_dotenv(PROJECT_ROOT / ".env")
 
 
+def _database_url() -> str | None:
+    url = os.getenv("DATABASE_URL")
+    if url:
+        return url
+    try:
+        return st.secrets.get("DATABASE_URL")
+    except FileNotFoundError:
+        return None
+
+
 def _candidate_urls(url: str) -> list[str]:
     """Return driver URL candidates, preferring the configured one."""
     candidates = [url]
@@ -46,7 +56,7 @@ def _get_engine_cached(url: str):
 
 
 def get_engine():
-    url = os.getenv("DATABASE_URL")
+    url = _database_url()
     if not url:
         st.session_state.pop("_db_last_error", None)
         return None
