@@ -21,32 +21,17 @@ canonical = team_choices(teams)
 if f["team_id"] is not None:
     team_id = int(f["team_id"])
     team_name = f["team_name"]
+    cum_team_id = team_id
 else:
-    club_choice = st.selectbox("Choose a club", ["All Clubs"] + sorted(canonical), key="tp_team")
-    if club_choice == "All Clubs":
-        default_elo = query("SELECT team_id FROM bundesliga.mart_elo_latest ORDER BY rating_after DESC LIMIT 1")
-        team_id = int(default_elo.iloc[0]["team_id"]) if not default_elo.empty else list(canonical.values())[0]
-        team_name = next((n for n, cid in canonical.items() if cid == team_id), sorted(canonical)[0])
-        st.caption(f"All Clubs selected - showing top-Elo club {team_name}. Choose a specific club for its full profile.")
-    else:
-        team_name = club_choice
-        team_id = canonical[team_name]
+    default_elo = query("SELECT team_id FROM bundesliga.mart_elo_latest ORDER BY rating_after DESC LIMIT 1")
+    team_id = int(default_elo.iloc[0]["team_id"]) if not default_elo.empty else list(canonical.values())[0]
+    team_name = next((n for n, cid in canonical.items() if cid == team_id), sorted(canonical)[0])
+    cum_team_id = None
+    st.caption(f"All Clubs selected - club panels show top-Elo club {team_name}; cumulative points show league totals. Use the sidebar Club slicer for a single club.")
 
 col_where, col_params = where_clause(f, alias="tm")
 ft_where, ft_params = where_clause(f, alias="fm", team=True)
 elo_params = {"team_id": team_id, **ft_params}
-
-# Cumulative chart selectors (All supported)
-all_teams = query("SELECT team_id, team_name FROM bundesliga.dim_team ORDER BY team_name")
-guard(all_teams)
-canon = team_choices(all_teams)
-cum_team_name = st.selectbox("Team (cumulative chart)", ["All Clubs"] + sorted(canon.keys()), index=(["All Clubs"] + sorted(canon.keys())).index(team_name) if team_name in canon else 0, key="tp_cum_team")
-cum_team_id = None if cum_team_name == "All Clubs" else int(canon[cum_team_name])
-season_rows = query("SELECT DISTINCT season_start_year FROM bundesliga.fact_match ORDER BY season_start_year DESC")
-guard(season_rows)
-season_options = ["All Seasons"] + [format_season(int(y)) for y in season_rows["season_start_year"].tolist()]
-cum_season_label = st.selectbox("Season (cumulative chart)", season_options, key="tp_cum_season")
-cum_season = None if cum_season_label == "All Seasons" else int(cum_season_label.split("/")[0])
 
 current = query(f"""
     SELECT ROUND(er.rating_after, 1) AS elo,
@@ -94,15 +79,11 @@ else:
     fig.update_traces(line_width=2)
     st.plotly_chart(fig, width="stretch")
 
-# Cumulative league points line chart: exactly two competition lines (BL1 / BL2)
-cum_where = ["tm.result <> 'UNKNOWN'"]
-cum_params = {}
+cum_where, cum_params = where_clause(f, alias="tm", team=False)
+cum_conditions = [cum_where, "tm.result <> 'UNKNOWN'"]
 if cum_team_id is not None:
-    cum_where.append("tm.team_id = :team_id")
+    cum_conditions.append("tm.team_id = :team_id")
     cum_params["team_id"] = int(cum_team_id)
-if cum_season is not None:
-    cum_where.append("tm.season_start_year = :season")
-    cum_params["season"] = int(cum_season)
 
 cum = query(f"""
     SELECT tm.league_shortcut, tm.matchday,
@@ -115,7 +96,7 @@ cum = query(f"""
                ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW
            )::numeric AS cumulative_points
     FROM bundesliga.fact_team_match tm
-    WHERE {' AND '.join(cum_where)}
+    WHERE {' AND '.join(cum_conditions)}
     GROUP BY tm.league_shortcut, tm.matchday
     ORDER BY tm.league_shortcut, tm.matchday
 """, cum_params)
@@ -123,10 +104,10 @@ guard(cum)
 
 section(
     "Cumulative league points by matchday",
-    "X-axis = matchday, Y-axis = cumulative league points. Two lines only: Bundesliga 1 and Bundesliga 2. Use Team/Season selectors above (All supported).",
+    "X-axis = matchday, Y-axis = cumulative league points. Two lines only: Bundesliga 1 and Bundesliga 2. Driven by the sidebar Club, Competition, Season and Matchday slicers (All supported).",
 )
 if cum.empty:
-    st.info("No completed matches found for the selected team/season.")
+    st.info("No completed matches found for the selected club/season.")
 else:
     cv = cum.copy()
     cv["Competition"] = cv["league_shortcut"].map({"bl1": "Bundesliga 1", "bl2": "Bundesliga 2"})
