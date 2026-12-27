@@ -16,22 +16,16 @@ f = setup(
 )
 
 league_options = {"All Competitions": "ALL", "Bundesliga 1": "bl1", "Bundesliga 2": "bl2"}
-if f["league"] != "ALL":
-    league = f["league"]
-    league_label = "Bundesliga 1" if league == "bl1" else "Bundesliga 2"
-else:
-    chosen = st.selectbox("Choose competition", list(league_options.keys()), key="tm_league")
-    league = league_options[chosen]
-    league_label = chosen
+default_league = "All Competitions" if f["league"] == "ALL" else ("Bundesliga 1" if f["league"] == "bl1" else "Bundesliga 2")
+chosen = st.selectbox("Choose competition", list(league_options.keys()), index=list(league_options.keys()).index(default_league), key="tm_league")
+league = league_options[chosen]
+league_label = chosen
 
 season_options = ["All Seasons"] + list(range(2025, 2009, -1))
-if f["season"] != "ALL":
-    season = f["season"]
-    season_label = format_season(season)
-else:
-    season_choice = st.selectbox("Choose season", season_options, format_func=lambda x: x if x == "All Seasons" else format_season(x), key="tm_season")
-    season = "ALL" if season_choice == "All Seasons" else int(season_choice)
-    season_label = "All Seasons" if season == "ALL" else format_season(season)
+default_season = "All Seasons" if f["season"] == "ALL" else int(f["season"])
+season_choice = st.selectbox("Choose season", season_options, index=season_options.index(default_season), format_func=lambda x: x if x == "All Seasons" else format_season(x), key="tm_season")
+season = "ALL" if season_choice == "All Seasons" else int(season_choice)
+season_label = "All Seasons" if season == "ALL" else format_season(season)
 
 matchday_options = ["All Matchdays"] + list(range(1, 35))
 default_md = int(f["matchday"]) if f["matchday"] != "ALL" else "All Matchdays"

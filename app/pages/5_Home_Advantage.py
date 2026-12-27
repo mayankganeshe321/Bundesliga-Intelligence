@@ -6,7 +6,7 @@ import streamlit as st
 from db import query
 from ui import (
     chart_layout, format_season, guard, polish, section, setup, show_table,
-    team_scope_note, where_clause,
+    team_choices,
 )
 
 
@@ -15,8 +15,32 @@ f = setup(
     "How much home advantage is worth in German football, and what happened when stadiums stood empty in 2020/21.",
 )
 
-where, params = where_clause(f, team=True)
-team_scope_note(f, "league-wide")
+teams = query("SELECT team_id, team_name FROM bundesliga.dim_team ORDER BY team_name")
+guard(teams)
+canonical = team_choices(teams)
+club_choice = st.selectbox("Club", ["All Clubs"] + sorted(canonical), key="ha_club")
+club_id = None if club_choice == "All Clubs" else int(canonical[club_choice])
+season_rows = query("SELECT DISTINCT season_start_year FROM bundesliga.fact_match ORDER BY season_start_year DESC")
+guard(season_rows)
+season_options = ["All Seasons"] + [format_season(int(y)) for y in season_rows["season_start_year"].tolist()]
+season_choice = st.selectbox("Season", season_options, key="ha_season")
+page_season = None if season_choice == "All Seasons" else int(season_choice.split("/")[0])
+
+conditions = ["TRUE"]
+params = {}
+if f["league"] != "ALL":
+    conditions.append("fm.league_shortcut = :league")
+    params["league"] = f["league"]
+if page_season is not None:
+    conditions.append("fm.season_start_year = :season")
+    params["season"] = int(page_season)
+if f["matchday"] != "ALL":
+    conditions.append("fm.matchday <= :matchday")
+    params["matchday"] = int(f["matchday"])
+if club_id is not None:
+    conditions.append("(fm.home_team_id = :team_id OR fm.away_team_id = :team_id)")
+    params["team_id"] = club_id
+where = " AND ".join(conditions)
 
 splits = query(f"""
     SELECT fm.season_start_year,
@@ -46,8 +70,8 @@ if not splits.empty:
     )
     fig.add_vline(x=2020, line_dash="dash", line_color="#DC2626",
                   annotation_text="Empty stadiums · 2020/21", annotation_position="top right")
-    if f["season"] != "ALL" and int(f["season"]) != 2020:
-        fig.add_vline(x=int(f["season"]), line_dash="dot", line_color="#0F172A",
+    if page_season is not None and int(page_season) != 2020:
+        fig.add_vline(x=int(page_season), line_dash="dot", line_color="#0F172A",
                       annotation_text="Selected season", annotation_position="bottom right")
     chart_layout(fig, 400, x_angle=-45, bottom=100)
     fig.update_xaxes(tickmode="array", tickvals=season_ticks, ticktext=season_text, title="Season")
@@ -84,7 +108,7 @@ covid = query("""
       AND (CAST(:team_id AS integer) IS NULL OR home_team_id = :team_id OR away_team_id = :team_id)
     GROUP BY season_start_year
     ORDER BY season_start_year
-""", {"league": covid_league, "team_id": f["team_id"]})
+""", {"league": covid_league, "team_id": club_id})
 guard(covid)
 section(
     f"Before, during and after COVID · {covid_label}",
@@ -153,7 +177,7 @@ attendance_cohorts = query("""
     WHERE cohort IS NOT NULL
     GROUP BY cohort
     ORDER BY cohort
-""", {"league": covid_league, "team_id": f["team_id"]})
+""", {"league": covid_league, "team_id": club_id})
 guard(attendance_cohorts)
 if not attendance_cohorts.empty:
     cohort_view = polish(attendance_cohorts)

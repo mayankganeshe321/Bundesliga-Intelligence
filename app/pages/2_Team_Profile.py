@@ -6,7 +6,7 @@ import streamlit as st
 from db import query
 from ui import (
     chart_layout, format_season, guard, polish, section, setup, show_table,
-    team_choices, where_clause,
+    team_choices,
 )
 
 
@@ -18,19 +18,46 @@ f = setup(
 teams = query("SELECT team_id, team_name FROM bundesliga.dim_team ORDER BY team_name")
 guard(teams)
 canonical = team_choices(teams)
-if f["team_id"] is not None:
-    team_id = int(f["team_id"])
-    team_name = f["team_name"]
-    cum_team_id = team_id
-else:
+club_options = ["All Clubs"] + sorted(canonical)
+club_choice = st.selectbox("Club", club_options, key="tp_club")
+season_rows = query("SELECT DISTINCT season_start_year FROM bundesliga.fact_match ORDER BY season_start_year DESC")
+guard(season_rows)
+season_options = ["All Seasons"] + [format_season(int(y)) for y in season_rows["season_start_year"].tolist()]
+season_choice = st.selectbox("Season", season_options, key="tp_season")
+page_season = None if season_choice == "All Seasons" else int(season_choice.split("/")[0])
+
+if club_choice == "All Clubs":
     default_elo = query("SELECT team_id FROM bundesliga.mart_elo_latest ORDER BY rating_after DESC LIMIT 1")
     team_id = int(default_elo.iloc[0]["team_id"]) if not default_elo.empty else list(canonical.values())[0]
     team_name = next((n for n, cid in canonical.items() if cid == team_id), sorted(canonical)[0])
     cum_team_id = None
-    st.caption(f"All Clubs selected - club panels show top-Elo club {team_name}; cumulative points show league totals. Use the sidebar Club slicer for a single club.")
+    st.caption(f"All Clubs selected - club panels show top-Elo club {team_name}; cumulative points show league totals.")
+else:
+    team_id = int(canonical[club_choice])
+    team_name = club_choice
+    cum_team_id = team_id
 
-col_where, col_params = where_clause(f, alias="tm")
-ft_where, ft_params = where_clause(f, alias="fm", team=True)
+
+def page_where(alias, team_filter=False):
+    conditions = ["TRUE"]
+    params = {}
+    if f["league"] != "ALL":
+        conditions.append(f"{alias}.league_shortcut = :league")
+        params["league"] = f["league"]
+    if page_season is not None:
+        conditions.append(f"{alias}.season_start_year = :season")
+        params["season"] = int(page_season)
+    if f["matchday"] != "ALL":
+        conditions.append(f"{alias}.matchday <= :matchday")
+        params["matchday"] = int(f["matchday"])
+    if team_filter:
+        conditions.append(f"({alias}.home_team_id = :team_id OR {alias}.away_team_id = :team_id)")
+        params["team_id"] = int(team_id)
+    return " AND ".join(conditions), params
+
+
+col_where, col_params = page_where("tm", team_filter=True)
+ft_where, ft_params = page_where("fm", team_filter=True)
 elo_params = {"team_id": team_id, **ft_params}
 
 current = query(f"""
@@ -79,7 +106,7 @@ else:
     fig.update_traces(line_width=2)
     st.plotly_chart(fig, width="stretch")
 
-cum_where, cum_params = where_clause(f, alias="tm", team=False)
+cum_where, cum_params = page_where("tm", team_filter=False)
 cum_conditions = [cum_where, "tm.result <> 'UNKNOWN'"]
 if cum_team_id is not None:
     cum_conditions.append("tm.team_id = :team_id")
@@ -104,7 +131,7 @@ guard(cum)
 
 section(
     "Cumulative league points by matchday",
-    "X-axis = matchday, Y-axis = cumulative league points. Two lines only: Bundesliga 1 and Bundesliga 2. Driven by the sidebar Club, Competition, Season and Matchday slicers (All supported).",
+    "X-axis = matchday, Y-axis = cumulative league points. Two lines only: Bundesliga 1 and Bundesliga 2. Driven by the Club and Season selectors above (All supported).",
 )
 if cum.empty:
     st.info("No completed matches found for the selected club/season.")
