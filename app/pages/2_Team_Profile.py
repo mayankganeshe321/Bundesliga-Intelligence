@@ -51,7 +51,10 @@ def page_where(alias, team_filter=False):
         conditions.append(f"{alias}.matchday <= :matchday")
         params["matchday"] = int(f["matchday"])
     if team_filter:
-        conditions.append(f"({alias}.home_team_id = :team_id OR {alias}.away_team_id = :team_id)")
+        if alias == "tm":
+            conditions.append("tm.team_id = :team_id")
+        else:
+            conditions.append(f"({alias}.home_team_id = :team_id OR {alias}.away_team_id = :team_id)")
         params["team_id"] = int(team_id)
     return " AND ".join(conditions), params
 

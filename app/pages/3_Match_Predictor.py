@@ -87,11 +87,8 @@ away_choice = st.selectbox("Away club", all_labels, key="mp_away")
 home = elo_order[0] if home_choice == "All Clubs" else home_choice
 away = next((n for n in elo_order if n != home), names[0]) if away_choice == "All Clubs" else away_choice
 if home == away:
-    away = next((n for n in names if n != home), None)
-    if away is None:
-        st.warning("Choose two different clubs.")
-        st.stop()
-    st.caption(f"Both sides matched - defaulted Away club to {away}.")
+    st.warning("Home club and Away club cannot be the same. Please choose again.")
+    st.stop()
 
 prediction = query("""
     WITH params AS (

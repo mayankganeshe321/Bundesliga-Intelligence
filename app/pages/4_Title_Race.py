@@ -94,7 +94,7 @@ section(snapshot_title, "Who is most likely to win title / finish top-4 / face r
 show_table(
     sim[["Race", "team_name", "expected_points", "title_pct", "top4_pct", "relegation_pct"]].reset_index(drop=True),
     f"race_snapshot_{league}_{season}_md{matchday}",
-    height=520,
+    height=max(520, 32 * len(sim) + 80),
 )
 
 metric_label = st.selectbox("Trend metric", ["All Metrics", "Title Probability %", "Top Four Probability %", "Relegation Probability %"], key="tr_metric")
@@ -111,9 +111,13 @@ if not trend_view.empty:
             trend_view, x="Matchday", y=metric, color="Club", markers=True,
             line_dash="Race", hover_data=["Race", "Expected Final Points"],
         )
-        chart_layout(fig, 400, top=70)
-        fig.update_yaxes(title="Probability (%)", rangemode="tozero")
-        fig.update_xaxes(dtick=2, title="Matchday")
+        chart_layout(fig, 420, top=44, bottom=110)
+        fig.update_layout(
+            legend=dict(orientation="h", y=-0.30, x=0, font=dict(size=10)),
+        )
+        fig.update_traces(mode="lines+markers", line_width=2, marker_size=5, text=None)
+        fig.update_yaxes(title="Probability (%)", range=[0, 100], dtick=20)
+        fig.update_xaxes(dtick=2, title="Matchday", range=[1, 34])
         st.plotly_chart(fig, width="stretch")
 
 points_view = polish(sim).sort_values(["Race", "Expected Final Points"], ascending=True)
@@ -124,6 +128,6 @@ fig = px.bar(
     hover_data=["Race", "Title Probability %", "Top Four Probability %", "Relegation Probability %"],
     text="Expected Final Points",
 )
-chart_layout(fig, 520, left=190, right=70)
+chart_layout(fig, max(560, 30 * len(points_view) + 120), left=190, right=70)
 fig.update_traces(texttemplate="%{text:.1f}", textposition="outside")
 st.plotly_chart(fig, width="stretch")
