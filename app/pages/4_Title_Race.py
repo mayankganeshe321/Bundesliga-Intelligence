@@ -110,14 +110,48 @@ if not trend_view.empty:
         fig = px.line(
             trend_view, x="Matchday", y=metric, color="Club", markers=True,
             line_dash="Race", hover_data=["Race", "Expected Final Points"],
+            title=metric,
         )
-        chart_layout(fig, 420, top=44, bottom=110)
+        chart_layout(fig, 440, top=62, bottom=112)
         fig.update_layout(
-            legend=dict(orientation="h", y=-0.30, x=0, font=dict(size=10)),
+            title=dict(font=dict(size=16, color="#0F172A"), x=0),
+            legend=dict(
+                orientation="h",
+                y=-0.30,
+                x=0,
+                font=dict(size=10),
+                bgcolor="rgba(255,255,255,0)",
+            ),
+            hovermode="x unified",
+            plot_bgcolor="#FFFFFF",
+            paper_bgcolor="#FFFFFF",
+            margin=dict(l=28, r=28, t=62, b=112),
         )
-        fig.update_traces(mode="lines+markers", line_width=2, marker_size=5, text=None)
-        fig.update_yaxes(title="Probability (%)", range=[0, 100], dtick=20)
-        fig.update_xaxes(dtick=2, title="Matchday", range=[1, 34])
+        fig.update_traces(
+            mode="lines+markers",
+            line_width=3,
+            marker_size=7,
+            marker_line_width=1,
+            marker_line_color="white",
+            text=None,
+        )
+        fig.update_yaxes(
+            title="Probability (%)",
+            range=[0, 100],
+            dtick=20,
+            gridcolor="#E2E8F0",
+            zerolinecolor="#CBD5E1",
+            tickformat=".0f",
+            ticksuffix="%",
+        )
+        fig.update_xaxes(
+            dtick=2,
+            title="Matchday",
+            range=[1, 34],
+            gridcolor="#F1F5F9",
+            zeroline=False,
+        )
+        fig.update_layout(hoverlabel=dict(bgcolor="#0F172A", font=dict(color="white", size=11)))
         st.plotly_chart(fig, width="stretch")
 
 points_view = polish(sim).sort_values(["Race", "Expected Final Points"], ascending=True)

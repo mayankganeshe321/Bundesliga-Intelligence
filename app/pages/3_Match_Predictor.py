@@ -15,7 +15,7 @@ f = setup(
     badge="MODEL INFERENCE - SQL ONLY",
 )
 
-section("Season winner predictor (latest season in DB)", "Checks latest DB season and shows winner/leader plus simulation projection.")
+section("Season winner predictor (latest season in DB)", "Standings leader and model projection for the latest available season, including projected winner and expected final points.")
 latest_season_row = query("SELECT MAX(season_start_year) AS season FROM bundesliga.fact_match")
 guard(latest_season_row)
 latest_season = int(latest_season_row.iloc[0]["season"])
@@ -40,17 +40,27 @@ for lg, lg_label in [("bl1", "Bundesliga 1"), ("bl2", "Bundesliga 2")]:
           AND sr.as_of_matchday = (SELECT MAX(as_of_matchday) FROM bundesliga.sim_results WHERE league_shortcut=:league AND season_start_year=:season)
         ORDER BY sr.p_title DESC, sr.expected_points DESC LIMIT 1
     """, {"league": lg, "season": latest_season})
-    c1,c2,c3,c4 = st.columns(4)
+    c1, c2, c3, c4, c5 = st.columns(5)
     c1.metric(f"{lg_label} {format_season(latest_season)}", "Completed" if total>0 and finished==total else "In progress")
-    c2.metric("Finished matches", f"{finished}/{total}")
+    c2.metric("Matches finished", f"{finished}/{total}")
     if not winner.empty:
-        c3.metric("Winner / leader (standings)", str(winner.iloc[0]["team_name"]))
+        standings_label = "Season winner" if total > 0 and finished == total else "Standings leader"
+        c3.metric(standings_label, str(winner.iloc[0]["team_name"]))
         c4.metric("Points (GD)", f"{int(winner.iloc[0]['points'])} ({int(winner.iloc[0]['goal_difference']):+d})")
-    elif not sim_winner.empty:
-        c3.metric("Projected winner (model)", str(sim_winner.iloc[0]["team_name"]))
-        c4.metric("Title probability", f"{float(sim_winner.iloc[0]['title_pct']):.1f}%")
+    else:
+        c3.metric("Standings leader", "Not available")
+        c4.metric("Points (GD)", "-")
     if not sim_winner.empty:
-        st.caption(f"{lg_label} projection: {sim_winner.iloc[0]['team_name']} | title {float(sim_winner.iloc[0]['title_pct']):.1f}% | expected points {float(sim_winner.iloc[0]['expected_points']):.1f} | MD {int(sim_winner.iloc[0]['as_of_matchday'])} | {int(sim_winner.iloc[0]['n_sims']):,} sims")
+        c5.metric(
+            "Projected winner",
+            str(sim_winner.iloc[0]["team_name"]),
+            delta=f"{float(sim_winner.iloc[0]['title_pct']):.1f}% title probability",
+        )
+        st.caption(
+            f"{lg_label} model: {float(sim_winner.iloc[0]['expected_points']):.1f} expected final points "
+            f"| matchday {int(sim_winner.iloc[0]['as_of_matchday'])} "
+            f"| {int(sim_winner.iloc[0]['n_sims']):,} simulations"
+        )
 
 st.divider()
 
