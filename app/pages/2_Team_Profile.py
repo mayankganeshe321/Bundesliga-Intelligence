@@ -22,21 +22,31 @@ if f["team_id"] is not None:
     team_id = int(f["team_id"])
     team_name = f["team_name"]
 else:
-    team_name = st.selectbox("Choose a club", sorted(canonical), key="tp_team")
-    team_id = canonical[team_name]
+    club_choice = st.selectbox("Choose a club", ["All Clubs"] + sorted(canonical), key="tp_team")
+    if club_choice == "All Clubs":
+        default_elo = query("SELECT team_id FROM bundesliga.mart_elo_latest ORDER BY rating_after DESC LIMIT 1")
+        team_id = int(default_elo.iloc[0]["team_id"]) if not default_elo.empty else list(canonical.values())[0]
+        team_name = next((n for n, cid in canonical.items() if cid == team_id), sorted(canonical)[0])
+        st.caption(f"All Clubs selected - showing top-Elo club {team_name}. Choose a specific club for its full profile.")
+    else:
+        team_name = club_choice
+        team_id = canonical[team_name]
 
 col_where, col_params = where_clause(f, alias="tm")
 ft_where, ft_params = where_clause(f, alias="fm", team=True)
 elo_params = {"team_id": team_id, **ft_params}
 
-# League / season selectors for cumulative chart (allow All)
-cum_league = st.selectbox("League (cumulative chart)", ["All", "Bundesliga 1", "Bundesliga 2"], key="tp_cum_league")
-cum_league_code = {"All": None, "Bundesliga 1": "bl1", "Bundesliga 2": "bl2"}[cum_league]
+# Cumulative chart selectors (All supported)
+all_teams = query("SELECT team_id, team_name FROM bundesliga.dim_team ORDER BY team_name")
+guard(all_teams)
+canon = team_choices(all_teams)
+cum_team_name = st.selectbox("Team (cumulative chart)", ["All Clubs"] + sorted(canon.keys()), index=(["All Clubs"] + sorted(canon.keys())).index(team_name) if team_name in canon else 0, key="tp_cum_team")
+cum_team_id = None if cum_team_name == "All Clubs" else int(canon[cum_team_name])
 season_rows = query("SELECT DISTINCT season_start_year FROM bundesliga.fact_match ORDER BY season_start_year DESC")
 guard(season_rows)
-season_options = ["All"] + [format_season(int(y)) for y in season_rows["season_start_year"].tolist()]
+season_options = ["All Seasons"] + [format_season(int(y)) for y in season_rows["season_start_year"].tolist()]
 cum_season_label = st.selectbox("Season (cumulative chart)", season_options, key="tp_cum_season")
-cum_season = None if cum_season_label == "All" else int(cum_season_label.split("/")[0])
+cum_season = None if cum_season_label == "All Seasons" else int(cum_season_label.split("/")[0])
 
 current = query(f"""
     SELECT ROUND(er.rating_after, 1) AS elo,
@@ -84,59 +94,57 @@ else:
     fig.update_traces(line_width=2)
     st.plotly_chart(fig, width="stretch")
 
-# Cumulative league points line chart (replaces season-by-season bar chart)
-cum_where = ["tm.team_id = :team_id", "tm.result <> 'UNKNOWN'"]
-cum_params = {"team_id": team_id}
-if cum_league_code:
-    cum_where.append("tm.league_shortcut = :league")
-    cum_params["league"] = cum_league_code
+# Cumulative league points line chart: exactly two competition lines (BL1 / BL2)
+cum_where = ["tm.result <> 'UNKNOWN'"]
+cum_params = {}
+if cum_team_id is not None:
+    cum_where.append("tm.team_id = :team_id")
+    cum_params["team_id"] = int(cum_team_id)
 if cum_season is not None:
     cum_where.append("tm.season_start_year = :season")
     cum_params["season"] = int(cum_season)
 
 cum = query(f"""
-    SELECT tm.season_start_year, tm.league_shortcut, tm.matchday,
-           tm.kickoff_utc::date AS match_date,
-           tm.points,
-           SUM(tm.points) OVER (
-               PARTITION BY tm.season_start_year, tm.league_shortcut
-               ORDER BY tm.matchday, tm.kickoff_utc, tm.match_id
+    SELECT tm.league_shortcut, tm.matchday,
+           AVG(SUM(tm.points)) OVER (
+               PARTITION BY tm.league_shortcut, tm.matchday
+           ) AS avg_points,
+           SUM(SUM(tm.points)) OVER (
+               PARTITION BY tm.league_shortcut
+               ORDER BY tm.matchday
                ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW
-           )::int AS cumulative_points
+           )::numeric AS cumulative_points
     FROM bundesliga.fact_team_match tm
     WHERE {' AND '.join(cum_where)}
-    ORDER BY tm.season_start_year, tm.league_shortcut, tm.matchday, tm.kickoff_utc, tm.match_id
+    GROUP BY tm.league_shortcut, tm.matchday
+    ORDER BY tm.league_shortcut, tm.matchday
 """, cum_params)
 guard(cum)
 
 section(
     "Cumulative league points by matchday",
-    "X-axis = matchday, Y-axis = cumulative league points. Use League/Season selectors above (All supported).",
+    "X-axis = matchday, Y-axis = cumulative league points. Two lines only: Bundesliga 1 and Bundesliga 2. Use Team/Season selectors above (All supported).",
 )
 if cum.empty:
-    st.info("No completed matches found for the selected league/season.")
+    st.info("No completed matches found for the selected team/season.")
 else:
     cv = cum.copy()
-    cv["Season"] = cv["season_start_year"].map(format_season)
     cv["Competition"] = cv["league_shortcut"].map({"bl1": "Bundesliga 1", "bl2": "Bundesliga 2"})
-    cv["Series"] = cv["Competition"] + " " + cv["Season"]
-    cv = cv.sort_values(["season_start_year", "league_shortcut", "matchday", "match_date"])
     fig = px.line(
-        cv, x="matchday", y="cumulative_points", color="Series",
-        markers=True,
-        hover_data={"Season": True, "Competition": True, "match_date": True, "points": True, "matchday": True, "cumulative_points": True, "Series": False},
-        labels={"matchday": "Matchday", "cumulative_points": "Cumulative Points", "match_date": "Match Date", "points": "Points (Match)"},
+        cv, x="matchday", y="cumulative_points", color="Competition",
+        markers=True, color_discrete_map={"Bundesliga 1": "#16A34A", "Bundesliga 2": "#2563EB"},
+        hover_data={"avg_points": True, "matchday": True, "cumulative_points": True},
+        labels={"matchday": "Matchday", "cumulative_points": "Cumulative League Points", "avg_points": "Avg Points / Match"},
     )
     chart_layout(fig, 420)
     fig.update_xaxes(dtick=2, title="Matchday")
     fig.update_yaxes(title="Cumulative League Points")
     st.plotly_chart(fig, width="stretch")
 
-    # quick summary for selected cumulative slice
-    last = cv.sort_values(["season_start_year", "league_shortcut", "matchday"]).groupby(["Series"]).tail(1)
+    last = cv.sort_values(["league_shortcut", "matchday"]).groupby("Competition").tail(1)
     if not last.empty:
         s1, s2, s3 = st.columns(3)
-        s1.metric("Series Shown", f"{cv['Series'].nunique()}")
+        s1.metric("Lines Shown", f"{cv['Competition'].nunique()}")
         s2.metric("Latest Matchday (max)", int(cv["matchday"].max()))
         s3.metric("Max Cumulative Points", int(last["cumulative_points"].max()))
 
@@ -210,47 +218,57 @@ if not home_away.empty:
 
 streaks = query(f"""
     WITH ordered AS (
-        SELECT tm.match_id, tm.kickoff_utc, tm.result,
-               ROW_NUMBER() OVER (ORDER BY tm.kickoff_utc, tm.match_id) AS rn,
-               ROW_NUMBER() OVER (ORDER BY tm.kickoff_utc, tm.match_id)
+        SELECT tm.match_id, tm.kickoff_utc, tm.result, tm.season_start_year,
+               ROW_NUMBER() OVER (
+                   PARTITION BY tm.season_start_year
+                   ORDER BY tm.kickoff_utc, tm.match_id
+               )
                  - ROW_NUMBER() OVER (
-                     PARTITION BY (tm.result <> 'LOSS')
+                     PARTITION BY tm.season_start_year, (tm.result <> 'LOSS')
                      ORDER BY tm.kickoff_utc, tm.match_id
                    ) AS island
         FROM bundesliga.fact_team_match tm
         WHERE tm.team_id = :team_id AND tm.result <> 'UNKNOWN' AND {col_where}
     ),
     runs AS (
-        SELECT island, COUNT(*)::int AS streak,
+        SELECT season_start_year, island, COUNT(*)::int AS streak,
                MIN(kickoff_utc)::date AS start_date,
                MAX(kickoff_utc)::date AS end_date
         FROM ordered
         WHERE result <> 'LOSS'
-        GROUP BY island
+        GROUP BY season_start_year, island
+    ),
+    best_per_season AS (
+        SELECT DISTINCT ON (season_start_year) season_start_year, streak, start_date, end_date
+        FROM runs
+        ORDER BY season_start_year, streak DESC, end_date DESC
     )
-    SELECT streak, start_date, end_date
-    FROM runs
-    ORDER BY streak DESC, end_date DESC
-    LIMIT 10
+    SELECT season_start_year, streak, start_date, end_date
+    FROM best_per_season
+    ORDER BY season_start_year
 """, {"team_id": team_id, **col_params})
 guard(streaks)
 
-section("Longest unbeaten streak", "Consecutive matches without defeat found with gaps-and-islands SQL")
+section("Longest unbeaten streak per season", "Longest run of consecutive matches without defeat in each season (gaps-and-islands SQL)")
 if not streaks.empty:
-    best = streaks.iloc[0]
+    best = streaks.loc[streaks["streak"].idxmax()]
     k1, k2, k3 = st.columns(3)
     k1.metric("Longest Unbeaten Run", f"{int(best['streak'])} matches")
-    k2.metric("Run Started", str(best["start_date"]))
+    k2.metric("Season", format_season(int(best["season_start_year"])))
     k3.metric("Run Ended", str(best["end_date"]))
-    streak_view = polish(streaks).sort_values("Matches", ascending=True)
+    streak_view = polish(streaks).copy()
+    streak_view["Season"] = streak_view["Season"].map(format_season)
+    streak_view = streak_view.sort_values("Season", ascending=True)
     fig = px.bar(
-        streak_view, x="Matches", y="Streak Start", orientation="h",
+        streak_view, x="Season", y="Matches",
         color="Matches", color_continuous_scale=["#BBF7D0", "#15803D"],
-        hover_data=["Streak End"],
+        hover_data=["Streak Start", "Streak End"],
+        text="Matches",
     )
-    chart_layout(fig, 330, legend=False, left=130, right=60)
+    chart_layout(fig, 360, legend=False, top=40)
     fig.update_layout(coloraxis_showscale=False)
-    fig.update_traces(text=streak_view["Matches"], textposition="outside", textfont=dict(size=10))
+    fig.update_traces(textposition="outside", textfont=dict(size=10))
+    fig.update_yaxes(title="Longest Unbeaten Matches")
     st.plotly_chart(fig, width="stretch")
 else:
     st.info("No completed matches match the active slicers.")

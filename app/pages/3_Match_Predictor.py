@@ -79,14 +79,19 @@ if ratings.empty:
     st.stop()
 
 canonical = {row["team_name"]: int(row["team_id"]) for _, row in ratings.iterrows()}
+elo_order = ratings.sort_values("elo", ascending=False)["team_name"].tolist()
 names = sorted(canonical)
-home = f["team_name"] if f["team_name"] in canonical else names[0]
-away_options = [n for n in names if n != home]
-away = st.selectbox("Away club", away_options, key="mp_away")
-home = st.selectbox("Home club", names, index=names.index(home), key="mp_home")
+all_labels = ["All Clubs"] + names
+home_choice = st.selectbox("Home club", all_labels, index=(all_labels.index(f["team_name"]) if f["team_name"] in all_labels else 0), key="mp_home")
+away_choice = st.selectbox("Away club", all_labels, key="mp_away")
+home = elo_order[0] if home_choice == "All Clubs" else home_choice
+away = next((n for n in elo_order if n != home), names[0]) if away_choice == "All Clubs" else away_choice
 if home == away:
-    st.warning("Choose two different clubs.")
-    st.stop()
+    away = next((n for n in names if n != home), None)
+    if away is None:
+        st.warning("Choose two different clubs.")
+        st.stop()
+    st.caption(f"Both sides matched - defaulted Away club to {away}.")
 
 prediction = query("""
     WITH params AS (

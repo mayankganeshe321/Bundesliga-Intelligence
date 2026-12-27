@@ -294,7 +294,10 @@ section[data-testid="stSidebar"] label { color: #94A3B8 !important; font-size: 0
          box-shadow:0 1px 3px rgba(15,23,42,.04); margin-bottom:16px; }
 .stMetric { background:#FFFFFF; border:1px solid #E2E8F0; border-radius:12px; padding:12px 14px; }
 .stMetric > label { color:#64748B; font-size:.74rem; font-weight:600; }
-.stMetric > div > div { color:#0F172A; font-size:1.55rem; font-weight:800; }
+[data-testid="stMetric"] label, .stMetric > label { white-space:normal !important; overflow-wrap:anywhere; line-height:1.25; }
+[data-testid="stMetricValue"], .stMetric [data-testid="stMetricValue"] { color:#0F172A; font-size:1.2rem !important; font-weight:800; white-space:normal !important; overflow-wrap:anywhere; word-break:break-word; line-height:1.25; }
+[data-testid="stMetricDelta"], .stMetric [data-testid="stMetricDelta"] { white-space:normal !important; overflow-wrap:anywhere; }
+div[data-testid="stMetric"] { min-width:0; overflow:visible; }
 div[data-testid="stDataFrame"] { border:1px solid #E2E8F0; border-radius:12px; }
 hr { border-color:#E2E8F0; }
 </style>
@@ -445,9 +448,10 @@ def filters():
     }
 
 
-def sync_matchday_to_sidebar(value):
-    """Keep a page matchday slider and the sidebar slice in sync."""
-    st.session_state["f_matchday"] = f"Matchday {int(value)}"
+def sync_matchday_to_sidebar(key):
+    """Keep a page matchday slicer and the sidebar slice in sync."""
+    val = st.session_state.get(key)
+    st.session_state["f_matchday"] = "All Matchdays" if val == "All Matchdays" else f"Matchday {int(val)}"
 
 
 def section(title, subtitle=""):

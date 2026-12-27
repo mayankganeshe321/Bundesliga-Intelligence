@@ -235,7 +235,10 @@ def refresh_marts(conn):
                            )::smallint AS position
                     FROM agg
                 )
-                SELECT *, (position = 1) AS is_champion FROM ranked"""
+                SELECT league_shortcut, season_start_year, team_id, position,
+                       played, won, drawn, lost, goals_for, goals_against,
+                       goal_difference, points, (position = 1) AS is_champion
+                FROM ranked"""
         )
         cur.execute(f"TRUNCATE TABLE {SCHEMA}.mart_elo_latest")
         cur.execute(

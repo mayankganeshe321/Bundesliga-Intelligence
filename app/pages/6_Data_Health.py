@@ -92,14 +92,32 @@ with tabs[0]:
     if not dq.empty:
         dq_view = polish(dq)
         dq_view["Result"] = dq_view["Status"]
-        status_counts = dq_view.groupby(["Severity", "Result"]).size().reset_index(name="Checks")
-        fig = px.bar(
-            status_counts, x="Severity", y="Checks", color="Result", barmode="group",
-            color_discrete_map={"Passed": "#16A34A", "Failed": "#EF4444"},
-            text="Checks",
+        total_checks = len(dq_view)
+        passed_checks = int((dq_view["Result"] == "Passed").sum())
+        failed_checks = int((dq_view["Result"] == "Failed").sum())
+        c1, c2, c3 = st.columns(3)
+        c1.metric("Total Checks", f"{total_checks}")
+        c2.metric("Passed Checks", f"{passed_checks}", delta=f"{passed_checks / max(total_checks, 1):.1%} pass rate")
+        c3.metric("Failed Checks", f"{failed_checks}", delta_color="inverse" if failed_checks else "normal")
+
+        status_counts = dq_view.groupby(["Result", "Severity"]).size().reset_index(name="Checks")
+        fig = go.Figure()
+        for (result, severity), part in status_counts.groupby(["Result", "Severity"]):
+            color = "#16A34A" if severity == "Error" else ("#86EFAC" if result == "Passed" else "#FCA5A5")
+            fig.add_trace(go.Bar(
+                x=[result], y=[int(part["Checks"].iloc[0])],
+                name=f"{severity} - {result}", marker_color=color,
+                text=[f"{severity}: {int(part['Checks'].iloc[0])}"], textposition="inside",
+                hovertemplate=f"Result={result}<br>Severity={severity}<br>Checks=%{{y}}<extra></extra>",
+            ))
+        fig.update_layout(
+            barmode="stack", height=360,
+            margin=dict(l=40, r=40, t=40, b=50),
+            paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="rgba(0,0,0,0)",
+            legend=dict(orientation="h", y=1.12, x=0, font=dict(size=10)),
         )
-        chart_layout(fig, 320, top=58)
-        fig.update_traces(textposition="outside", textfont=dict(size=10))
+        fig.update_yaxes(title="Number of Checks", gridcolor="#E2E8F0")
+        fig.update_xaxes(title="Check Result")
         st.plotly_chart(fig, width="stretch")
 
         flagged = dq_view.loc[dq_view["Result"] == "Failed"].sort_values("Flagged Rows", ascending=True)

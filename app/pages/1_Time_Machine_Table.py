@@ -15,33 +15,45 @@ f = setup(
     "Reconstruct the exact league standings at any matchday directly from finished match results.",
 )
 
+league_options = {"All Competitions": "ALL", "Bundesliga 1": "bl1", "Bundesliga 2": "bl2"}
 if f["league"] != "ALL":
     league = f["league"]
+    league_label = "Bundesliga 1" if league == "bl1" else "Bundesliga 2"
 else:
-    chosen = st.selectbox("Choose competition", ["Bundesliga 1", "Bundesliga 2"], key="tm_league")
-    league = {"Bundesliga 1": "bl1", "Bundesliga 2": "bl2"}[chosen]
-league_label = "Bundesliga 1" if league == "bl1" else "Bundesliga 2"
+    chosen = st.selectbox("Choose competition", list(league_options.keys()), key="tm_league")
+    league = league_options[chosen]
+    league_label = chosen
 
-season = f["season"] if f["season"] != "ALL" else st.selectbox(
-    "Choose season", list(range(2025, 2009, -1)),
-    format_func=format_season, key="tm_season",
-)
-initial_md = int(f["matchday"]) if f["matchday"] != "ALL" else 34
-matchday = st.slider(
-    "Cut-off matchday", 1, 34, initial_md,
-    key="tm_slider", on_change=sync_matchday_to_sidebar,
-)
+season_options = ["All Seasons"] + list(range(2025, 2009, -1))
+if f["season"] != "ALL":
+    season = f["season"]
+    season_label = format_season(season)
+else:
+    season_choice = st.selectbox("Choose season", season_options, format_func=lambda x: x if x == "All Seasons" else format_season(x), key="tm_season")
+    season = "ALL" if season_choice == "All Seasons" else int(season_choice)
+    season_label = "All Seasons" if season == "ALL" else format_season(season)
+
+matchday_options = ["All Matchdays"] + list(range(1, 35))
+default_md = int(f["matchday"]) if f["matchday"] != "ALL" else "All Matchdays"
+matchday_choice = st.selectbox("Cut-off matchday", matchday_options, index=matchday_options.index(default_md) if default_md in matchday_options else 0, key="tm_slider", on_change=lambda: sync_matchday_to_sidebar("tm_slider"))
+matchday = 34 if matchday_choice == "All Matchdays" else int(matchday_choice)
 team_scope_note(f, "full standings remain visible; the selected club is highlighted")
 
-table = query("""
+league_filter = "TRUE" if league == "ALL" else "tm.league_shortcut = :league"
+season_filter = "TRUE" if season == "ALL" else "tm.season_start_year = :season"
+params = {"matchday": int(matchday)}
+if league != "ALL": params["league"] = league
+if season != "ALL": params["season"] = int(season)
+
+table = query(f"""
     WITH per_team AS (
         SELECT tm.team_id, tm.match_id, tm.kickoff_utc, tm.result,
                tm.goals_scored, tm.goals_conceded,
                CASE WHEN tm.result = 'WIN' THEN 3
                     WHEN tm.result = 'DRAW' THEN 1 ELSE 0 END AS pts
         FROM bundesliga.fact_team_match tm
-        WHERE tm.league_shortcut = :league
-          AND tm.season_start_year = :season
+        WHERE {league_filter}
+          AND {season_filter}
           AND tm.matchday <= :matchday
     ),
     totals AS (
@@ -76,11 +88,11 @@ table = query("""
     JOIN form fo USING (team_id)
     JOIN bundesliga.dim_team dt ON dt.team_id = t.team_id
     ORDER BY position
-""", {"league": league, "season": int(season), "matchday": int(matchday)})
+""", params)
 guard(table)
 
 section(
-    f"{league_label} · {format_season(season)} · after matchday {matchday}",
+    f"{league_label} - {season_label} - after matchday {matchday}",
     "Standings, goal difference and recent form computed live from the match warehouse",
 )
 if table.empty:
