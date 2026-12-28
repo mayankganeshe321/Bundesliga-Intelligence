@@ -433,7 +433,6 @@ def filters():
         team_id = None if team_name == "All Clubs" else canonical[team_name]
         st.markdown('<div class="sidebar-label">Data Source</div>', unsafe_allow_html=True)
         st.caption("Cached OpenLigaDB files into PostgreSQL")
-        st.caption("All figures come from SQL — no live API calls")
 
     season_label = format_season(season) if season != "ALL" else "All Seasons"
     matchday_label = f"Matchday {matchday}" if matchday != "ALL" else "All Matchdays"
